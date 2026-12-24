@@ -1,0 +1,458 @@
+{
+ "back.fail": {
+  "value": 0.01985244664728414,
+  "round": "pct0",
+  "unit": "fraction",
+  "source": "results_elek/tables/final_two_tables.csv",
+  "note": "alloys accepted with the radii of Guo and Liu that fail with those of Miracle et al.",
+  "status": "final"
+ },
+ "possible.ratio": {
+  "value": 1.2819533517720352,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results_elek/tables/final_certain_cost.csv",
+  "note": "time of the query for the possible alloys over the nominal one, median over four queries on 14 metals",
+  "status": "final"
+ },
+ "possible.ratio.max": {
+  "value": 1.5064014259519531,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results_elek/tables/final_certain_cost.csv",
+  "note": "the same on the main library",
+  "status": "final"
+ },
+ "certain.ratio.max": {
+  "value": 1.0692704495210021,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results_elek/tables/final_certain_cost.csv",
+  "note": "",
+  "status": "final"
+ },
+ "trees.cpu.min": {
+  "value": 7.7965212938219235,
+  "round": ".0f",
+  "unit": "ratio",
+  "source": "results_elek/tables/final_times.csv",
+  "note": "processor time of the paired trees over ours, four queries with Omega",
+  "status": "final"
+ },
+ "trees.cpu.max": {
+  "value": 15.399438540204534,
+  "round": ".0f",
+  "unit": "ratio",
+  "source": "results_elek/tables/final_times.csv",
+  "note": "",
+  "status": "final"
+ },
+ "trees.cpu.prefix.min": {
+  "value": 1.2255364310963137,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results_elek/tables/final_times.csv",
+  "note": "processor time of the prefix search over the paired trees, the two designer queries",
+  "status": "final"
+ },
+ "trees.cpu.prefix.max": {
+  "value": 1.7288826386447387,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results_elek/tables/final_times.csv",
+  "note": "",
+  "status": "final"
+ },
+ "trees.cpu.controls.n": {
+  "value": 3,
+  "round": "word",
+  "unit": "queries",
+  "source": "results_elek/tables/final_times.csv",
+  "note": "controls on which the paired trees need less processor time than our search",
+  "status": "final"
+ },
+ "trees.cpu.controls.max": {
+  "value": 1.5045264207377869,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results_elek/tables/final_times.csv",
+  "note": "",
+  "status": "final"
+ },
+ "join.n": {
+  "value": 5,
+  "round": "word",
+  "unit": "queries",
+  "source": "results_elek/tables/final_times.csv",
+  "note": "",
+  "status": "final"
+ },
+ "join.min": {
+  "value": 10.00896860986547,
+  "round": ".0f",
+  "unit": "ratio",
+  "source": "results_elek/tables/final_times.csv",
+  "note": "range join over the better of prefix search and scan, 23 metals, steps of five percent",
+  "status": "final"
+ },
+ "join.max": {
+  "value": 29.476445396145614,
+  "round": ".0f",
+  "unit": "ratio",
+  "source": "results_elek/tables/final_times.csv",
+  "note": "",
+  "status": "final"
+ },
+ "coarse.five.n": {
+  "value": 96,
+  "round": "d",
+  "unit": "pairs",
+  "source": "results_elek/tables/final_best.csv",
+  "note": "pairs of a query and a library in steps of five percent",
+  "status": "final"
+ },
+ "coarse.five.lost": {
+  "value": 21,
+  "round": "d",
+  "unit": "pairs",
+  "source": "results_elek/tables/final_best.csv",
+  "note": "in which the best baseline is faster",
+  "status": "final"
+ },
+ "coarse.five.worst": {
+  "value": 12.533396946564878,
+  "round": ".0f",
+  "unit": "percent",
+  "source": "results_elek/tables/final_best.csv",
+  "note": "largest delay of our search among queries above 20 ms",
+  "status": "final"
+ },
+ "coarse.five.gm": {
+  "value": 1.5113203568396025,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results_elek/tables/final_best.csv",
+  "note": "",
+  "status": "final"
+ },
+ "coarse.two.n": {
+  "value": 16,
+  "round": "d",
+  "unit": "pairs",
+  "source": "results_elek/tables/final_best.csv",
+  "note": "",
+  "status": "final"
+ },
+ "coarse.two.lost": {
+  "value": 4,
+  "round": "word",
+  "unit": "pairs",
+  "source": "results_elek/tables/final_best.csv",
+  "note": "",
+  "status": "final"
+ },
+ "coarse.two.worst": {
+  "value": 18.63758389261747,
+  "round": ".0f",
+  "unit": "percent",
+  "source": "results_elek/tables/final_best.csv",
+  "note": "",
+  "status": "final"
+ },
+ "coarse.none.n": {
+  "value": 3,
+  "round": "word",
+  "unit": "queries",
+  "source": "results_elek/tables/final_best.csv",
+  "note": "queries without an upper limit on a spread: same time as the best baseline",
+  "status": "final"
+ },
+ "coarse.upper.n": {
+  "value": 13,
+  "round": "d",
+  "unit": "queries",
+  "source": "results_elek/tables/final_best.csv",
+  "note": "",
+  "status": "final"
+ },
+ "coarse.upper.gm": {
+  "value": 2.1002580188597144,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results_elek/tables/final_best.csv",
+  "note": "queries with an upper limit on a spread, 40 metals",
+  "status": "final"
+ },
+ "plain.min": {
+  "value": 0.8021270068514162,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results_elek/tables/final_times.csv",
+  "note": "",
+  "status": "final"
+ },
+ "plain.max": {
+  "value": 2.4295719558357964,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results_elek/tables/final_times.csv",
+  "note": "",
+  "status": "final"
+ },
+ "plain.speedup": {
+  "value": 3.202292899890332,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results_elek/tables/final_times.csv",
+  "note": "speedup of the search with plain intervals over the best baseline, geometric mean over 13 queries",
+  "status": "final"
+ },
+ "plain.speedup.ours": {
+  "value": 5.831264084762957,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results_elek/tables/final_times.csv",
+  "note": "our search on the same queries",
+  "status": "final"
+ },
+ "plain.n": {
+  "value": 13,
+  "round": "d",
+  "unit": "queries",
+  "source": "results_elek/tables/final_times.csv",
+  "note": "",
+  "status": "final"
+ },
+ "table.sel": {
+  "value": 0.5576498897132545,
+  "round": "pct0",
+  "unit": "fraction",
+  "source": "results_elek/tables/final_times.csv",
+  "note": "processor time without the table of partial alloys over the full search, seven selective queries on 14 metals",
+  "status": "final"
+ },
+ "table.broad": {
+  "value": 1.0599450787686082,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results_elek/tables/final_times.csv",
+  "note": "the same for the nine broad queries",
+  "status": "final"
+ },
+ "table.main.min": {
+  "value": 0.7935285479542163,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results_elek/tables/parts_main_library.json",
+  "note": "processor time without the table over the full search, six selective queries on the main library",
+  "status": "final"
+ },
+ "table.main.max": {
+  "value": 1.4394414865484293,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results_elek/tables/parts_main_library.json",
+  "note": "",
+  "status": "final"
+ },
+ "drawn.sep.n": {
+  "value": 3,
+  "round": "word",
+  "unit": "queries",
+  "source": "results_elek/tables/final_drawn.csv",
+  "note": "drawn queries whose limits are all separable",
+  "status": "final"
+ },
+ "random.empty.low": {
+  "value": 22.077302631578945,
+  "round": ".0f",
+  "unit": "ratio",
+  "source": "results_elek/tables/final_drawn.csv",
+  "note": "smaller speedup of the two drawn queries without an answer",
+  "status": "final"
+ },
+ "random.two.ratio": {
+  "value": 17.897618052653574,
+  "round": ".0f",
+  "unit": "ratio",
+  "source": "results_elek/tables/final_drawn.csv",
+  "note": "speedup of the drawn query with two answers",
+  "status": "final"
+ },
+ "drawn.gm": {
+  "value": 6.5336761757967325,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results_elek/tables/final_drawn.csv",
+  "note": "geometric mean of the speedup over the 28 drawn queries",
+  "status": "final"
+ },
+ "drawn.gm.lo": {
+  "value": 4.79074244429284,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results_elek/tables/final_drawn.csv",
+  "note": "lower end of the 95 percent percentile interval, 10,000 resamples of the queries",
+  "status": "final"
+ },
+ "drawn.gm.hi": {
+  "value": 9.066950804675063,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results_elek/tables/final_drawn.csv",
+  "note": "upper end",
+  "status": "final"
+ },
+ "alone.rule": {
+  "value": 0.18175685746675074,
+  "round": "pct0",
+  "unit": "fraction",
+  "source": "results_elek/tables/final_times.csv",
+  "note": "rule on Omega and size: share of the main library that is tested one by one",
+  "status": "final"
+ },
+ "runs.minutes": {
+  "value": 82.34833333333333,
+  "round": ".0f",
+  "unit": "minutes",
+  "source": "results_elek/tables/final_numbers.json",
+  "note": "MAT-S0 to MAT-S3",
+  "status": "final"
+ },
+ "notebook.minutes": {
+  "value": 5.031666666666666,
+  "round": "word",
+  "unit": "minutes",
+  "source": "results_elek/tables/notebook_test.json",
+  "note": "",
+  "status": "final"
+ },
+ "notebook.checks": {
+  "value": 25,
+  "round": "d",
+  "unit": "checks",
+  "source": "results_elek/tables/notebook_test.json",
+  "note": "",
+  "status": "final"
+ },
+ "margin.largest": {
+  "value": 0.337,
+  "round": ".2f",
+  "unit": "fraction",
+  "source": "results_elek/tables/rounding_margins.json",
+  "note": "",
+  "status": "final"
+ },
+ "margin.boxes": {
+  "value": 1.750893,
+  "round": ".1f",
+  "unit": "million",
+  "source": "results_elek/tables/rounding_margins.json",
+  "note": "",
+  "status": "final"
+ },
+ "margin.entropy": {
+  "value": 0.83,
+  "round": ".2f",
+  "unit": "fraction",
+  "source": "results_elek/tables/entropy_margins.json",
+  "note": "rounded up",
+  "status": "final"
+ },
+ "log.closest.e12": {
+  "value": 1.138199831694081,
+  "round": ".1f",
+  "unit": "1e-12",
+  "source": "results_elek/tables/final_numbers.json",
+  "note": "smallest relative distance of an alloy to a limit with a logarithm, in units of 1e-12",
+  "status": "final"
+ },
+ "six.b100.floor": {
+  "value": 15,
+  "round": "d",
+  "unit": "ratio",
+  "source": "results_elek/tables/final_best.csv",
+  "note": "smallest speedup of the six selective queries on the main library, rounded down",
+  "status": "final"
+ },
+ "trees.cpu.floor": {
+  "value": 7,
+  "round": "word",
+  "unit": "ratio",
+  "source": "results_elek/tables/final_times.csv",
+  "note": "rounded down",
+  "status": "final"
+ },
+ "case.eta.floor": {
+  "value": 16.3,
+  "round": ".1f",
+  "unit": "kJ/mol",
+  "source": "results_elek/tables/two_alloys.json",
+  "note": "both known alloys keep the limit on Omega up to this error of every pair enthalpy, rounded down",
+  "status": "final"
+ },
+ "lib.p10": {
+  "value": 0.976752,
+  "round": ".0f",
+  "unit": "million",
+  "source": "results_elek/tables/library_sizes.json",
+  "note": "",
+  "status": "final"
+ },
+ "lib.p40": {
+  "value": 2.550439008,
+  "round": ".2f",
+  "unit": "billion",
+  "source": "results_elek/tables/library_sizes.json",
+  "note": "",
+  "status": "final"
+ },
+ "lib.g20": {
+  "value": 7.759752,
+  "round": ".0f",
+  "unit": "million",
+  "source": "results_elek/tables/library_sizes.json",
+  "note": "",
+  "status": "final"
+ },
+ "lib.g50": {
+  "value": 424.175752,
+  "round": ".0f",
+  "unit": "million",
+  "source": "results_elek/tables/library_sizes.json",
+  "note": "",
+  "status": "final"
+ },
+ "lib.g100": {
+  "value": 7.536280752,
+  "round": ".1f",
+  "unit": "billion",
+  "source": "results_elek/tables/library_sizes.json",
+  "note": "",
+  "status": "final"
+ },
+ "lib.f4": {
+  "value": 14.33443011,
+  "round": ".1f",
+  "unit": "billion",
+  "source": "results_elek/tables/library_sizes.json",
+  "note": "",
+  "status": "final"
+ },
+ "lib.m100": {
+  "value": 126.667488024,
+  "round": ".0f",
+  "unit": "billion",
+  "source": "results_elek/tables/library_sizes.json",
+  "note": "",
+  "status": "final"
+ },
+ "uncertain.shift": {
+  "value": 15.184479292573494,
+  "round": ".0f",
+  "unit": "pm",
+  "source": "results_elek/tables/radius_shift.json",
+  "note": "",
+  "status": "final"
+ }
+}

@@ -1,0 +1,220 @@
+{
+ "made_utc": "2026-12-24T09:16:19Z",
+ "engine_sha256": "48183c0a5a4c8967a6069b04e95095186e8abf19075901549836f4d3c2c6ffd9",
+ "rows": [
+  {
+   "metals": [
+    "Mg",
+    "Ca",
+    "Sc",
+    "Cu",
+    "Ge",
+    "Y",
+    "Zr",
+    "Rh",
+    "Ag",
+    "Cd"
+   ],
+   "step_percent": 1.0,
+   "question": "omega rule",
+   "method": "ours",
+   "library": 948622752,
+   "engine": 24253352,
+   "recount": 24253352,
+   "equal": true,
+   "recount_log": "recounts/inputs/mat3_m10.txt"
+  },
+  {
+   "metals": [
+    "Mg",
+    "Ca",
+    "Sc",
+    "Cu",
+    "Ge",
+    "Y",
+    "Zr",
+    "Rh",
+    "Ag",
+    "Cd"
+   ],
+   "step_percent": 1.0,
+   "question": "omega rule",
+   "method": "kprefix",
+   "library": 948622752,
+   "engine": 24253352,
+   "recount": 24253352,
+   "equal": true,
+   "recount_log": "recounts/inputs/mat3_m10.txt"
+  },
+  {
+   "metals": [
+    "Mg",
+    "Ca",
+    "Sc",
+    "Cu",
+    "Ge",
+    "Y",
+    "Zr"
+   ],
+   "step_percent": 1.0,
+   "question": "omega rule",
+   "method": "ours",
+   "library": 79051896,
+   "engine": 2034675,
+   "recount": 2034675,
+   "equal": true,
+   "recount_log": "recounts/inputs/mat3_m7.txt"
+  },
+  {
+   "metals": [
+    "Mg",
+    "Ca",
+    "Sc",
+    "Cu",
+    "Ge",
+    "Y",
+    "Zr"
+   ],
+   "step_percent": 1.0,
+   "question": "omega rule",
+   "method": "kprefix",
+   "library": 79051896,
+   "engine": 2034675,
+   "recount": 2034675,
+   "equal": true,
+   "recount_log": "recounts/inputs/mat3_m7.txt"
+  },
+  {
+   "metals": [
+    "Mg",
+    "Ca",
+    "Sc",
+    "Cu",
+    "Ge",
+    "Y",
+    "Zr",
+    "Rh"
+   ],
+   "step_percent": 0.5,
+   "question": "omega rule",
+   "method": "ours",
+   "library": 3549910056,
+   "engine": 67247406,
+   "recount": 67247406,
+   "equal": true,
+   "recount_log": "recounts/inputs/mat4_kelvin.txt"
+  },
+  {
+   "metals": [
+    "Mg",
+    "Ca",
+    "Sc",
+    "Cu",
+    "Ge",
+    "Y",
+    "Zr",
+    "Rh"
+   ],
+   "step_percent": 0.5,
+   "question": "omega rule",
+   "method": "kprefix",
+   "library": 3549910056,
+   "engine": 67247406,
+   "recount": 67247406,
+   "equal": true,
+   "recount_log": "recounts/inputs/mat4_kelvin.txt"
+  },
+  {
+   "metals": [
+    "Ti",
+    "V",
+    "Zr",
+    "Nb",
+    "Mo",
+    "Hf",
+    "Al",
+    "Cr"
+   ],
+   "step_percent": 1.0,
+   "question": "running question",
+   "method": "ours",
+   "library": 210805056,
+   "engine": 23600434,
+   "recount": 23600434,
+   "equal": true,
+   "recount_log": "recounts/inputs/mat5_m8.txt, mat5_masses.txt"
+  },
+  {
+   "metals": [
+    "Ti",
+    "V",
+    "Zr",
+    "Nb",
+    "Mo",
+    "Hf",
+    "Al",
+    "Cr"
+   ],
+   "step_percent": 1.0,
+   "question": "running question",
+   "method": "kprefix",
+   "library": 210805056,
+   "engine": 23600434,
+   "recount": 23600434,
+   "equal": true,
+   "recount_log": "recounts/inputs/mat5_m8.txt, mat5_masses.txt"
+  },
+  {
+   "metals": [
+    "Mg",
+    "Ca",
+    "Sc",
+    "Cu",
+    "Ge",
+    "Y",
+    "Zr",
+    "Rh",
+    "Ag",
+    "Cd",
+    "Sn",
+    "Ta",
+    "Au",
+    "Bi"
+   ],
+   "step_percent": 1.0,
+   "question": "running question",
+   "method": "ours",
+   "library": 7536280752,
+   "engine": 2983586,
+   "recount": 2983586,
+   "equal": true,
+   "recount_log": "results/recount_14_metals.json"
+  },
+  {
+   "metals": [
+    "Mg",
+    "Ca",
+    "Sc",
+    "Cu",
+    "Ge",
+    "Y",
+    "Zr",
+    "Rh",
+    "Ag",
+    "Cd",
+    "Sn",
+    "Ta",
+    "Au",
+    "Bi"
+   ],
+   "step_percent": 1.0,
+   "question": "running question",
+   "method": "kprefix",
+   "library": 7536280752,
+   "engine": 2983586,
+   "recount": 2983586,
+   "equal": true,
+   "recount_log": "results/recount_14_metals.json"
+  }
+ ]
+}

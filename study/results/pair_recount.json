@@ -1,0 +1,102 @@
+{
+ "made_utc": "2026-12-24T11:03:20Z",
+ "engine_sha256": "48183c0a5a4c8967a6069b04e95095186e8abf19075901549836f4d3c2c6ffd9",
+ "rows": [
+  {
+   "library": "P40",
+   "question": "enthalpy window & packing and enthalpy",
+   "builder": "frozen (job10)",
+   "count": 90246348,
+   "alloys": 2550439008,
+   "cpu": 0.61866
+  },
+  {
+   "library": "P40",
+   "question": "enthalpy window & packing and enthalpy",
+   "builder": "repaired (job13)",
+   "count": 90132099,
+   "alloys": 2550439008,
+   "cpu": 0.81437
+  },
+  {
+   "library": "P40",
+   "question": "packing and enthalpy & enthalpy window",
+   "builder": "frozen (job10)",
+   "count": 90132099,
+   "alloys": 2550439008,
+   "cpu": 0.56961
+  },
+  {
+   "library": "P40",
+   "question": "packing and enthalpy & enthalpy window",
+   "builder": "repaired (job13)",
+   "count": 90132099,
+   "alloys": 2550439008,
+   "cpu": 0.56654
+  },
+  {
+   "library": "P40",
+   "question": "enthalpy window & packing",
+   "builder": "frozen (job10)",
+   "count": 90132099,
+   "alloys": 2550439008,
+   "cpu": 0.61087
+  },
+  {
+   "library": "P40",
+   "question": "enthalpy window & packing",
+   "builder": "repaired (job13)",
+   "count": 90132099,
+   "alloys": 2550439008,
+   "cpu": 0.56204
+  },
+  {
+   "library": "M50",
+   "question": "enthalpy window & packing and enthalpy",
+   "builder": "frozen (job10)",
+   "count": 153391881,
+   "alloys": 7129415524,
+   "cpu": 0.92575
+  },
+  {
+   "library": "M50",
+   "question": "enthalpy window & packing and enthalpy",
+   "builder": "repaired (job13)",
+   "count": 153363452,
+   "alloys": 7129415524,
+   "cpu": 1.28232
+  },
+  {
+   "library": "M50",
+   "question": "packing and enthalpy & enthalpy window",
+   "builder": "frozen (job10)",
+   "count": 153363452,
+   "alloys": 7129415524,
+   "cpu": 0.98805
+  },
+  {
+   "library": "M50",
+   "question": "packing and enthalpy & enthalpy window",
+   "builder": "repaired (job13)",
+   "count": 153363452,
+   "alloys": 7129415524,
+   "cpu": 0.95668
+  },
+  {
+   "library": "M50",
+   "question": "enthalpy window & packing",
+   "builder": "frozen (job10)",
+   "count": 153363452,
+   "alloys": 7129415524,
+   "cpu": 1.55201
+  },
+  {
+   "library": "M50",
+   "question": "enthalpy window & packing",
+   "builder": "repaired (job13)",
+   "count": 153363452,
+   "alloys": 7129415524,
+   "cpu": 1.07952
+  }
+ ]
+}

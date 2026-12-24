@@ -1,0 +1,13 @@
+// main.cpp - command line: cj <ours|sets|join|boxes|kprefix|kscan|prefix|enum|kdjoin|oracle> query.txt [threads] [g] [list] [plain_bounds]
+//            baseline from published ideas: cj moore query.txt [threads] [rows per leaf=32] [bound: 1 plain intervals, 2 scalar product, 3 both] [weight of the pair coordinates=1] [time limit s]
+#include "cj.hpp"
+#include "enumr.hpp"
+#include "rival.hpp"
+int main(int c,char**v){ using namespace cj; if(c<3){fprintf(stderr,"usage: cj <ours|sets|join|boxes|kprefix|kscan|prefix|enum|kdjoin|oracle> query.txt [threads=2] [g=8] [list=0] [plain_bounds=0]\n");return 1;}
+  string mode=v[1];Query q=Query::read(v[2]);Params P;if(c>3)P.threads=atoi(v[3]);if(c>4)P.g=atoi(v[4]);if(c>5)P.list=atoi(v[5]);if(c>6)P.plain=atoi(v[6]);if(getenv("CJ_NOKERNEL"))P.kernel=false;if(getenv("CJ_PRINT"))P.print=atoi(getenv("CJ_PRINT"));Result r;
+  if(mode=="oracle")r=oracle(q);else if(mode=="join")r=Engine(q,P).join();
+  // ours: whole element sets through the kernel where a set is small, cells of partial alloys and boxes otherwise; side of the cells from the grid unless it is given
+  else if(mode=="ours"){if(c<=4||P.g<=0)P.g=q.m>5?8:(q.N<=25?4:(q.N<=60?8:16));const bool small=Engine(q,P).subPoints()<=P.setPts;r=small?Engine(q,P).sets(0):Engine(q,P).join();}else if(mode=="boxes")r=Engine(q,P).boxes();else if(mode=="sets"||mode=="kprefix"||mode=="kscan"){if(getenv("CJ_SETPTS"))P.setPts=atof(getenv("CJ_SETPTS"));r=Engine(q,P).sets(mode=="sets"?0:(mode=="kprefix"?1:2));}else if(mode=="kdjoin")r=Engine(q,P).rangeJoin();else if(mode=="prefix")r=Enumerator(q,P.threads,true,P.list).run();else if(mode=="enum")r=Enumerator(q,P.threads,false,P.list).run();
+  else if(mode=="moore"){RivalParams W;W.threads=P.threads;if(c>4)W.leaf=atoi(v[4]);if(c>5)W.bound=atoi(v[5]);if(c>6)W.wPair=atof(v[6]);if(c>7)W.limitS=atof(v[7]);r=Rival(q,W).run();}else{fprintf(stderr,"unknown mode\n");return 1;}
+  printf("{\"mode\":\"%s\",\"E\":%d,\"m\":%d,\"N\":%d,\"g\":%d,\"threads\":%d,\"library\":%.0f,\"count\":%.0f,\"hash\":\"%016llx\",\"wall\":%.5f,\"wall_build\":%.5f,\"cpu\":%.5f",mode.c_str(),q.E,q.m,q.N,P.g,P.threads,r.library,r.count,(unsigned long long)r.hash,r.wallTotal,r.wallBuild,r.cpu);
+  for(auto&k:r.st)printf(",\"%s\":%.16g",k.first.c_str(),k.second);if(q.topk){printf(",\"top\":[");for(size_t i=0;i<r.top.size();i++)printf("%s%.0f",i?",":"",-r.top[i].first);printf("]");}if(P.print&&P.list){printf(",\"alloys\":[");for(size_t i=0;i<r.items.size()&&(int)i<P.print;i++){printf("%s[",i?",":"");for(size_t j=0;j<r.items[i].size();j++)printf("%s%d",j?",":"",r.items[i][j]);printf("]");}printf("]");}printf("}\n");return 0; }

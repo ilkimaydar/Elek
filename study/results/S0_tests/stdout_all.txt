@@ -1,0 +1,120 @@
+##### cell 1
+{
+ "job": "MAT-S0_engine10_test",
+ "archive_sha256": "5e4b152b6a05619e26d5d3fb6b8b25862543bf8e29adc7083d6dbdaee1cff441",
+ "started_utc": "2026-12-24T08:50:37Z",
+ "python": "3.13.18",
+ "versions": {
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "pandas": "2.2.3",
+  "scikit-learn": "1.6.1",
+  "numba": "0.64.0",
+  "torch": "2.14.1+cpu",
+  "pyarrow": "23.0.1"
+ },
+ "machine": {
+  "cpu": "AMD EPYC 7B12",
+  "threads": 8,
+  "ram_GB": 51.0
+ }
+}
+
+##### cell 2
+[    1.3] whl/matminer-0.10.1-py3-none-any.whl 5252219 bytes sha256 eb66571c2a961b996855fa2a4cc90a67bdc7a12fa24e254e02681910c3f2e31f
+[    2.5] whl/smact-4.0.2-py3-none-any.whl 2028940 bytes sha256 ab38f8edf0201d3cc1f29fe5d87674b03961812388abaf6248decc669e0a4ca9
+[    2.5] plan PLAN_MAT-47.md 5b4438659523301549ae551c25abd3222cbc2409f44ab7023e845332cd29eca7
+[    2.5] plan PLAN_MAT-48.md 692346b3adabb2360edb5cc042a21d1816989ad0bf42e35c9aa319d2649b9c7d
+[    2.5] plan PLAN_MAT_R4.md 49a5e5ee6cd5e6a5f0480fdb3454921cc74d6aecdd2cc3d3a82340b5c65f190c
+[    2.5] plan PLAN_MAT_S.md e802c893584eb65b6b9f3978d4a8632c9347bc620ccd045dcbc56a8e94b10c21
+[   61.9] 08:51:39 compiled
+[   97.2] 08:52:14 every digit 1 seed 1 questions 60 {'density': 34, 'hhi': 28} limits with more than 32 bits 61 | checks 630 bad 0 | settled exactly 181 | questions that the rounded coefficients alone get wrong 11
+[  104.1] 08:52:21 every digit 2 seed 2 questions 60 {'hhi': 28, 'density': 32} limits with more than 32 bits 55 | checks 551 bad 0 | settled exactly 127 | questions that the rounded coefficients alone get wrong 6
+[  104.1] 08:52:21 every digit 3 seed 3 questions 60 {'hhi': 29, 'density': 29} limits with more than 32 bits 60 | checks 524 bad 0 | settled exactly 137 | questions that the rounded coefficients alone get wrong 9
+[  104.1] 08:52:21 every digit 4 seed 4 questions 60 {'density': 21, 'hhi': 31} limits with more than 32 bits 53 | checks 572 bad 0 | settled exactly 142 | questions that the rounded coefficients alone get wrong 6
+[  104.1] 08:52:21 every digit 5 seed 5 questions 60 {'density': 24, 'hhi': 30} limits with more than 32 bits 64 | checks 483 bad 0 | settled exactly 157 | questions that the rounded coefficients alone get wrong 10
+[  108.0] 08:52:25 every digit 6 seed 6 questions 60 {'density': 33, 'hhi': 25} limits with more than 32 bits 63 | checks 546 bad 0 | settled exactly 152 | questions that the rounded coefficients alone get wrong 11
+[  130.9] 08:52:48 logarithms 1 seed 1 questions 41 {'omega': 20, 'lambda': 11, 'entropy': 10} | checks 616 bad 0 | alloys within 1e-8 of the limit 12837 | settled with 19 digits 142285 closest 1.0e-13 | questions that the rounded table alone gets wrong 20
+[  140.3] 08:52:57 logarithms 2 seed 2 questions 43 {'omega': 20, 'entropy': 14, 'lambda': 9} | checks 654 bad 0 | alloys within 1e-8 of the limit 7244 | settled with 19 digits 82549 closest 1.0e-13 | questions that the rounded table alone gets wrong 25
+[  149.5] 08:53:06 logarithms 3 seed 3 questions 41 {'entropy': 9, 'omega': 21, 'lambda': 11} | checks 603 bad 0 | alloys within 1e-8 of the limit 5999 | settled with 19 digits 66516 closest 1.0e-13 | questions that the rounded table alone gets wrong 12
+[  149.5] 08:53:06 logarithms 4 seed 4 questions 43 {'entropy': 5, 'omega': 31, 'lambda': 7} | checks 637 bad 0 | alloys within 1e-8 of the limit 1862 | settled with 19 digits 21075 closest 1.0e-13 | questions that the rounded table alone gets wrong 20
+[  149.5] 08:53:06 tables 5 seed 5 cases 12 {'alloys': 149525, 'forms': 298798, 'random_tables': 7476250, 'corners': 2829560, 'engine': 216, 'bad': 0, 'certain': 17175, 'possible': 26160, 'plain': 20467, 'near': 0}
+[  149.5] 08:53:06 tables 6 seed 6 cases 12 {'alloys': 70396, 'forms': 139276, 'random_tables': 3519800, 'corners': 1131520, 'engine': 216, 'bad': 0, 'certain': 20908, 'possible': 28081, 'plain': 25337, 'near': 0}
+[  154.0] 08:53:11 agree 901 seed 901 cases 70 nonempty 50 with table tolerance 13 refused 4 checks 1410 bad 0 limits 144 {'std': 17, 'rstd': 8, 'mean': 33, 'hhi': 13, 'hmix': 13, 'gamma': 6, 'omega': 9, 'range': 9, 'density': 6, 'lambda': 18, 'delta': 6, 'entropy': 6}
+[  163.4] 08:53:20 agree 902 seed 902 cases 70 nonempty 51 with table tolerance 12 refused 2 checks 1447 bad 0 limits 161 {'entropy': 11, 'lambda': 21, 'mean': 23, 'std': 23, 'hmix': 11, 'delta': 6, 'density': 12, 'hhi': 16, 'omega': 10, 'range': 15, 'gamma': 7, 'rstd': 6}
+[  169.3] 08:53:26 agree 903 seed 903 cases 70 nonempty 48 with table tolerance 17 refused 1 checks 1385 bad 0 limits 182 {'lambda': 30, 'hhi': 10, 'delta': 14, 'density': 14, 'omega': 15, 'range': 11, 'std': 25, 'mean': 23, 'gamma': 8, 'rstd': 8, 'hmix': 13, 'entropy': 11}
+[  169.3] 08:53:26 agree 6 to 8 911 seed 911 cases 25 nonempty 13 with table tolerance 5 refused 0 checks 421 bad 0 limits 61 {'lambda': 8, 'entropy': 4, 'delta': 2, 'std': 14, 'mean': 11, 'hhi': 2, 'rstd': 3, 'density': 5, 'omega': 5, 'range': 3, 'hmix': 1, 'gamma': 3}
+[  169.3] 08:53:26 agree 6 to 8 912 seed 912 cases 25 nonempty 18 with table tolerance 3 refused 0 checks 495 bad 0 limits 49 {'delta': 4, 'entropy': 3, 'density': 2, 'std': 7, 'lambda': 3, 'rstd': 5, 'range': 5, 'hhi': 4, 'mean': 7, 'gamma': 3, 'hmix': 4, 'omega': 2}
+[  169.3] 08:53:26 published ideas 41 seed 41 queries 60 nonempty 58 checks 180 bad 0
+[  169.4] 08:53:26 audit 21 seed 21 queries 25 audited boxes 13758 candidates 98384979 errors 0 {'lambda': 1146, 'range': 565, 'mean': 485, 'std': 7392, 'hhi': 698, 'rstd': 5204, 'delta': 4471, 'gamma': 92, 'hmix': 146, 'omega': 2198, 'entropy': 2373}
+[  169.4] 08:53:26 audit 22 seed 22 queries 25 audited boxes 13705 candidates 39886149 errors 0 {'std': 2729, 'lambda': 2744, 'delta': 4799, 'gamma': 246, 'omega': 502, 'range': 1304, 'mean': 3731, 'rstd': 7592, 'entropy': 54, 'density': 253, 'hhi': 19}
+[  169.4] 08:53:26 random tests: checks 153677918 bad 0
+[  266.0] ===== S1 return code 0
+[  266.0] 
+[  266.0] 08:55:02 B100 lightest 100  | best 100 | ours 0.008 | prefix K 0.006 | best rival prefix K / ours = 0.82 [504 s left]
+[  266.0] 08:55:02 B100 running question all 1 2 | 775 | ours 0.005  [504 s left]
+[  266.0] 08:55:03 B100 running question all 2 5 | 384 | ours 0.004  [504 s left]
+[  266.0] 08:55:03 B100 running question some 1 2 | 2,155 | ours 0.004  [504 s left]
+[  266.0] 08:55:03 B100 Omega and fcc  | 132,100 | ours 0.019 | prefix K 0.012 | best rival prefix K / ours = 0.63 [504 s left]
+[  266.0] 08:55:03 B100 omega rule  | 482,496 | ours 0.014  [504 s left]
+[  266.0] 08:55:03 B100 Omega and bcc  | 280,296 | ours 0.011  [504 s left]
+[  266.0] 08:55:03 B100 Omega and bcc  | 280,296 | prefix K 0.018 | best rival prefix K / ours = 1.57 [504 s left]
+[  266.0] 08:55:03 B100 packing rule  | 550,392 | ours 0.008  [504 s left]
+[  266.0] 08:55:03 B100 enthalpy window  | 365,077 | ours 0.007  [504 s left]
+[  266.0] 08:55:03 B100 Lambda rule  | 118,934 | ours 0.004  [504 s left]
+[  266.0] 08:55:03 B100 glass region  | 3,839,923 | ours 0.016  [504 s left]
+[  266.0] 08:55:03 {"cells": 24, "disagreements": 0, "errors_in_tests": 0, "truth": "0 of 0 equal", "skipped": 0, "failed": 0}
+[  266.0] 08:55:03 finished in 96.3 s; load at the end (11.7626953125, 11.51611328125, 11.51025390625)
+[  282.4] ===== S2 return code 0
+[  282.4] 
+[  282.4] 08:55:18 F4 glass region  | 525,195 | ours 0.004 | prefix K 0.004 | best rival prefix K / ours = 0.92 [489 s left]
+[  282.4] 08:55:18 F4 Omega and bcc  | 166,065 | ours 0.002 | prefix K 0.003 | best rival prefix K / ours = 1.48 [489 s left]
+[  282.4] 08:55:18 F4 Omega and fcc  | 241,582 | ours 0.002 | prefix K 0.002 | best rival prefix K / ours = 1.28 [488 s left]
+[  282.4] 08:55:18 F4 running question  | 0 | ours 0.000 | prefix K 0.001 | best rival prefix K / ours = 1.33 [488 s left]
+[  282.4] 08:55:18 F4 light fcc  | 2 | ours 0.000 | prefix K 0.001 | best rival prefix K / ours = 1.46 [488 s left]
+[  282.4] 08:55:18 F4 light bcc  | 0 | ours 0.001 | prefix K 0.001 | best rival prefix K / ours = 1.13 [488 s left]
+[  282.4] 08:55:18 F4 narrow refractory  | 0 | ours 0.000 | prefix K 0.001 | best rival prefix K / ours = 1.02 [488 s left]
+[  282.4] 08:55:18 F4 all four rules  | 36,372 | ours 0.002 | prefix K 0.003 | best rival prefix K / ours = 1.45 [488 s left]
+[  282.4] 08:55:18 F4 mismatch only  | 672,599 | ours 0.003 | prefix K 0.004 | best rival prefix K / ours = 1.43 [488 s left]
+[  282.4] 08:55:19 F4 enthalpy only  | 879,128 | ours 0.003 | prefix K 0.003 | best rival prefix K / ours = 0.93 [488 s left]
+[  282.4] 08:55:19 F4 hottest 100  | best 100 | ours 0.012 | prefix K 0.005 | best rival prefix K / ours = 0.44 [488 s left]
+[  282.4] 08:55:19 F4 lightest 100  | best 100 | ours 0.008 | prefix K 0.012 | best rival prefix K / ours = 1.56 [487 s left]
+[  282.4] 08:55:19 {"cells": 529, "disagreements": 0, "errors_in_tests": 0, "truth": "0 of 0 equal", "skipped": 0, "failed": 0}
+[  282.4] 08:55:19 finished in 112.6 s; load at the end (11.1015625, 11.390625, 11.4697265625)
+[  282.5] ===== S3 return code 0
+[  282.5] 
+[  282.5] 08:55:10 M100 fcc rule  | 1,224,502 | ours 0.002  [497 s left]
+[  282.5] 08:55:10 truth M100 fcc rule 1,224,502 True
+[  282.5] 08:55:10 M100 bcc rule  | 2,026,907 | ours 0.002  [497 s left]
+[  282.5] 08:55:10 truth M100 bcc rule 2,026,907 True
+[  282.5] 08:55:10 --- two ('Guo and Liu 2011', 'Miracle 2010', (6, 3), False) 497 s left
+[  282.5] 08:55:10     6 pm | every table 8,509 0.0043 of the answers, still pass 1.0 | some table 2,133,499 1.072 times the answers, holds 1.0 of the new ones [496 s left]
+[  282.5] 08:55:10     3 pm | every table 375,193 0.1886 of the answers, still pass 1.0 | some table 2,133,499 1.072 times the answers, holds 1.0 of the new ones [496 s left]
+[  282.5] 08:55:10 --- certain ('B100', ('omega rule', 'Omega and bcc'), (('all', 1, 2),)) 496 s left
+[  282.5] 08:55:10 B100 omega rule  | 482,496 | ours 0.005  [496 s left]
+[  282.5] 08:55:10 B100 omega rule all 1 2 | 301,698 | ours 0.006  [496 s left]
+[  282.5] 08:55:10 B100 Omega and bcc  | 280,296 | ours 0.005  [496 s left]
+[  282.5] 08:55:10 B100 Omega and bcc all 1 2 | 183,564 | ours 0.003  [496 s left]
+[  282.5] 08:55:10 {"cells": 71, "disagreements": 0, "errors_in_tests": 0, "truth": "4 of 4 equal", "skipped": 0, "failed": 0}
+[  282.5] 08:55:10 finished in 103.7 s; load at the end (11.94189453125, 11.5576171875, 11.52392578125)
+[  282.6] 08:55:19 checks 153677918 bad 0 {'S1': {'return_code': 0, 'seconds': 96.3, 'summary': {'cells': 24, 'disagreements': 0, 'errors_in_tests': 0, 'truth': '0 of 0 equal', 'skipped': 0, 'failed': 0}, 'failed': [], 'truth': []}, 'S2': {'return_code': 0, 'seconds': 112.6, 'summary': {'cells': 529, 'disagreements': 0, 'errors_in_tests': 0, 'truth': '0 of 0 equal', 'skipped': 0, 'failed': 0}, 'failed': [], 'truth': []}, 'S3': {'return_code': 0, 'seconds': 103.7, 'summary': {'cells': 71, 'disagreements': 0, 'errors_in_tests': 0, 'truth': '4 of 4 equal', 'skipped': 0, 'failed': 0}, 'failed': [], 'truth': [{'lib': 'B100', 'question': 'fcc rule', 'dynamic_program': 1373610, 'engine': 1373610, 'equal': True}, {'lib': 'B100', 'question': 'bcc rule', 'dynamic_program': 5126507, 'engine': 5126507, 'equal': True}, {'lib': 'M100', 'question': 'fcc rule', 'dynamic_program': 1224502, 'engine': 1224502, 'equal': True}, {'lib': 'M100', 'question': 'bcc rule', 'dynamic_program': 2026907, 'engine': 2026907, 'equal': True}]}} finished in 280.0 s
+return code 0 seconds 282.6
+
+##### cell 3
+31664 bytes 698fefec1d6eee3cada9255a673117fbdccf00591f06df6d23b02887827d2c14
+
+##### cell 4
+===OUT_CHUNK_1_OF_1_BEGIN===
+[42220 characters, kept in the result folder as out.bin]
+===OUT_CHUNK_1_OF_1_END===
+
+##### cell 5
+
+##### cell 6
+
+##### cell 7
+
+##### cell 8
+===RESULT_JSON_BEGIN===
+{"job":"MAT-S0_engine10_test","archive_sha256":"5e4b152b6a05619e26d5d3fb6b8b25862543bf8e29adc7083d6dbdaee1cff441","started_utc":"2026-12-24T08:50:37Z","python":"3.13.18","versions":{"numpy":"2.4.6","scipy":"1.16.3","pandas":"2.2.3","scikit-learn":"1.6.1","numba":"0.64.0","torch":"2.14.1+cpu","pyarrow":"23.0.1"},"machine":{"cpu":"AMD EPYC 7B12","threads":8,"ram_GB":51.0},"return_code":0,"seconds":282.6,"out_sha256":"698fefec1d6eee3cada9255a673117fbdccf00591f06df6d23b02887827d2c14","out_bytes":31664,"files":[["out/S3_quick.json",79388],["out/result.json",5431],["out/S1_quick.json",21087],["out/S2_quick.json",375142]],"result":{"checks":153677918,"bad":0,"runs":{"every digit 1":"seed 1 questions 60 {'density': 34, 'hhi': 28} limits with more than 32 bits 61 | checks 630 bad 0 | settled exactly 181 | questions that the rounded coefficients alone get wrong 11","every digit 2":"seed 2 questions 60 {'hhi': 28, 'density': 32} limits with more than 32 bits 55 | checks 551 bad 0 | settled exactly 127 | questions that the rounded coefficients alone get wrong 6","every digit 3":"seed 3 questions 60 {'hhi': 29, 'density': 29} limits with more than 32 bits 60 | checks 524 bad 0 | settled exactly 137 | questions that the rounded coefficients alone get wrong 9","every digit 4":"seed 4 questions 60 {'density': 21, 'hhi': 31} limits with more than 32 bits 53 | checks 572 bad 0 | settled exactly 142 | questions that the rounded coefficients alone get wrong 6","every digit 5":"seed 5 questions 60 {'density': 24, 'hhi': 30} limits with more than 32 bits 64 | checks 483 bad 0 | settled exactly 157 | questions that the rounded coefficients alone get wrong 10","every digit 6":"seed 6 questions 60 {'density': 33, 'hhi': 25} limits with more than 32 bits 63 | checks 546 bad 0 | settled exactly 152 | questions that the rounded coefficients alone get wrong 11","logarithms 1":"seed 1 questions 41 {'omega': 20, 'lambda': 11, 'entropy': 10} | checks 616 bad 0 | alloys within 1e-8 of the limit 12837 | settled with 19 digits 142285 closest 1.0e-13 | questions that the rounded table alone gets wrong 20","logarithms 2":"seed 2 questions 43 {'omega': 20, 'entropy': 14, 'lambda': 9} | checks 654 bad 0 | alloys within 1e-8 of the limit 7244 | settled with 19 digits 82549 closest 1.0e-13 | questions that the rounded table alone gets wrong 25","logarithms 3":"seed 3 questions 41 {'entropy': 9, 'omega': 21, 'lambda': 11} | checks 603 bad 0 | alloys within 1e-8 of the limit 5999 | settled with 19 digits 66516 closest 1.0e-13 | questions that the rounded table alone gets wrong 12","logarithms 4":"seed 4 questions 43 {'entropy': 5, 'omega': 31, 'lambda': 7} | checks 637 bad 0 | alloys within 1e-8 of the limit 1862 | settled with 19 digits 21075 closest 1.0e-13 | questions that the rounded table alone gets wrong 20","tables 5":{"alloys":149525,"forms":298798,"random_tables":7476250,"corners":2829560,"engine":216,"bad":0,"certain":17175,"possible":26160,"plain":20467,"near":0},"tables 6":{"alloys":70396,"forms":139276,"random_tables":3519800,"corners":1131520,"engine":216,"bad":0,"certain":20908,"possible":28081,"plain":25337,"near":0},"agree 901":"seed 901 cases 70 nonempty 50 with table tolerance 13 refused 4 checks 1410 bad 0 limits 144 {'std': 17, 'rstd': 8, 'mean': 33, 'hhi': 13, 'hmix': 13, 'gamma': 6, 'omega': 9, 'range': 9, 'density': 6, 'lambda': 18, 'delta': 6, 'entropy': 6}","agree 902":"seed 902 cases 70 nonempty 51 with table tolerance 12 refused 2 checks 1447 bad 0 limits 161 {'entropy': 11, 'lambda': 21, 'mean': 23, 'std': 23, 'hmix': 11, 'delta': 6, 'density': 12, 'hhi': 16, 'omega': 10, 'range': 15, 'gamma': 7, 'rstd': 6}","agree 903":"seed 903 cases 70 nonempty 48 with table tolerance 17 refused 1 checks 1385 bad 0 limits 182 {'lambda': 30, 'hhi': 10, 'delta': 14, 'density': 14, 'omega': 15, 'range': 11, 'std': 25, 'mean': 23, 'gamma': 8, 'rstd': 8, 'hmix': 13, 'entropy': 11}","agree 6 to 8 911":"seed 911 cases 25 nonempty 13 with table tolerance 5 refused 0 checks 421 bad 0 limits 61 {'lambda': 8, 'entropy': 4, 'delta': 2, 'std': 14, 'mean': 11, 'hhi': 2, 'rstd': 3, 'density': 5, 'omega': 5, 'range': 3, 'hmix': 1, 'gamma': 3}","agree 6 to 8 912":"seed 912 cases 25 nonempty 18 with table tolerance 3 refused 0 checks 495 bad 0 limits 49 {'delta': 4, 'entropy': 3, 'density': 2, 'std': 7, 'lambda': 3, 'rstd': 5, 'range': 5, 'hhi': 4, 'mean': 7, 'gamma': 3, 'hmix': 4, 'omega': 2}","published ideas 41":"seed 41 queries 60 nonempty 58 checks 180 bad 0","audit 21":"seed 21 queries 25 audited boxes 13758 candidates 98384979 errors 0 {'lambda': 1146, 'range': 565, 'mean': 485, 'std': 7392, 'hhi': 698, 'rstd': 5204, 'delta': 4471, 'gamma': 92, 'hmix': 146, 'omega': 2198, 'entropy': 2373}","audit 22":"seed 22 queries 25 audited boxes 13705 candidates 39886149 errors 0 {'std': 2729, 'lambda': 2744, 'delta': 4799, 'gamma': 246, 'omega': 502, 'range': 1304, 'mean': 3731, 'rstd': 7592, 'entropy': 54, 'density': 253, 'hhi': 19}","S1":{"return_code":0,"seconds":96.3,"summary":{"cells":24,"disagreements":0,"errors_in_tests":0,"truth":"0 of 0 equal","skipped":0,"failed":0},"failed":[],"truth":[]},"S2":{"return_code":0,"seconds":112.6,"summary":{"cells":529,"disagreements":0,"errors_in_tests":0,"truth":"0 of 0 equal","skipped":0,"failed":0},"failed":[],"truth":[]},"S3":{"return_code":0,"seconds":103.7,"summary":{"cells":71,"disagreements":0,"errors_in_tests":0,"truth":"4 of 4 equal","skipped":0,"failed":0},"failed":[],"truth":[{"lib":"B100","question":"fcc rule","dynamic_program":1373610,"engine":1373610,"equal":true},{"lib":"B100","question":"bcc rule","dynamic_program":5126507,"engine":5126507,"equal":true},{"lib":"M100","question":"fcc rule","dynamic_program":1224502,"engine":1224502,"equal":true},{"lib":"M100","question":"bcc rule","dynamic_program":2026907,"engine":2026907,"equal":true}]}},"seconds":280.0}}
+===RESULT_JSON_END===

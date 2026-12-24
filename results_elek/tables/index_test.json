@@ -1,0 +1,10 @@
+{
+ "source": "a record of ours: test of the independent baselines",
+ "compositions": 102070584,
+ "descriptors": 12,
+ "index_ms": 3.7,
+ "best_without_store_ms": 37,
+ "bytes_per_candidate": 16,
+ "main_library": 2476989523008,
+ "terabytes_for_the_main_library": 39.631832368128
+}

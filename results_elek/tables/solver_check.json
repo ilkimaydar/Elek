@@ -1,0 +1,12 @@
+{
+ "source": "a record of ours: a general solver on the same query",
+ "status": "OPTIMAL",
+ "found": 1540,
+ "first_s": 0.19277143478393555,
+ "seconds": 2.043046474456787,
+ "library": "one element set, 2 at.%",
+ "question": "light bcc",
+ "solver": "CP-SAT, all answers",
+ "answers": 1540,
+ "equal": true
+}

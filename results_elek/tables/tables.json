@@ -1,0 +1,465 @@
+[
+ {
+  "name": "table main",
+  "source": "table_main.csv",
+  "columns": [
+   {
+    "field": "question",
+    "head": "Query",
+    "rename": {
+     "Omega, size": "$\\Omega$, size",
+     "Omega, size, fcc": "$\\Omega$, size, fcc",
+     "Omega, size, bcc": "$\\Omega$, size, bcc"
+    }
+   },
+   {
+    "field": "share_percent",
+    "head": "Share (%)",
+    "format": "sig2",
+    "align": "r"
+   },
+   {
+    "field": "ours_s",
+    "head": "Ours (s)",
+    "format": ".3f"
+   },
+   {
+    "field": "prefix_s",
+    "head": "Prefix (s)",
+    "format": ".2f"
+   },
+   {
+    "field": "scan_s",
+    "head": "Scan (s)",
+    "format": ".2f"
+   },
+   {
+    "field": "trees_s",
+    "head": "Trees (s)",
+    "format": ".2f",
+    "align": "r"
+   },
+   {
+    "field": "ratio",
+    "head": "Speedup",
+    "format": ".1f",
+    "align": "r"
+   },
+   {
+    "field": "answers_billion",
+    "head": "Alloys that pass (billion)",
+    "format": "sig3",
+    "align": "r"
+   },
+   {
+    "field": "large_s",
+    "head": "Ours (s)",
+    "format": ".1f",
+    "align": "r"
+   },
+   {
+    "field": "large_prefix_s",
+    "head": "Prefix (s)",
+    "format": ".0f",
+    "align": "r"
+   },
+   {
+    "field": "large_ratio",
+    "head": "Speedup",
+    "format": ".1f",
+    "align": "r"
+   }
+  ],
+  "rules_after": {
+   "field": "kind"
+  },
+  "groups": [
+   {
+    "head": "Small library, 14 metals",
+    "columns": [
+     "share_percent",
+     "ours_s",
+     "prefix_s",
+     "scan_s",
+     "trees_s",
+     "ratio"
+    ]
+   },
+   {
+    "head": "Main library, 40 metals",
+    "columns": [
+     "answers_billion",
+     "large_s",
+     "large_prefix_s",
+     "large_ratio"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "table exact",
+  "source": "table_exact.csv",
+  "columns": [
+   {
+    "field": "test",
+    "head": "Test"
+   },
+   {
+    "field": "number",
+    "head": "Number",
+    "format": ",d"
+   },
+   {
+    "field": "of",
+    "head": "Unit"
+   },
+   {
+    "field": "alloys",
+    "head": "Alloys listed",
+    "format": ",d"
+   },
+   {
+    "field": "wrong",
+    "head": "Wrong",
+    "format": "d"
+   }
+  ]
+ },
+ {
+  "name": "table questions",
+  "source": "table_questions.csv",
+  "columns": [
+   {
+    "field": "question",
+    "head": "Query",
+    "rename": {
+     "Omega, size": "$\\Omega$, size",
+     "Omega, size, fcc": "$\\Omega$, size, fcc",
+     "Omega, size, bcc": "$\\Omega$, size, bcc"
+    }
+   },
+   {
+    "field": "text",
+    "head": "Limits",
+    "align": "p"
+   }
+  ],
+  "rules_after": {
+   "field": "kind"
+  }
+ },
+ {
+  "name": "table times",
+  "source": "table_times.csv",
+  "columns": [
+   {
+    "field": "question",
+    "head": "Query",
+    "rename": {
+     "Omega, size": "$\\Omega$, size",
+     "Omega, size, fcc": "$\\Omega$, size, fcc",
+     "Omega, size, bcc": "$\\Omega$, size, bcc"
+    }
+   },
+   {
+    "field": "share_percent",
+    "head": "Share (%)",
+    "format": "sig2"
+   },
+   {
+    "field": "ours_s",
+    "head": "Ours",
+    "format": ".3f"
+   },
+   {
+    "field": "prefix_s",
+    "head": "Prefix",
+    "format": ".2f"
+   },
+   {
+    "field": "scan_s",
+    "head": "Scan",
+    "format": ".2f"
+   },
+   {
+    "field": "trees_s",
+    "head": "Trees",
+    "format": ".2f",
+    "align": "r"
+   },
+   {
+    "field": "ratio",
+    "head": "Speedup",
+    "format": ".1f"
+   }
+  ],
+  "rules_after": {
+   "field": "kind"
+  }
+ },
+ {
+  "name": "table all",
+  "source": "table_all.csv",
+  "columns": [
+   {
+    "field": "question",
+    "head": "Query"
+   }
+  ],
+  "pivot": {
+   "index": "question",
+   "columns": "library",
+   "values": "ours_s",
+   "format": "sig2",
+   "order": [
+    "10/5/5",
+    "15/5/5",
+    "23/5/5",
+    "33/5/5",
+    "40/5/5",
+    "14/5/5",
+    "14/5/2",
+    "14/5/1",
+    "40/4/1",
+    "23/5/1",
+    "40/5/1"
+   ]
+  },
+  "rename": {
+   "Omega, size": "$\\Omega$, size",
+   "Omega, size, fcc": "$\\Omega$, size, fcc",
+   "Omega, size, bcc": "$\\Omega$, size, bcc"
+  }
+ },
+ {
+  "name": "table all",
+  "source": "table_all.csv",
+  "columns": [
+   {
+    "field": "question",
+    "head": "Query"
+   }
+  ],
+  "pivot": {
+   "index": "question",
+   "columns": "library",
+   "values": "ratio",
+   "format": "sig2",
+   "order": [
+    "10/5/5",
+    "15/5/5",
+    "23/5/5",
+    "33/5/5",
+    "40/5/5",
+    "14/5/5",
+    "14/5/2",
+    "14/5/1",
+    "40/4/1",
+    "23/5/1",
+    "40/5/1"
+   ]
+  },
+  "rename": {
+   "Omega, size": "$\\Omega$, size",
+   "Omega, size, fcc": "$\\Omega$, size, fcc",
+   "Omega, size, bcc": "$\\Omega$, size, bcc"
+  }
+ },
+ {
+  "name": "table drawn",
+  "source": "table_drawn.csv",
+  "columns": [
+   {
+    "field": "number",
+    "head": "No.",
+    "format": "d"
+   },
+   {
+    "field": "text",
+    "head": "Limits",
+    "align": "p"
+   },
+   {
+    "field": "share_percent",
+    "head": "Share (%)",
+    "format": "sig2",
+    "align": "r",
+    "rename": {
+     "1.578937129961127e-09": "$1.6 \\times 10^{-9}$"
+    }
+   },
+   {
+    "field": "ours_s",
+    "head": "Ours (s)",
+    "format": ".2f"
+   },
+   {
+    "field": "prefix_s",
+    "head": "Prefix (s)",
+    "format": ".1f"
+   },
+   {
+    "field": "ratio",
+    "head": "Speedup",
+    "format": ".1f"
+   }
+  ]
+ },
+ {
+  "name": "table others",
+  "source": "table_others.csv",
+  "columns": [
+   {
+    "field": "question",
+    "head": "Query",
+    "rename": {
+     "Omega, size": "$\\Omega$, size",
+     "Omega, size, fcc": "$\\Omega$, size, fcc",
+     "Omega, size, bcc": "$\\Omega$, size, bcc"
+    }
+   },
+   {
+    "field": "trees_s",
+    "head": "Trees",
+    "format": ".2f"
+   },
+   {
+    "field": "ours_s",
+    "head": "Ours",
+    "format": ".3f"
+   },
+   {
+    "field": "prefix_s",
+    "head": "Prefix",
+    "format": ".2f"
+   },
+   {
+    "field": "trees_cpu_s",
+    "head": "Trees",
+    "format": ".1f"
+   },
+   {
+    "field": "ours_cpu_s",
+    "head": "Ours",
+    "format": ".2f"
+   },
+   {
+    "field": "prefix_cpu_s",
+    "head": "Prefix",
+    "format": ".1f"
+   }
+  ],
+  "rules_after": {
+   "field": "kind"
+  },
+  "groups": [
+   {
+    "head": "Wall-clock (s)",
+    "columns": [
+     "trees_s",
+     "ours_s",
+     "prefix_s"
+    ]
+   },
+   {
+    "head": "Processor (s)",
+    "columns": [
+     "trees_cpu_s",
+     "ours_cpu_s",
+     "prefix_cpu_s"
+    ]
+   }
+  ]
+ },
+ {
+  "name": "table made",
+  "source": "table_made.csv",
+  "columns": [
+   {
+    "field": "formula",
+    "head": "Alloy",
+    "rename": {
+     "Al0.214 Nb0.714 Ta0.714 Ti Zr0.929": "\\ce{Al0.214Nb0.714Ta0.714TiZr0.929}",
+     "Al0.25 Mo Nb Ti V": "\\ce{Al0.25MoNbTiV}",
+     "Al0.25 Nb Ta Ti V": "\\ce{Al0.25NbTaTiV}",
+     "Al0.5 Mo Nb Ti V": "\\ce{Al0.5MoNbTiV}",
+     "Al0.5 Nb Ta Ti V": "\\ce{Al0.5NbTaTiV}",
+     "Al0.6 Mo Ta Ti V": "\\ce{Al0.6MoTaTiV}",
+     "Co Cr Mo Nb Ti0.4": "\\ce{CoCrMoNbTi0.4}",
+     "Hf Mo Nb Ti Zr": "\\ce{HfMoNbTiZr}",
+     "Hf Mo0.5 Nb Ti V0.5": "\\ce{HfMo0.5NbTiV0.5}",
+     "Hf0.333 Nb0.333 Ta0.333 Ti Zr0.667": "\\ce{Hf0.333Nb0.333Ta0.333TiZr0.667}",
+     "Hf0.5 Nb0.667 Ta0.333 Ti Zr0.833": "\\ce{Hf0.5Nb0.667Ta0.333TiZr0.833}",
+     "Mo Nb Ti V0.25 Zr": "\\ce{MoNbTiV0.25Zr}",
+     "Mo Nb Ti V0.3 Zr": "\\ce{MoNbTiV0.3Zr}",
+     "Mo Nb Ti V0.5 Zr": "\\ce{MoNbTiV0.5Zr}",
+     "Mo Nb Ti V0.75 Zr": "\\ce{MoNbTiV0.75Zr}",
+     "Mo Nb0.5 Ti0.5 V0.5 Zr0.5": "\\ce{MoNb0.5Ti0.5V0.5Zr0.5}",
+     "Mo Nb0.588 Ti0.588 V0.588 Zr0.588": "\\ce{MoNb0.588Ti0.588V0.588Zr0.588}",
+     "Mo Nb0.667 Ti0.667 V0.2 Zr0.667": "\\ce{MoNb0.667Ti0.667V0.2Zr0.667}",
+     "Mo Nb0.667 Ti0.667 V0.667 Zr0.667": "\\ce{MoNb0.667Ti0.667V0.667Zr0.667}",
+     "Mo Nb0.769 Ti0.769 V0.231 Zr0.769": "\\ce{MoNb0.769Ti0.769V0.231Zr0.769}",
+     "Mo Nb0.769 Ti0.769 V0.769 Zr0.769": "\\ce{MoNb0.769Ti0.769V0.769Zr0.769}",
+     "Mo0.3 Nb Ti V Zr": "\\ce{Mo0.3NbTiVZr}",
+     "Mo0.333 Nb0.333 Ti0.333 V Zr0.333": "\\ce{Mo0.333Nb0.333Ti0.333VZr0.333}",
+     "Mo0.5 Nb Ti V Zr": "\\ce{Mo0.5NbTiVZr}",
+     "Mo0.5 Nb Ti V0.3 Zr": "\\ce{Mo0.5NbTiV0.3Zr}",
+     "Mo0.5 Nb0.5 Ti0.5 V Zr0.5": "\\ce{Mo0.5Nb0.5Ti0.5VZr0.5}",
+     "Mo0.667 Nb0.667 Ti0.667 V Zr0.667": "\\ce{Mo0.667Nb0.667Ti0.667VZr0.667}",
+     "Mo0.7 Nb Ti V Zr": "\\ce{Mo0.7NbTiVZr}",
+     "Mo0.7 Nb Ti V0.3 Zr": "\\ce{Mo0.7NbTiV0.3Zr}",
+     "Al0.25 Nb Ta Ti Zr": "\\ce{Al0.25NbTaTiZr}",
+     "Co Cr Mo Nb Ti": "\\ce{CoCrMoNbTi}",
+     "Co Cr Mo Nb Ti0.2": "\\ce{CoCrMoNbTi0.2}",
+     "Co Cr Mo Nb Ti0.5": "\\ce{CoCrMoNbTi0.5}",
+     "Cr Fe Mo Nb Ti": "\\ce{CrFeMoNbTi}",
+     "Cr Fe Mo Nb V": "\\ce{CrFeMoNbV}",
+     "Fe Mo Nb Ti V": "\\ce{FeMoNbTiV}",
+     "Hf Nb Ti V Zr": "\\ce{HfNbTiVZr}",
+     "Hf0.5 Mo0.5 Nb Ti Zr": "\\ce{Hf0.5Mo0.5NbTiZr}",
+     "Mo Nb Ti V Zr": "\\ce{MoNbTiVZr}",
+     "Nb Ta Ti V Zr": "\\ce{NbTaTiVZr}"
+    }
+   },
+   {
+    "field": "phases",
+    "head": "Phases"
+   },
+   {
+    "field": "studies",
+    "head": "Studies",
+    "format": "d"
+   },
+   {
+    "field": "omega",
+    "head": "$\\Omega$",
+    "format": ".1f"
+   },
+   {
+    "field": "mismatch",
+    "head": "Mismatch (%)",
+    "format": ".2f"
+   },
+   {
+    "field": "electron_count",
+    "head": "Electrons",
+    "format": ".2f"
+   },
+   {
+    "field": "density",
+    "head": "Density (g/cm³)",
+    "format": ".2f"
+   },
+   {
+    "field": "melting",
+    "head": "Melting (K)",
+    "format": ",.0f"
+   },
+   {
+    "field": "supply",
+    "head": "Supply",
+    "format": ",.0f"
+   }
+  ]
+ }
+]

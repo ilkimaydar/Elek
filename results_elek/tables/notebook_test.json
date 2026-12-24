@@ -1,0 +1,18 @@
+{
+ "source": "a record of ours: test of the notebook on Google Colab",
+ "how": "nbconvert",
+ "return_code": 0,
+ "passed": 25,
+ "failed": 0,
+ "seconds": 301.9,
+ "processors": 2,
+ "cpu": [
+  "AMD EPYC 7B12"
+ ],
+ "machine": {
+  "cpu": "AMD EPYC 7B12",
+  "threads": 8,
+  "ram_GB": 51.0
+ },
+ "started_utc": "2026-12-24T12:17:25Z"
+}

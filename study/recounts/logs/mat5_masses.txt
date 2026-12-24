@@ -1,0 +1,4 @@
+metals 8 N 100 library 210805056: answers with the masses of the table 23600434, with the rounded masses 23603643; added 3457, lost 248 (four other limits met: density decided differently 120, supply index 4689)
+
+real	0m8.280s
+user	0m1.974s

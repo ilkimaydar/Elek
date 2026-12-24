@@ -1,0 +1,30 @@
+{
+ "parts": {
+  "value": 5,
+  "what": "metals per alloy in the main library"
+ },
+ "box_lo": {
+  "value": 20,
+  "what": "box of Fig. 2(a), smallest amount in percent"
+ },
+ "box_hi": {
+  "value": 23,
+  "what": "box of Fig. 2(a), largest amount in percent"
+ },
+ "store_pool": {
+  "value": 15,
+  "what": "metals in the library of Huang et al., read in the article"
+ },
+ "store_parts": {
+  "value": 6,
+  "what": "metals per alloy there"
+ },
+ "store_lo": {
+  "value": 5,
+  "what": "smallest amount there, percent"
+ },
+ "store_hi": {
+  "value": 35,
+  "what": "largest amount there, percent"
+ }
+}

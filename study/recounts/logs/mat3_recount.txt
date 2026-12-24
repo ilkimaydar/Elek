@@ -1,0 +1,17 @@
+metals 10 N 100 table step 0.01 K question 0: library 948622752 answers 24253352, decided with 113 bits 0, closest 1
+
+real	0m26.724s
+user	0m5.095s
+sys	0m0.012s
+metals 7 N 100 table step 0.01 K question 0: library 79051896 answers 2034675, decided with 113 bits 0, closest 1
+
+real	0m2.094s
+user	0m0.405s
+metals 8 N 200 table step 0.1 K question 0: library 3549910056 answers 67247422, decided with 113 bits 0, closest 1
+
+real	1m37.576s
+user	0m19.924s
+metals 8 N 200 table step 0.01 K question 0: library 3549910056 answers 67247406, decided with 113 bits 0, closest 1
+
+real	2m22.367s
+user	0m24.171s

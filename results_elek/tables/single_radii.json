@@ -1,0 +1,36 @@
+{
+ "rule": "Omega >= 1.1 and mismatch <= 6.6 percent",
+ "library": "six of 15 metals, 5 to 35 percent",
+ "sample": 1000000,
+ "seed": 20261226,
+ "accepted": 0.45835,
+ "rows": [
+  {
+   "eps_pm": 1.0,
+   "certain_single": 0.7980015272171921,
+   "possible_single": 1.1905748881858842,
+   "certain_rms": 0.7620988327697175,
+   "possible_rms": 1.241669030217083,
+   "open_single_of_library": 0.179936,
+   "open_rms_of_library": 0.219811
+  },
+  {
+   "eps_pm": 2.0,
+   "certain_single": 0.5537994982000655,
+   "possible_single": 1.4016297589178575,
+   "certain_rms": 0.4849809097850987,
+   "possible_rms": 1.4997643722046472,
+   "open_single_of_library": 0.388603,
+   "open_rms_of_library": 0.465126
+  },
+  {
+   "eps_pm": 6.0,
+   "certain_single": 0.005203447147376459,
+   "possible_single": 1.9794152939893095,
+   "certain_rms": 0.0009796007417912076,
+   "possible_rms": 1.9832071561034144,
+   "open_single_of_library": 0.90488,
+   "open_rms_of_library": 0.908554
+  }
+ ]
+}

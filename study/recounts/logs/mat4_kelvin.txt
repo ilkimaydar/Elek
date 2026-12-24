@@ -1,0 +1,4 @@
+N 200: answers with the table in 0.01 K 67247406, in 0.1 K 67247422; added by the rounding 16, lost by it 0, too close to tell 0
+
+real	3m14.690s
+user	0m35.038s

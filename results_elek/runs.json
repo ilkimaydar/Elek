@@ -1,0 +1,30 @@
+{
+ "machine": "Google Colab, high-memory runtime without a graphics processor: 8 virtual processors (AMD EPYC 7B12), 51 GB of memory, Python 3.13, g++ 13.3",
+ "made-up data if set": [],
+ "runs": [
+  {
+   "name": "S0",
+   "what": "random tests of every method before the runs",
+   "command": "cd code; python3 run_job.py quick_short.py S0",
+   "minutes": 4.7
+  },
+  {
+   "name": "S1",
+   "what": "main library of 2.48 trillion alloys",
+   "command": "cd code; python3 run_job.py short.py S1",
+   "minutes": 26.8
+  },
+  {
+   "name": "S2",
+   "what": "drawn questions, all methods, coarse grids, published library",
+   "command": "cd code; python3 run_job.py short.py S2",
+   "minutes": 24.3
+  },
+  {
+   "name": "S3",
+   "what": "counts for uncertain tables, rules in pairs, tests",
+   "command": "cd code; python3 run_job.py short.py S3",
+   "minutes": 26.5
+  }
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "made_utc": "2026-12-24T09:16:19Z",
+ "program": "recounts/full_recount.cpp",
+ "program_sha256": "a24d953b4b9f3f7e977c6ae0a6cd2dafdd51ef20fc9298b4daf682d17f860544",
+ "tables_sha256": "766dd35192e9b9ad1b8594fbf4b2221aa65df8cc80d7d9e1a2bc06dc7489cce7",
+ "engine_sha256": "48183c0a5a4c8967a6069b04e95095186e8abf19075901549836f4d3c2c6ffd9",
+ "metals": [
+  "Mg",
+  "Ca",
+  "Sc",
+  "Cu",
+  "Ge",
+  "Y",
+  "Zr",
+  "Rh",
+  "Ag",
+  "Cd",
+  "Sn",
+  "Ta",
+  "Au",
+  "Bi"
+ ],
+ "recount": {
+  "metals": 14,
+  "N": 100,
+  "parts": 1,
+  "part": 0,
+  "sets": 2002,
+  "sets_done": 2002,
+  "library": 7536280752,
+  "computed": 661649147,
+  "answers": 2983586,
+  "closer_than_1e-10_to_the_limit_on_omega": 0,
+  "seconds": 7.2,
+  "threads": 1
+ },
+ "search": {
+  "ours": {
+   "count": 2983586,
+   "library": 7536280752,
+   "cpu": 0.03096
+  },
+  "kprefix": {
+   "count": 2983586,
+   "library": 7536280752,
+   "cpu": 1.17757
+  }
+ },
+ "every_alloy_computed": [
+  {
+   "metals": 14,
+   "N": 100,
+   "parts": 3,
+   "part": 0,
+   "sets": 668,
+   "sets_done": 668,
+   "library": 2514603168,
+   "computed": 2514603168,
+   "answers": 604215,
+   "closer_than_1e-10_to_the_limit_on_omega": 0,
+   "seconds": 21.0,
+   "threads": 1
+  },
+  {
+   "metals": 14,
+   "N": 100,
+   "parts": 3,
+   "part": 1,
+   "sets": 667,
+   "sets_done": 667,
+   "library": 2510838792,
+   "computed": 2510838792,
+   "answers": 1120923,
+   "closer_than_1e-10_to_the_limit_on_omega": 0,
+   "seconds": 23.6,
+   "threads": 1
+  },
+  {
+   "metals": 14,
+   "N": 100,
+   "parts": 3,
+   "part": 2,
+   "sets": 667,
+   "sets_done": 667,
+   "library": 2510838792,
+   "computed": 2510838792,
+   "answers": 1258448,
+   "closer_than_1e-10_to_the_limit_on_omega": 0,
+   "seconds": 22.1,
+   "threads": 1
+  }
+ ]
+}

@@ -1,0 +1,6 @@
+{
+ "source": "study/results/gabski_engine10.json",
+ "limits": "mixing enthalpy -35 to -8.5 kJ/mol, entropy at least 7 J/(mol K), mismatch at least 9 percent; Ti-Zr-Cu-Ni, steps of one percent, amounts of zero allowed (176,851 points)",
+ "guo_liu": 71376,
+ "miracle": 52004
+}

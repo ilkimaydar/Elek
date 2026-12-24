@@ -1,0 +1,16 @@
+key,value,unit,work,place
+store.alloys,53867048235,alloys,huang2026,"5,005 sets of six of 15 metals x 10,762,647 mixtures; counted again by us"
+store.tb,17.5,TB,huang2026,size of the files
+store.query_s,202,s,huang2026,3 min 22 s for a query of all files
+lit.davies,4.1393154023,trillion,davies2016computational,"Table 1: 4,139,315,402,300 quaternary formulas"
+lit.park,16.902534325,billion,park2025mapping,"16,902,534,325 distinct quaternary compositions"
+lit.shi,1.5,billion,shi2000combinatorial,abstract: 1.5 billion products
+lit.spaceprop,340,quadrillion,luebbers2024spaceprop2,Table 1: BICLAIM 3.4e17 products
+lit.gabski,70803,alloys,gabski2020,"caption of Fig. 7: 70,803 data points in the glass-forming region of Ti-Zr-Cu-Ni; read by us on 2026-12-24"
+store.cores,500,cores,huang2026,"the computation took about one week on 500 cores (read by us)"
+lit.precision,6,pm,miracle2010,Section 2.1: the assessed precision is 6 pm (read by us)
+lit.chen.n,134,alloys,chen2023map,"Table 1, first rule: 73 single-phase and 61 other alloys of equal parts"
+lit.chen.single,95,percent,chen2023map,Table 1
+lit.chen.multi,80,percent,chen2023map,Table 1
+lit.bench.n,7127,alloys,fieser2026heabench,Section 3.2
+lit.miedema,4.2,kJ/mol,deffrennes2024,"arXiv 2406.11004, p. 9: a mean absolute error (MAE) of 4.2 kJ/mol is obtained; 375 binary systems, model of Miedema"

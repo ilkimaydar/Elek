@@ -1,0 +1,6 @@
+rule,limits,answers,alloys,source
+solid-solution window,"enthalpy of mixing from -22 to 7 kJ/mol, size mismatch at most 8.5 percent, entropy of mixing at least 11 J/(mol K)",34519518,424175752,"counted with the search of this repository, 2026-12-24; the run before the final one gave the same number"
+Omega and mismatch,"Omega at least 1.1, size mismatch at most 6.6 percent",30823555,424175752,"study/results/final_best.csv, library G50"
+enthalpy window,"enthalpy of mixing above -11.6 and below 3.2 kJ/mol, size mismatch below 6.6 percent",24808769,424175752,"study/results/final_best.csv, library G50"
+packing parameter,"packing parameter below 1.175",30086392,424175752,"study/results/final_best.csv, library G50"
+entropy over mismatch,"entropy of mixing over squared size mismatch above 0.96",7622540,424175752,"study/results/final_best.csv, library G50"

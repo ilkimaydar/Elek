@@ -1,0 +1,78 @@
+{
+ "source": "a record of ours: rounding margins of random boxes",
+ "what": "largest bound of the rounding error over the margin, random boxes, limits on the pair sum, on Omega and on the entropy over the squared mismatch",
+ "rows": [
+  {
+   "limit": "Omega, box excluded, |H| up to 30 kJ/mol, N (20, 50, 100, 200)",
+   "boxes": 29761,
+   "largest": 0.075
+  },
+  {
+   "limit": "Omega, box accepted, |H| up to 30 kJ/mol, N (20, 50, 100, 200)",
+   "boxes": 163007,
+   "largest": 0.26
+  },
+  {
+   "limit": "Omega, box excluded, |H| up to 200 kJ/mol, N (20, 50, 100, 200)",
+   "boxes": 30061,
+   "largest": 0.103
+  },
+  {
+   "limit": "Omega, box accepted, |H| up to 200 kJ/mol, N (20, 50, 100, 200)",
+   "boxes": 163385,
+   "largest": 0.337
+  },
+  {
+   "limit": "Omega, box excluded, |H| up to 200 kJ/mol, N (100,)",
+   "boxes": 29243,
+   "largest": 0.087
+  },
+  {
+   "limit": "Omega, box accepted, |H| up to 200 kJ/mol, N (100,)",
+   "boxes": 162952,
+   "largest": 0.306
+  },
+  {
+   "limit": "Omega, box excluded, |H| up to 200 kJ/mol, N (200,)",
+   "boxes": 33042,
+   "largest": 0.104
+  },
+  {
+   "limit": "Omega, box accepted, |H| up to 200 kJ/mol, N (200,)",
+   "boxes": 167187,
+   "largest": 0.312
+  },
+  {
+   "limit": "entropy over mismatch (a)",
+   "boxes": 289770,
+   "largest": 0.24
+  },
+  {
+   "limit": "entropy over mismatch (b), counted",
+   "boxes": 102008,
+   "largest": 0.156
+  },
+  {
+   "limit": "entropy over mismatch (b), dropped",
+   "boxes": 102474,
+   "largest": 0.097
+  },
+  {
+   "limit": "entropy over mismatch (a), values up to 2010",
+   "boxes": 289606,
+   "largest": 0.279
+  },
+  {
+   "limit": "entropy over mismatch (b), counted, values up to 2010",
+   "boxes": 90902,
+   "largest": 0.174
+  },
+  {
+   "limit": "entropy over mismatch (b), dropped, values up to 2010",
+   "boxes": 97495,
+   "largest": 0.111
+  }
+ ],
+ "boxes": 1750893,
+ "largest": 0.337
+}

@@ -1,0 +1,21 @@
+kind,question,limits,text
+selective,Six limits of the designer,6,"Ω at least 1.1; size mismatch at most 6.6 %; electron count below 6.87; density below 9 g/cm³; melting temperature at least 2,273 K; supply index at most 4,500"
+selective,Light fcc alloys,6,Ω at least 1.1; size mismatch at most 6.6 %; electron count at least 8; density at most 7 g/cm³; entropy at least 1.35 R; enthalpy from −15 to 5 kJ/mol
+selective,Light bcc alloys,8,"Entropy at least 1.35 R; size mismatch below 6.6 %; relative spread of the electronegativity below 10 %; enthalpy from −15 to 5 kJ/mol; Ω at least 1.1; density at most 6.5 g/cm³; electron count below 6.87; melting temperature at least 1,800 K"
+selective,Narrow refractory window,7,"Electron count from 4.3 to 4.6; melting temperature at least 2,300 K; density at most 8 g/cm³; size mismatch at most 5 %; enthalpy from −5 to 5 kJ/mol; spread of the electronegativity at most 0.2; entropy at least 1.35 R"
+selective,Four solid-solution rules,5,Ω at least 1.1; size mismatch at most 6.6 %; enthalpy between −11.6 and 3.2 kJ/mol; entropy over squared mismatch above 0.96; packing parameter below 1.175
+selective,"Best 100, melting",4,Ω at least 1.1; size mismatch at most 6.6 %; electron count below 6.87; density below 9 g/cm³; the 100 alloys with the highest melting temperature
+selective,"Best 100, low mass",4,"Ω at least 1.1; size mismatch at most 6.6 %; electron count below 6.87; melting temperature at least 2,273 K; the 100 alloys with the lowest mean molar mass"
+broad,"Omega, size",2,Ω at least 1.1; size mismatch at most 6.6 %
+broad,"Omega, size, fcc",3,Ω at least 1.1; size mismatch at most 6.6 %; electron count at least 8
+broad,"Omega, size, bcc",3,Ω at least 1.1; size mismatch at most 6.6 %; electron count below 6.87
+broad,"Enthalpy, size",2,Enthalpy between −11.6 and 3.2 kJ/mol; size mismatch below 6.6 %
+broad,Entropy over size,1,Entropy over squared mismatch above 0.96
+broad,Packing,1,Packing parameter below 1.175
+broad,Size alone,1,Size mismatch at most 6.6 %
+broad,Enthalpy alone,1,Enthalpy between −11.6 and 3.2 kJ/mol
+broad,Metallic glasses,3,Size mismatch at least 9 %; enthalpy from −49 to −5.5 kJ/mol; entropy at least 7 J/(mol K)
+control,"Electrons, fcc",1,Electron count at least 8
+control,"Electrons, bcc",1,Electron count below 6.87
+control,High entropy,1,Entropy above 1.5 R
+control,Density 6.5,1,Density at most 6.5 g/cm³

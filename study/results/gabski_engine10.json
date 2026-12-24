@@ -1,0 +1,92 @@
+[
+ {
+  "radii": "Miracle (matminer 0.10.1)",
+  "Ti_Zr_Cu_Ni": [
+   142.0,
+   158.0,
+   126.0,
+   126.0
+  ],
+  "four_metals": 49219,
+  "with_zeros": 52004,
+  "against_print": -26.55
+ },
+ {
+  "radii": "Guo and Liu 2011, Table 1",
+  "Ti_Zr_Cu_Ni": [
+   146.2,
+   160.3,
+   127.8,
+   124.6
+  ],
+  "four_metals": 68130,
+  "with_zeros": 71376,
+  "against_print": 0.81
+ },
+ {
+  "radii": "AtomicRadius of matminer 0.10.1 (its README: from pymatgen, which used the Wikipedia data page)",
+  "Ti_Zr_Cu_Ni": [
+   140.0,
+   155.0,
+   135.0,
+   135.0
+  ],
+  "four_metals": 0,
+  "with_zeros": 0,
+  "against_print": -100.0
+ },
+ {
+  "radii": "CovalentRadius of matminer 0.10.1",
+  "Ti_Zr_Cu_Ni": [
+   160.0,
+   175.0,
+   132.0,
+   124.0
+  ],
+  "four_metals": 119314,
+  "with_zeros": 126887,
+  "against_print": 79.21
+ },
+ {
+  "radii": "Miracle (matminer 0.10.1)",
+  "eps": 1,
+  "eta": 0,
+  "all": 30658,
+  "some": 73584
+ },
+ {
+  "radii": "Miracle (matminer 0.10.1)",
+  "eps": 1,
+  "eta": 2,
+  "all": 26132,
+  "some": 80127
+ },
+ {
+  "radii": "Miracle (matminer 0.10.1)",
+  "eps": 2,
+  "eta": 5,
+  "all": 7138,
+  "some": 107582
+ },
+ {
+  "radii": "Guo and Liu 2011, Table 1",
+  "eps": 1,
+  "eta": 0,
+  "all": 48252,
+  "some": 93561
+ },
+ {
+  "radii": "Guo and Liu 2011, Table 1",
+  "eps": 1,
+  "eta": 2,
+  "all": 40735,
+  "some": 100842
+ },
+ {
+  "radii": "Guo and Liu 2011, Table 1",
+  "eps": 2,
+  "eta": 5,
+  "all": 13071,
+  "some": 127199
+ }
+]

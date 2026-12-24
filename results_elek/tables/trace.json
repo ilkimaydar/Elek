@@ -1,0 +1,30 @@
+{
+ "alloys": 36856,
+ "answers": 31525,
+ "tested_alone": 7554,
+ "tests": 13265,
+ "path": [
+  {
+   "lower": 17,
+   "upper": 32,
+   "side": 16,
+   "decision": 0,
+   "open": [
+    "amounts",
+    "supply",
+    "omega"
+   ]
+  },
+  {
+   "lower": 17,
+   "upper": 24,
+   "side": 8,
+   "decision": 1,
+   "open": []
+  }
+ ],
+ "counted_with_the_known_alloy": 4096,
+ "listed": 36856,
+ "listed_answers": 31525,
+ "wrong": 0
+}

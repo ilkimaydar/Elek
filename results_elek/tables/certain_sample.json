@@ -1,0 +1,93 @@
+{
+ "rule": "Omega >= 1.1 and mismatch <= 6.6 percent",
+ "sample": 200000,
+ "seed": 20261224,
+ "share": 0.162495,
+ "rows": [
+  {
+   "eps_pm": 1.0,
+   "eta_kJ": 0.0,
+   "answers": 32499,
+   "certain_exact": 0.8101787747315302,
+   "certain_by_shift": 0.7649466137419613,
+   "possible_by_shift": 1.2419766762054216,
+   "possible_from_corners": 1.193390565863565,
+   "shift_pm": 15.184479292573494
+  },
+  {
+   "eps_pm": 0.0,
+   "eta_kJ": 4.2,
+   "answers": 32499,
+   "certain_exact": 0.7501769285208776,
+   "certain_by_shift": 0.7501769285208776,
+   "possible_by_shift": 1.1814209667989783,
+   "possible_from_corners": 1.1814209667989783,
+   "shift_pm": 0.0
+  },
+  {
+   "eps_pm": 1.0,
+   "eta_kJ": 4.2,
+   "answers": 32499,
+   "certain_exact": 0.6131265577402382,
+   "certain_by_shift": 0.5797716852826241,
+   "possible_by_shift": 1.4745376780824024,
+   "possible_from_corners": 1.4155204775531556,
+   "shift_pm": 15.184479292573494
+  },
+  {
+   "eps_pm": 2.0,
+   "eta_kJ": 4.2,
+   "answers": 32499,
+   "certain_exact": 0.48546109111049573,
+   "certain_by_shift": 0.4249976922366842,
+   "possible_by_shift": 1.7762700390781254,
+   "possible_from_corners": 1.6541432044062894,
+   "shift_pm": 30.368958585146988
+  },
+  {
+   "eps_pm": 6.0,
+   "eta_kJ": 4.2,
+   "answers": 32499,
+   "certain_exact": 0.09341825902335456,
+   "certain_by_shift": 0.03800116926674667,
+   "possible_by_shift": 2.7550386165728176,
+   "possible_from_corners": 2.4652450844641374,
+   "shift_pm": 91.10687575544095
+  },
+  {
+   "eps_pm": 2.0,
+   "eta_kJ": 0.0,
+   "answers": 32499,
+   "certain_exact": 0.6330040924336133,
+   "certain_by_shift": 0.5526631588664267,
+   "possible_by_shift": 1.4912151143112096,
+   "possible_from_corners": 1.390535093387489,
+   "shift_pm": 30.368958585146988
+  },
+  {
+   "eps_pm": 6.0,
+   "eta_kJ": 0.0,
+   "answers": 32499,
+   "certain_exact": 0.11938828887042678,
+   "certain_by_shift": 0.047724545370626786,
+   "possible_by_shift": 2.285393396719899,
+   "possible_from_corners": 2.0515092772085297,
+   "shift_pm": 91.10687575544095
+  },
+  {
+   "eps_pm": 1.0,
+   "eta_kJ": 2.0,
+   "answers": 32499,
+   "certain_exact": 0.723129942459768,
+   "certain_by_shift": 0.6831594818302101,
+   "possible_by_shift": 1.3598264561986522,
+   "possible_from_corners": 1.3056709437213452,
+   "shift_pm": 15.184479292573494
+  }
+ ],
+ "alloy": "MoNbTiVZr",
+ "alloy_mismatch": 5.610980286759959,
+ "alloy_eps_exact_pm": 1.8025052378508377,
+ "alloy_eps_shift_pm": 1.413201620840271,
+ "alloy_eta_max_kJ": 16.39254681232875
+}

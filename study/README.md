@@ -1,0 +1,55 @@
+# The experiments behind Elek: programs, data sources, results
+
+Kept by Ilkim Aydar, University of the District of Columbia. A manuscript that describes the method is in preparation. Contact: ilkim.aydar@udc.edu
+
+This archive holds everything behind the numbers of our experiments: the C++ search and all baselines, the queries, the plans that were fixed before the runs, the raw result of every run, the programs that recount by other means, and one notebook that checks the main numbers.
+
+## Start here
+The notebook `Elek_Benchmarks.ipynb` at the top of the repository repeats the main measurements and says PASS or FAIL for each number.
+
+## Folders
+| folder | content |
+|---|---|
+| `code/` | `cj.hpp` the search (one header, C++17, AVX2 or AVX-512); `simd.hpp` vector types; `enumr.hpp`, `rival.hpp` baselines: older prefix search and scan, paired trees; the prefix search and the scan of the manuscript are modes `kprefix` and `kscan` of `cj.hpp` and share its kernel; `main.cpp` command line; `mkquery.py` turns limits into whole numbers; `questions.py` all queries; `eltab.py` reads the element tables; `short.py` the runs of our experiments; `kit/` the two baselines of an independent team, unchanged |
+| `code/test_*.py`, `code/audit_run.py` | tests: every method against a complete listing, limits beside an alloy against 50 digits, limits with every published digit against whole numbers of any size, the theorem on errors in the tables against random tables and corners, content of dropped and counted boxes |
+| `plans/` | hypotheses, limits and stop rules, each fixed (SHA-256) before the run it governs |
+| `results/` | one folder per run with `result.json` (all rows) and the log: `S0_tests`, `S1_main_library`, `S2_drawn_and_all_methods`, `S3_counts`, and `pilot`, the run before the final one (tightness of the bounds); `final_*.csv`, `final_numbers.json` and `final_keys.json` the numbers of the tables, figures and sentences |
+| `recounts/` | programs that count by other means and share no code with the search; `run_recounts.py` runs them all beside the search in about a minute; `gabski.py` compares a published count for two tables of radii |
+| `analysis/` | `final_tables.py` makes the files `results/final_*` from the raw results, `final_keys.py` the single numbers of the text, `final_questions.py` the queries in words |
+| `data/` | list of the data files with sizes and checksums; the second table of radii as read |
+
+## By hand
+```
+cd code
+python3 -m pip download --no-deps matminer==0.10.1 -d whl          # element tables; run_job.py does this step and tests the checksum
+g++ -O3 -march=native -std=c++17 -fopenmp -ffp-contract=off -o cj main.cpp
+MAT_QUICK=1 python3 run_job.py short.py S1                         # every step of the main run on tiny libraries, a minute
+python3 run_job.py short.py S1                                     # main table on 2.48 trillion alloys, 8 processors, 30 minutes
+python3 run_job.py short.py S2                                     # drawn queries, all methods, coarse grids, published library
+python3 run_job.py short.py S3                                     # counts for uncertain tables, rules in pairs, tests
+```
+One query from Python (tables unpacked into `tables/`, `MAT_TABLES` set to that folder):
+```
+from mkquery import build; from questions import *
+build("q.txt", pool(40), 5, 100, [("omega", ">=1.1"), ("delta", None, "<=6.6"), ("mean", "vec", None, "<6.87")], order="vec", strict=True)
+# ./cj ours q.txt 8          count with 8 threads; kprefix, kscan, join, boxes, prefix, enum, oracle are the other methods
+# ./cj ours q.txt 8 0 1      the same with the set of answers (hash); CJ_PRINT=100 prints alloys
+```
+`tables=("all", 1, 2)` asks for the alloys that pass for every table of radii within 1 pm (root mean square over the atoms) and of pair enthalpies within 2 kJ/mol, `("some", 1, 2)` for those that pass for at least one. Limits carry their sign ("<", "<="), because billions of alloys lie exactly on some of them.
+The files of `analysis/` run without a new measurement: `python3 analysis/final_tables.py S0=results/S0_tests S1=results/S1_main_library S2=results/S2_drawn_and_all_methods S3=results/S3_counts`, then `python3 analysis/final_keys.py`.
+Tested with g++ 13.3, Python 3.13, numpy 2.4 on Ubuntu 24.04. A query whose numbers would leave the exact range of the program is refused, never answered wrongly.
+
+## What "exact" means here
+Every count is exact for the element tables that it names, used with all digits in which they are published. Sums are whole numbers; limits with a logarithm are decided with 19 digits where the rounded table of entropies could decide wrongly. Another table of the elements gives another count.
+
+## One repair after the runs
+The runs in `results/` used a version of `mkquery.py` that kept only the last of two enthalpy windows in one query. One count is concerned, the published rules "enthalpy window" and "packing and enthalpy" together: 90,132,099 alloys instead of 90,246,348 on 40 metals. `results/final_pairs.csv` and the figure hold the right count (`results/pair_recount.json`, raw value in `results/S3_counts`). The version here merges several limits of one kind into the strongest one. For every other query of the manuscript both versions write the same file, byte for byte (`results/builder_compare.json`). In `short.py` the seed of the drawn queries stands as a number (450180061, the rule of `plans/PLAN_MAT_R4.md` applied to the frozen files), so that a changed comment cannot change the queries. All other programs are the ones that ran.
+
+## Data
+All data are public. See `DATA_SOURCES.md` and `data/data_files.csv`.
+
+## Licence
+Programs: MIT. Texts, plans and results: CC BY 4.0. See the front page of the repository; the data keep the licences of their owners.
+
+## How this archive was made
+Claude (Anthropic), a generative artificial intelligence system, wrote and ran the code under the direction of the authors, who take full responsibility for it.

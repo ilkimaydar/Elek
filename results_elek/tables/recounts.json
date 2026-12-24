@@ -1,0 +1,45 @@
+{
+ "source": "study/results/recounts_engine10.json",
+ "engine_sha256": "48183c0a5a4c8967a6069b04e95095186e8abf19075901549836f4d3c2c6ffd9",
+ "made_utc": "2026-12-24T09:16:19Z",
+ "queries": 5,
+ "alloys": 12324670512,
+ "wrong": 0,
+ "rows": [
+  {
+   "metals": "Mg Ca Sc Cu Ge Y Zr Rh Ag Cd",
+   "step_percent": 1.0,
+   "question": "omega rule",
+   "library": 948622752,
+   "answers": 24253352
+  },
+  {
+   "metals": "Mg Ca Sc Cu Ge Y Zr",
+   "step_percent": 1.0,
+   "question": "omega rule",
+   "library": 79051896,
+   "answers": 2034675
+  },
+  {
+   "metals": "Mg Ca Sc Cu Ge Y Zr Rh",
+   "step_percent": 0.5,
+   "question": "omega rule",
+   "library": 3549910056,
+   "answers": 67247406
+  },
+  {
+   "metals": "Ti V Zr Nb Mo Hf Al Cr",
+   "step_percent": 1.0,
+   "question": "running question",
+   "library": 210805056,
+   "answers": 23600434
+  },
+  {
+   "metals": "Mg Ca Sc Cu Ge Y Zr Rh Ag Cd Sn Ta Au Bi",
+   "step_percent": 1.0,
+   "question": "running question",
+   "library": 7536280752,
+   "answers": 2983586
+  }
+ ]
+}

@@ -1,0 +1,29 @@
+number,text,share_percent,ours_s,prefix_s,ratio
+1,Relative spread of electronegativity at most 10 %; Ω at least 1.1; electron count at least 8,5.959686273694538,4.09845,14.23627,3.4735741560833975
+2,"Electron count below 6.87; melting temperature at least 2,273 K",3.217692573352172,1.21321,2.28101,1.8801444102834632
+3,Enthalpy from −49 to −5.5 kJ/mol; Ω at least 1.1,19.40400286878906,14.7006,32.39336,2.2035399915649703
+4,Ω at least 1.1; electron count below 6.87; enthalpy above −11.6 and below 3.2 kJ/mol,10.463960685388068,6.28328,19.53707,3.109374403177958
+5,"Enthalpy from −49 to −5.5 kJ/mol; entropy at least 1.35 R; melting temperature at least 2,273 K",1.0248941210186668,1.31331,2.65949,2.0250283634480817
+6,Entropy at least 7 J/(mol K); Ω at least 1.1,41.477369748617285,15.05565,31.35434,2.0825630245123925
+7,"Relative spread of electronegativity at most 10 %; melting temperature at least 2,273 K; entropy at least 7 J/(mol K)",0.2092396653115774,0.36412,3.12075,8.570663517521696
+8,Enthalpy from −22 to 7 kJ/mol; spread of electronegativity at most 0.15; electron count below 6.87; density at most 10 g/cm³,1.9918261413078324,1.58114,19.76128,12.49812160845972
+9,"Relative spread of electronegativity at most 10 %; melting temperature at least 2,273 K; density at most 10 g/cm³; enthalpy from −49 to −5.5 kJ/mol",0.002637684738302346,0.09178,1.66231,18.111898016997166
+10,Density at most 10 g/cm³; enthalpy from −15 to 5 kJ/mol; entropy above 1.5 R; spread of electronegativity at most 0.15; Ω at least 1.1,0.16570606417980796,0.61453,25.01686,40.70893202935577
+11,Enthalpy from −22 to 7 kJ/mol; size mismatch at least 9 %; density at most 9 g/cm³,19.04127600401304,6.95911,27.37627,3.933875165071396
+12,Ω at least 1.1; size mismatch at most 8.5 %,18.936340178669433,9.7324,43.2972,4.448769060046853
+13,Ω at least 1.1; density at most 10 g/cm³; enthalpy from −15 to 5 kJ/mol; electron count at least 8,5.340833803949914,5.05767,14.66646,2.8998451856289558
+14,Size mismatch at most 6.6 %; enthalpy from −15 to 5 kJ/mol,9.265924882615638,8.04663,32.85261,4.082778753341461
+15,"Melting temperature at least 2,273 K; density at most 6.5 g/cm³; size mismatch at most 6.6 %; entropy at least 1.35 R; enthalpy from −49 to −5.5 kJ/mol",0,0.01609,0.39312,24.43256681168428
+16,"Spread of electronegativity at most 0.15; enthalpy from −22 to 7 kJ/mol; melting temperature at least 2,273 K",0.14363116758542532,0.31072,3.21025,10.331649073120493
+17,Size mismatch at most 8.5 %; electron count at least 8; Ω at least 1.1,10.204728534247765,4.77099,15.65382,3.2810422993969803
+18,Size mismatch at most 8.5 %; enthalpy from −15 to 5 kJ/mol; electron count below 6.87,5.27242467359471,3.35651,21.13544,6.2968500019365345
+19,"Melting temperature at least 2,273 K; enthalpy from −49 to −5.5 kJ/mol; electron count below 6.87; density at most 6.5 g/cm³",1.578937129961127e-09,0.02393,0.42829,17.897618052653574
+20,Entropy at least 1.35 R; Ω at least 1.1; spread of electronegativity at most 0.15; size mismatch at least 9 %; electron count below 6.87,0.24029473130652854,0.80255,19.27407,24.016036384025917
+21,"Entropy at least 1.35 R; density at most 9 g/cm³; melting temperature at least 2,273 K",0.08941001733494675,0.37775,1.43052,3.7869490403706156
+22,Enthalpy from −22 to 7 kJ/mol; size mismatch at most 8.5 %; electron count below 6.87,7.757494987299504,4.07307,21.31669,5.233568291239777
+23,"Ω at least 1.1; entropy above 1.5 R; melting temperature at least 2,273 K; electron count at least 8",0.004615314546138568,0.04709,1.05828,22.473561265661502
+24,"Size mismatch at most 6.6 %; entropy at least 11 J/(mol K); electron count at least 8; melting temperature at least 2,273 K",0.0637869869059779,0.19718,1.22069,6.190739425905265
+25,"Electron count below 6.87; melting temperature at least 2,273 K; density at most 9 g/cm³; enthalpy from −22 to 7 kJ/mol",0.10500373700850459,0.32693,1.42267,4.351604318967364
+26,"Entropy above 1.5 R; melting temperature at least 2,273 K",0.18606708215082302,0.43278,2.21063,5.107976339017515
+27,"Electron count at least 8; spread of electronegativity at most 0.15; melting temperature at least 2,273 K; density at most 6.5 g/cm³",0,0.00608,0.13423,22.077302631578945
+28,"Size mismatch at most 8.5 %; electron count at least 8; melting temperature at least 2,273 K; entropy at least 1.35 R",0.05790310532257753,0.18376,1.30934,7.125272094035698

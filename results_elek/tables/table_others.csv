@@ -1,0 +1,9 @@
+kind,question,trees_s,ours_s,prefix_s,trees_cpu_s,ours_cpu_s,prefix_cpu_s
+with a limit on Omega,Six limits of the designer,0.64832,0.01456,0.19378,1.16837,0.09136,1.43188
+with a limit on Omega,Light bcc alloys,0.70151,0.01654,0.33608,1.53594,0.09974,2.65546
+with a limit on Omega,"Omega, size",3.23954,0.47302,1.92033,21.61874,2.77287,13.77656
+with a limit on Omega,"Omega, size, fcc",1.41695,0.17185,0.71289,7.78007,0.87749,4.39754
+control,"Electrons, fcc",0.34171,0.22488,0.39132,1.31876,1.60965,2.61195
+control,"Electrons, bcc",0.46785,0.50723,0.83438,2.25675,3.39534,6.51481
+control,High entropy,0.47663,0.38171,0.6101,2.47118,2.6458,4.40992
+control,Density 6.5,0.59587,0.44622,0.57166,3.28696,2.76673,4.46261

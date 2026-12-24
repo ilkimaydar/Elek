@@ -1,0 +1,28 @@
+{
+ "fixed": {
+  "Mo": 20,
+  "V": 20
+ },
+ "corners": {
+  "left": "Ti",
+  "right": "Nb",
+  "top": "Zr"
+ },
+ "alloys": 1711,
+ "answers": 652,
+ "tests": 280,
+ "boxes_counted": 41,
+ "alloys_counted_in_boxes": 596,
+ "boxes_dropped": 54,
+ "alloys_dropped_in_boxes": 1004,
+ "tested_alone": 111,
+ "wrong": 0,
+ "limits": {
+  "omega": 1.1,
+  "delta": 6.6,
+  "vec_lt": 6.87,
+  "density": 9.0,
+  "tm": 2273.0,
+  "hhi": 4500.0
+ }
+}

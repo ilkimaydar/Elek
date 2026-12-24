@@ -1,0 +1,157 @@
+{
+ "source": "a record of ours: rounding margins over every box of every library",
+ "what": "largest bound of the rounding error of the entropy over its margin, all boxes of the grid",
+ "rows": [
+  {
+   "grid": "N 20, first blocks of side 64, five metals",
+   "boxes": 1,
+   "above": 0.0,
+   "below": 0.457
+  },
+  {
+   "grid": "N 20, first blocks of side 4, five metals",
+   "boxes": 0,
+   "above": 0.0,
+   "below": 0.0
+  },
+  {
+   "grid": "N 50, first blocks of side 64, five metals",
+   "boxes": 278,
+   "above": 0.42,
+   "below": 0.783
+  },
+  {
+   "grid": "N 50, first blocks of side 8, five metals",
+   "boxes": 255,
+   "above": 0.42,
+   "below": 0.516
+  },
+  {
+   "grid": "N 100, first blocks of side 64, five metals",
+   "boxes": 5864,
+   "above": 0.426,
+   "below": 0.563
+  },
+  {
+   "grid": "N 100, first blocks of side 16, five metals",
+   "boxes": 5601,
+   "above": 0.426,
+   "below": 0.563
+  },
+  {
+   "grid": "N 200, first blocks of side 64, five metals",
+   "boxes": 111686,
+   "above": 0.429,
+   "below": 0.655
+  },
+  {
+   "grid": "N 200, first blocks of side 32, five metals",
+   "boxes": 111677,
+   "above": 0.429,
+   "below": 0.655
+  },
+  {
+   "grid": "N 200, first blocks of side 16, five metals",
+   "boxes": 111422,
+   "above": 0.41,
+   "below": 0.469
+  },
+  {
+   "grid": "N 50, first blocks of side 64, 6 metals, amounts 1 to 45",
+   "boxes": 1978,
+   "above": 0.471,
+   "below": 0.787
+  },
+  {
+   "grid": "N 50, first blocks of side 8, 6 metals, amounts 1 to 45",
+   "boxes": 1919,
+   "above": 0.471,
+   "below": 0.615
+  },
+  {
+   "grid": "N 100, first blocks of side 64, 6 metals, amounts 5 to 35",
+   "boxes": 104020,
+   "above": 0.466,
+   "below": 0.751
+  },
+  {
+   "grid": "N 100, first blocks of side 16, 6 metals, amounts 5 to 35",
+   "boxes": 104020,
+   "above": 0.466,
+   "below": 0.751
+  },
+  {
+   "grid": "N 100, first blocks of side 16, 7 metals, amounts 5 to 35",
+   "boxes": 66270,
+   "above": 0.507,
+   "below": 0.786
+  },
+  {
+   "grid": "N 100, first blocks of side 16, 8 metals, amounts 5 to 35",
+   "boxes": 40168,
+   "above": 0.525,
+   "below": 0.807
+  },
+  {
+   "grid": "N 100, first blocks of side 64, 3 metals",
+   "boxes": 234,
+   "above": 0.247,
+   "below": 0.485
+  },
+  {
+   "grid": "N 100, first blocks of side 16, 3 metals",
+   "boxes": 180,
+   "above": 0.231,
+   "below": 0.268
+  },
+  {
+   "grid": "N 50, first blocks of side 64, 3 metals",
+   "boxes": 54,
+   "above": 0.245,
+   "below": 0.369
+  },
+  {
+   "grid": "N 50, first blocks of side 8, 3 metals",
+   "boxes": 36,
+   "above": 0.231,
+   "below": 0.265
+  },
+  {
+   "grid": "N 20, first blocks of side 64, 3 metals",
+   "boxes": 5,
+   "above": 0.188,
+   "below": 0.332
+  },
+  {
+   "grid": "N 100, first blocks of side 64, 4 metals",
+   "boxes": 520,
+   "above": 0.327,
+   "below": 0.824
+  },
+  {
+   "grid": "N 100, first blocks of side 16, 4 metals",
+   "boxes": 459,
+   "above": 0.327,
+   "below": 0.396
+  },
+  {
+   "grid": "N 50, first blocks of side 64, 4 metals",
+   "boxes": 74,
+   "above": 0.358,
+   "below": 0.634
+  },
+  {
+   "grid": "N 50, first blocks of side 8, 4 metals",
+   "boxes": 53,
+   "above": 0.323,
+   "below": 0.384
+  },
+  {
+   "grid": "N 20, first blocks of side 64, 4 metals",
+   "boxes": 2,
+   "above": 0.0,
+   "below": 0.384
+  }
+ ],
+ "largest": 0.824
+}

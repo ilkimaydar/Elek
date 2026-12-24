@@ -1,0 +1,42 @@
+{
+ "MoNbTiVZr": {
+  "amounts": {
+   "Mo": 20,
+   "Nb": 20,
+   "Ti": 20,
+   "V": 20,
+   "Zr": 20
+  },
+  "omega": 11.706942055036254,
+  "mismatch": 5.610980286759959,
+  "electron_count": 4.8,
+  "density": 7.1234984019552545,
+  "melting": 2379.6,
+  "supply": 4093.256966080238,
+  "enthalpy": -2.72,
+  "mean_radius_pm": 143.20000000000002,
+  "passes_all_six": true,
+  "certain_up_to_pm": 1.4132016208400457,
+  "certain_up_to_kJ": 16.39254681232875
+ },
+ "HfMoNbTiZr": {
+  "amounts": {
+   "Hf": 20,
+   "Mo": 20,
+   "Nb": 20,
+   "Ti": 20,
+   "Zr": 20
+  },
+  "omega": 20.442084052178245,
+  "mismatch": 5.588127872469009,
+  "electron_count": 4.6,
+  "density": 8.685429257417253,
+  "melting": 2444.2000000000003,
+  "supply": 3928.719169205693,
+  "enthalpy": -1.6,
+  "mean_radius_pm": 148.0,
+  "passes_all_six": true,
+  "certain_up_to_pm": 1.4943196571241757,
+  "certain_up_to_kJ": 17.58371277470749
+ }
+}

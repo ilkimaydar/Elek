@@ -1,0 +1,14 @@
+set,url,bytes,sha256,used for
+"element tables and pair enthalpies (matminer 0.10.1)",https://pypi.org/project/matminer/0.10.1/ (matminer-0.10.1-py3-none-any.whl),5252219,eb66571c2a961b996855fa2a4cc90a67bdc7a12fa24e254e02681910c3f2e31f,every count of the paper
+"  inside: magpie_elementdata/AtomicWeight.table",,1132,8ce536156435dbf45f41ae91d96a2bff8139dbec8bbf0f74bfc412db9cfd7049,density and supply index
+"  inside: magpie_elementdata/MiracleRadius.table",,523,cd5bf8fb5dee765f3582b0960cd0b96a8efcf417a4e501e44afb8e3fdad048f7,size mismatch
+"  inside: magpie_elementdata/MeltingT.table",,958,d5d52d5292dd9788bd326543a1f33219b34c141b863d5594ca212ca63205f02f,melting temperature and Omega
+"  inside: magpie_elementdata/MolarVolume.table",,576,306289ad84031d30d1bf25361a41cc6f85f08f6b94d81fc68c374b1029636020,density
+"  inside: magpie_elementdata/Electronegativity.table",,870,c1801e33c604750c4d7e93765fa008c7f7e501ddbf328a0b180af42cc088f64b,spread of the electronegativity
+"  inside: magpie_elementdata/HHIp.table",,794,ea1b10fc600c5466a6fc4f65c67ffd596bada7e4c6a1b333ddf7f49e72a23de9,supply index
+"  inside: magpie_elementdata/Column.table",,603,8f74e08e661510c6623dda8ea18e191ad82186d6a23559a79555c4e59e06a24e,electron count
+"  inside: MiedemaLiquidDeltaHf.tsv",,29088,5b461ab99d7605fb8b306bda9cfe047b266ffa3e67387cb4b0ffeccaf57a5f48,enthalpy of mixing and Omega
+"radii for eight neighbours (SMACT 4.0.2; fetched by run_job.py, used only by a query on oxides that is not in the paper)",https://pypi.org/project/smact/4.0.2/ (smact-4.0.2-py3-none-any.whl),2028940,ab38f8edf0201d3cc1f29fe5d87674b03961812388abaf6248decc669e0a4ca9,-
+"second table of radii (Guo and Liu 2011, Table 1)",https://doi.org/10.1016/S1002-0071(12)60080-X (values in data/guo_liu_2011_radii.csv),,80fe662a140e0d7eeddc61e767dbc516966c8b62f836ffd883efac773c3d80ba,change of the table of radii
+"known alloys (Borg et al. 2020)",https://raw.githubusercontent.com/CitrineInformatics/MPEA_dataset/master/MPEA_dataset.csv,332126,c5504d93fd324d1be26cf814d0694ee9ee95578d68a0b38aba6813b939fa2c5d,made alloys among the answers
+"grids with calculated phases (Klaver et al. 2018, supplement)",https://pmc-oa-opendata.s3.amazonaws.com/PMC7512495.1/entropy-20-00911-s001.zip,44192869,multipart ETag aa46de6f313913e4ae8d53adb666c8bb-6 (published value; equal),rules against computed phases

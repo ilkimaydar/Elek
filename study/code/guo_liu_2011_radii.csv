@@ -1,0 +1,17 @@
+# Atomic radii in angstrom, Table 1 of S. Guo and C. T. Liu, "Phase stability in high entropy alloys: Formation of solid-solution phase or amorphous phase", Progress in Natural Science: Materials International 21(6), 433-446, 2011. Read twice on 2026-12-24 in an open copy (scispace.com); both readings agree. Sources named there: webelements.com; O. N. Senkov and D. B. Miracle, Materials Research Bulletin 36, 2183-2198, 2001. Twelve of the values (Al Ti V Cr Mn Fe Co Ni Nb Mo Ta W) stand also in Table I of Guo, Ng, Lu, Liu, J. Appl. Phys. 109, 103505, 2011. Sb and Bi have no row.
+element,radius
+Al,1.432
+Ti,1.462
+V,1.316
+Cr,1.249
+Mn,1.350
+Fe,1.241
+Co,1.251
+Ni,1.246
+Cu,1.278
+Zr,1.603
+Nb,1.429
+Mo,1.363
+Hf,1.578
+Ta,1.430
+W,1.367

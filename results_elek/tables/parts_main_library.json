@@ -1,0 +1,90 @@
+{
+ "note": "final search with and without the table of partial alloys, main library, one thread of a shared machine; only the ratios are used",
+ "engine_sha256": "48183c0a5a4c8967a6069b04e95095186e8abf19075901549836f4d3c2c6ffd9",
+ "started_utc": "2026-12-24T12:45:53Z",
+ "finished_utc": "2026-12-24T12:50:39Z",
+ "rows": [
+  {
+   "question": "narrow refractory",
+   "with_table_cpu_s": [
+    1.03424,
+    1.2967,
+    1.13444
+   ],
+   "without_table_cpu_s": [
+    1.46029,
+    2.03947,
+    1.63296
+   ],
+   "ratio_without_over_with": 1.4394414865484293,
+   "answers": 931230
+  },
+  {
+   "question": "hottest 100",
+   "with_table_cpu_s": [
+    1.11314,
+    1.01283,
+    0.79748
+   ],
+   "without_table_cpu_s": [
+    1.34074,
+    1.48629,
+    1.14619
+   ],
+   "ratio_without_over_with": 1.323756207853243,
+   "answers": null
+  },
+  {
+   "question": "lightest 100",
+   "with_table_cpu_s": [
+    1.41035,
+    1.99187,
+    1.38928
+   ],
+   "without_table_cpu_s": [
+    2.02927,
+    1.85756,
+    1.96049
+   ],
+   "ratio_without_over_with": 1.3900733860389265,
+   "answers": null
+  },
+  {
+   "question": "light bcc",
+   "with_table_cpu_s": [
+    15.56714
+   ],
+   "without_table_cpu_s": [
+    12.35297
+   ],
+   "ratio_without_over_with": 0.7935285479542163,
+   "answers": 192772842
+  },
+  {
+   "question": "light fcc",
+   "with_table_cpu_s": [
+    11.38886
+   ],
+   "without_table_cpu_s": [
+    9.92118
+   ],
+   "ratio_without_over_with": 0.8711302096961417,
+   "answers": 225602683
+  },
+  {
+   "question": "running question",
+   "with_table_cpu_s": [
+    22.58358
+   ],
+   "without_table_cpu_s": [
+    23.38772
+   ],
+   "ratio_without_over_with": 1.035607286355839,
+   "answers": 2740276679
+  }
+ ],
+ "median_ratio": 1.1796817471045409,
+ "smallest": 0.7935285479542163,
+ "largest": 1.4394414865484293,
+ "queries": 6
+}

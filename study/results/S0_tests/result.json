@@ -1,0 +1,162 @@
+{
+ "job": "MAT-S0_engine10_test",
+ "archive_sha256": "5e4b152b6a05619e26d5d3fb6b8b25862543bf8e29adc7083d6dbdaee1cff441",
+ "started_utc": "2026-12-24T08:50:37Z",
+ "python": "3.13.18",
+ "versions": {
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "pandas": "2.2.3",
+  "scikit-learn": "1.6.1",
+  "numba": "0.64.0",
+  "torch": "2.14.1+cpu",
+  "pyarrow": "23.0.1"
+ },
+ "machine": {
+  "cpu": "AMD EPYC 7B12",
+  "threads": 8,
+  "ram_GB": 51.0
+ },
+ "return_code": 0,
+ "seconds": 282.6,
+ "out_sha256": "698fefec1d6eee3cada9255a673117fbdccf00591f06df6d23b02887827d2c14",
+ "out_bytes": 31664,
+ "files": [
+  [
+   "out/S3_quick.json",
+   79388
+  ],
+  [
+   "out/result.json",
+   5431
+  ],
+  [
+   "out/S1_quick.json",
+   21087
+  ],
+  [
+   "out/S2_quick.json",
+   375142
+  ]
+ ],
+ "result": {
+  "checks": 153677918,
+  "bad": 0,
+  "runs": {
+   "every digit 1": "seed 1 questions 60 {'density': 34, 'hhi': 28} limits with more than 32 bits 61 | checks 630 bad 0 | settled exactly 181 | questions that the rounded coefficients alone get wrong 11",
+   "every digit 2": "seed 2 questions 60 {'hhi': 28, 'density': 32} limits with more than 32 bits 55 | checks 551 bad 0 | settled exactly 127 | questions that the rounded coefficients alone get wrong 6",
+   "every digit 3": "seed 3 questions 60 {'hhi': 29, 'density': 29} limits with more than 32 bits 60 | checks 524 bad 0 | settled exactly 137 | questions that the rounded coefficients alone get wrong 9",
+   "every digit 4": "seed 4 questions 60 {'density': 21, 'hhi': 31} limits with more than 32 bits 53 | checks 572 bad 0 | settled exactly 142 | questions that the rounded coefficients alone get wrong 6",
+   "every digit 5": "seed 5 questions 60 {'density': 24, 'hhi': 30} limits with more than 32 bits 64 | checks 483 bad 0 | settled exactly 157 | questions that the rounded coefficients alone get wrong 10",
+   "every digit 6": "seed 6 questions 60 {'density': 33, 'hhi': 25} limits with more than 32 bits 63 | checks 546 bad 0 | settled exactly 152 | questions that the rounded coefficients alone get wrong 11",
+   "logarithms 1": "seed 1 questions 41 {'omega': 20, 'lambda': 11, 'entropy': 10} | checks 616 bad 0 | alloys within 1e-8 of the limit 12837 | settled with 19 digits 142285 closest 1.0e-13 | questions that the rounded table alone gets wrong 20",
+   "logarithms 2": "seed 2 questions 43 {'omega': 20, 'entropy': 14, 'lambda': 9} | checks 654 bad 0 | alloys within 1e-8 of the limit 7244 | settled with 19 digits 82549 closest 1.0e-13 | questions that the rounded table alone gets wrong 25",
+   "logarithms 3": "seed 3 questions 41 {'entropy': 9, 'omega': 21, 'lambda': 11} | checks 603 bad 0 | alloys within 1e-8 of the limit 5999 | settled with 19 digits 66516 closest 1.0e-13 | questions that the rounded table alone gets wrong 12",
+   "logarithms 4": "seed 4 questions 43 {'entropy': 5, 'omega': 31, 'lambda': 7} | checks 637 bad 0 | alloys within 1e-8 of the limit 1862 | settled with 19 digits 21075 closest 1.0e-13 | questions that the rounded table alone gets wrong 20",
+   "tables 5": {
+    "alloys": 149525,
+    "forms": 298798,
+    "random_tables": 7476250,
+    "corners": 2829560,
+    "engine": 216,
+    "bad": 0,
+    "certain": 17175,
+    "possible": 26160,
+    "plain": 20467,
+    "near": 0
+   },
+   "tables 6": {
+    "alloys": 70396,
+    "forms": 139276,
+    "random_tables": 3519800,
+    "corners": 1131520,
+    "engine": 216,
+    "bad": 0,
+    "certain": 20908,
+    "possible": 28081,
+    "plain": 25337,
+    "near": 0
+   },
+   "agree 901": "seed 901 cases 70 nonempty 50 with table tolerance 13 refused 4 checks 1410 bad 0 limits 144 {'std': 17, 'rstd': 8, 'mean': 33, 'hhi': 13, 'hmix': 13, 'gamma': 6, 'omega': 9, 'range': 9, 'density': 6, 'lambda': 18, 'delta': 6, 'entropy': 6}",
+   "agree 902": "seed 902 cases 70 nonempty 51 with table tolerance 12 refused 2 checks 1447 bad 0 limits 161 {'entropy': 11, 'lambda': 21, 'mean': 23, 'std': 23, 'hmix': 11, 'delta': 6, 'density': 12, 'hhi': 16, 'omega': 10, 'range': 15, 'gamma': 7, 'rstd': 6}",
+   "agree 903": "seed 903 cases 70 nonempty 48 with table tolerance 17 refused 1 checks 1385 bad 0 limits 182 {'lambda': 30, 'hhi': 10, 'delta': 14, 'density': 14, 'omega': 15, 'range': 11, 'std': 25, 'mean': 23, 'gamma': 8, 'rstd': 8, 'hmix': 13, 'entropy': 11}",
+   "agree 6 to 8 911": "seed 911 cases 25 nonempty 13 with table tolerance 5 refused 0 checks 421 bad 0 limits 61 {'lambda': 8, 'entropy': 4, 'delta': 2, 'std': 14, 'mean': 11, 'hhi': 2, 'rstd': 3, 'density': 5, 'omega': 5, 'range': 3, 'hmix': 1, 'gamma': 3}",
+   "agree 6 to 8 912": "seed 912 cases 25 nonempty 18 with table tolerance 3 refused 0 checks 495 bad 0 limits 49 {'delta': 4, 'entropy': 3, 'density': 2, 'std': 7, 'lambda': 3, 'rstd': 5, 'range': 5, 'hhi': 4, 'mean': 7, 'gamma': 3, 'hmix': 4, 'omega': 2}",
+   "published ideas 41": "seed 41 queries 60 nonempty 58 checks 180 bad 0",
+   "audit 21": "seed 21 queries 25 audited boxes 13758 candidates 98384979 errors 0 {'lambda': 1146, 'range': 565, 'mean': 485, 'std': 7392, 'hhi': 698, 'rstd': 5204, 'delta': 4471, 'gamma': 92, 'hmix': 146, 'omega': 2198, 'entropy': 2373}",
+   "audit 22": "seed 22 queries 25 audited boxes 13705 candidates 39886149 errors 0 {'std': 2729, 'lambda': 2744, 'delta': 4799, 'gamma': 246, 'omega': 502, 'range': 1304, 'mean': 3731, 'rstd': 7592, 'entropy': 54, 'density': 253, 'hhi': 19}",
+   "S1": {
+    "return_code": 0,
+    "seconds": 96.3,
+    "summary": {
+     "cells": 24,
+     "disagreements": 0,
+     "errors_in_tests": 0,
+     "truth": "0 of 0 equal",
+     "skipped": 0,
+     "failed": 0
+    },
+    "failed": [],
+    "truth": []
+   },
+   "S2": {
+    "return_code": 0,
+    "seconds": 112.6,
+    "summary": {
+     "cells": 529,
+     "disagreements": 0,
+     "errors_in_tests": 0,
+     "truth": "0 of 0 equal",
+     "skipped": 0,
+     "failed": 0
+    },
+    "failed": [],
+    "truth": []
+   },
+   "S3": {
+    "return_code": 0,
+    "seconds": 103.7,
+    "summary": {
+     "cells": 71,
+     "disagreements": 0,
+     "errors_in_tests": 0,
+     "truth": "4 of 4 equal",
+     "skipped": 0,
+     "failed": 0
+    },
+    "failed": [],
+    "truth": [
+     {
+      "lib": "B100",
+      "question": "fcc rule",
+      "dynamic_program": 1373610,
+      "engine": 1373610,
+      "equal": true
+     },
+     {
+      "lib": "B100",
+      "question": "bcc rule",
+      "dynamic_program": 5126507,
+      "engine": 5126507,
+      "equal": true
+     },
+     {
+      "lib": "M100",
+      "question": "fcc rule",
+      "dynamic_program": 1224502,
+      "engine": 1224502,
+      "equal": true
+     },
+     {
+      "lib": "M100",
+      "question": "bcc rule",
+      "dynamic_program": 2026907,
+      "engine": 2026907,
+      "equal": true
+     }
+    ]
+   }
+  },
+  "seconds": 280.0
+ }
+}

@@ -1,0 +1,5 @@
+{
+ "what": "shift of all radii that has the effect of an error of one picometre, (1 + t^2)^(1/2) / t of Theorem 1, for the size limit t",
+ "t": 0.066,
+ "shift_per_pm": 15.184479292573494
+}

@@ -1,0 +1,52 @@
+{
+ "name": "Elek",
+ "package": "elek",
+ "summary": "counts and lists the alloys that meet design rules, exactly and without going through them one by one",
+ "version": "0.1.0",
+ "year": 2026,
+ "license": "MIT",
+ "license_texts": "CC-BY-4.0",
+ "authors": [
+  {
+   "family": "Aydar",
+   "given": "Ilkim",
+   "affiliation": "University of the District of Columbia"
+  }
+ ],
+ "keywords": [
+  "high-entropy alloys",
+  "materials screening",
+  "branch and bound",
+  "exact counting",
+  "phase rules"
+ ],
+ "python": ">=3.10",
+ "needs": [
+  "numpy>=1.24"
+ ],
+ "dev": [
+  "matplotlib>=3.7"
+ ],
+ "packages": [
+  "elek"
+ ],
+ "package_data": {
+  "elek": [
+   "engine/*.cpp",
+   "engine/*.hpp",
+   "tables/*"
+  ]
+ },
+ "notebooks": [
+  "Quickstart",
+  "Benchmarks"
+ ],
+ "addresses": {
+  "github": "https://github.com/ilkimaydar/Elek",
+  "pypi": "",
+  "arxiv": "",
+  "doi_preprint": "",
+  "doi_software": "",
+  "space": "https://huggingface.co/spaces/ilkimaydar/Elek-demo"
+ }
+}
