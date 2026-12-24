@@ -25,6 +25,14 @@
  },
  "store_hi": {
   "value": 35,
-  "what": "largest amount there, percent"
+  "what": "largest amount there, percent; both are the usual range of a high-entropy alloy"
+ },
+ "amount_lo": {
+  "value": 1,
+  "what": "smallest amount of a metal in the main library, percent"
+ },
+ "amount_hi": {
+  "value": 96,
+  "what": "largest amount of a metal in the main library, percent"
  }
 }

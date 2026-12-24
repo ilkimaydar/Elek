@@ -1,4 +1,4 @@
-"""Draws the figures law, ratio, uncertain, growth and limits from the final runs (study/results/final_*)."""
+"""Draws the figures ratio, uncertain, growth and limits from the final runs (study/results/final_*)."""
 import csv, json, math, os, shutil, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 FINAL, FIG, ONLY = os.path.join(HERE, '..', 'study', 'results'), os.environ.get('FIGURE_FOLDER', HERE), ''
@@ -42,19 +42,6 @@ if ONLY != 'tables':
     import numpy as np, figstyle as fs, diagram as dg
     from matplotlib.patches import Rectangle
     own, soft = fs.SLOTS[0]['color'], fs.SOFT; save = lambda fig, n, data, alt: fs.save(fig, os.path.join(FIG, n), data=data, alt=alt, status='final')
-    # Fig. law: drawn queries on 127 billion alloys, second mark the selective queries on the main library
-    LO_ = 1e-7; R0 = [r for r in rd('final_drawn.csv') if f(r['answers']) > 0 and r['prefix_finished'] == '1']; R = [r for r in R0 if f(r['share']) >= LO_]; assert len(R0) - len(R) == 1; L = N.get('law'); S = [BEST['B100', q] for q in SEL if ('B100', q) in BEST and q not in TOP and BEST['B100', q]['ratio'] and f(BEST['B100', q]['share']) > 0]
-    fig, ax = fs.new('column', 1.75); ax.set_xscale('log'); ax.set_yscale('log')
-    if L and len(R) >= 16:
-        X = sorted((f(k), v) for k, v in L['fitted'].items()); lo = 1e-6; a = np.log10([z[0] for z in X]); x = np.linspace(math.log10(lo), math.log10(.6), 60); g = lambda i: 10 ** np.interp(x, a, np.log10([z[1][i] for z in X])) if len(a) > 1 else None
-        k = (np.log10(X[-1][1][0]) - np.log10(X[0][1][0])) / (a[-1] - a[0]); c = np.log10(X[-1][1][0]) - k * a[-1]; ext = lambda i: 10 ** np.where(x <= a[-1], np.interp(x, a, np.log10([z[1][i] for z in X])), np.log10(X[-1][1][i]) + (x - a[-1]) * ((np.log10(X[-1][1][i]) - np.log10(X[-2][1][i])) / (a[-1] - a[-2])))
-        ax.fill_between(10 ** x, ext(1), ext(2), color=fs.TINT[0], lw=0, zorder=1); ax.plot(10 ** x, 10 ** (c + k * x), color=soft, lw=1.1, ls=(0, (4, 2.6)), zorder=2)
-    ax.plot([f(r['share']) for r in R], [f(r['ratio']) for r in R], ls='none', marker='o', ms=4.4, mfc='#ffffff', mec=own, mew=1.0, zorder=3, label='drawn queries, 127 billion alloys'); ax.plot([f(r['share']) for r in S], [f(r['ratio']) for r in S], ls='none', marker='D', ms=4.8, mfc=own, mec=own, zorder=4, label='designer queries, 2.5 trillion alloys')
-    for l_ in ax.get_lines():  # names for the audit's sidecar: nothing visible
-        if l_.get_label() in ('drawn queries, 127 billion alloys', 'designer queries, 2.5 trillion alloys'): fs._reg(ax)['lines'].append((l_.get_label(), l_))
-    al = [f(r['share']) for r in R + S]; y = [f(r['ratio']) for r in R + S]; ax.set_xlim(max(al) * 1.9, LO_); ax.set_ylim(min(.8, min(y) / 1.4), max(y) * 5.5); t = [-1, -3, -5, -7]; ax.set_xticks([10. ** k for k in t], [f'{10. ** (k + 2):g}' if k > -7 else f'$10^{{{k + 2}}}$' for k in t]); w = [k for k in (1, 2, 5, 10, 20, 50, 100, 200) if ax.get_ylim()[0] <= k <= ax.get_ylim()[1]]; ax.set_yticks(w, [str(k) for k in w]); ax.minorticks_off(); fs.grid(ax)
-    ax.set_xlabel('Alloys that pass (percent of the library)'); ax.set_ylabel('Speedup\n(higher is better)'); ax.legend(loc='upper left', ncols=1, handletextpad=0.2, fontsize=8, frameon=True, facecolor='#ffffff', edgecolor='none', framealpha=1.0, borderpad=0.2)
-    save(fig, 'law', [dict(query=r['question'], library='23 metals', library_billion=127, library_trillion='', share=f(r['share']), ratio=f(r['ratio'])) for r in R0] + [dict(query=r['question'], library='main library', library_billion='', library_trillion=2.5, share=f(r['share']), ratio=f(r['ratio'])) for r in S], 'Scatter plot on logarithmic axes. The share of the alloys that pass falls from left to right, and the time of the best baseline divided by ours rises along a straight line with its band. Filled marks show the designer queries on the main library.')
     # Fig. ratio
     fig, axs = fs.new('column', 1.72, 1, 2, sharey=True, gridspec_kw=dict(width_ratios=[1, 1.05])); out = []; LOOK = {'selective': dict(color=own, ls='-', marker='o'), 'broad': dict(color='#6f6f6f', ls=(0, (4, 1.6)), marker='s')}; QQ = {'selective': SEL, 'broad': BROAD}; hi = 1
     for ax, l, t, libs, xl in ((axs[0], 'a', 'Finer steps', ('G20', 'G50', 'G100'), 'Step of the grid (percent)'), (axs[1], 'b', 'More metals', ('P10', 'P15', 'P23', 'P33', 'P40'), 'Metals in the pool')):

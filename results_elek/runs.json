@@ -25,6 +25,18 @@
    "what": "counts for uncertain tables, rules in pairs, tests",
    "command": "cd code; python3 run_job.py short.py S3",
    "minutes": 26.5
+  },
+  {
+   "name": "R1",
+   "what": "amounts of 5 to 35 percent of a metal, the prefix search with the corner test, paired trees, memory, a written list",
+   "command": "cd code; python3 run_job.py range.py R1",
+   "minutes": 21.8
+  },
+  {
+   "name": "R2",
+   "what": "paired trees on the selective counts, all amounts and the usual range",
+   "command": "cd code; python3 run_job.py trees.py R2",
+   "minutes": 5.7
   }
  ]
 }

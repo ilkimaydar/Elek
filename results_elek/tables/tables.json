@@ -4,39 +4,44 @@
   "source": "table_main.csv",
   "columns": [
    {
+    "field": "amounts",
+    "head": "Range",
+    "merge": true
+   },
+   {
     "field": "question",
     "head": "Query",
     "rename": {
+     "Six limits of the designer": "Designer's six limits",
+     "Light fcc alloys": "Light fcc alloys",
+     "Narrow refractory window": "Narrow window",
      "Omega, size": "$\\Omega$, size",
      "Omega, size, fcc": "$\\Omega$, size, fcc",
      "Omega, size, bcc": "$\\Omega$, size, bcc"
     }
    },
    {
-    "field": "share_percent",
-    "head": "Share (%)",
+    "field": "ours_s",
+    "head": "Ours",
     "format": "sig2",
     "align": "r"
    },
    {
-    "field": "ours_s",
-    "head": "Ours (s)",
-    "format": ".3f"
+    "field": "corner_s",
+    "head": "Corner",
+    "format": "sig2",
+    "align": "r"
    },
    {
     "field": "prefix_s",
-    "head": "Prefix (s)",
-    "format": ".2f"
-   },
-   {
-    "field": "scan_s",
-    "head": "Scan (s)",
-    "format": ".2f"
+    "head": "Prefix",
+    "format": "sig2",
+    "align": "r"
    },
    {
     "field": "trees_s",
-    "head": "Trees (s)",
-    "format": ".2f",
+    "head": "Trees",
+    "format": "sig2",
     "align": "r"
    },
    {
@@ -44,57 +49,11 @@
     "head": "Speedup",
     "format": ".1f",
     "align": "r"
-   },
-   {
-    "field": "answers_billion",
-    "head": "Alloys that pass (billion)",
-    "format": "sig3",
-    "align": "r"
-   },
-   {
-    "field": "large_s",
-    "head": "Ours (s)",
-    "format": ".1f",
-    "align": "r"
-   },
-   {
-    "field": "large_prefix_s",
-    "head": "Prefix (s)",
-    "format": ".0f",
-    "align": "r"
-   },
-   {
-    "field": "large_ratio",
-    "head": "Speedup",
-    "format": ".1f",
-    "align": "r"
    }
   ],
   "rules_after": {
-   "field": "kind"
-  },
-  "groups": [
-   {
-    "head": "Small library, 14 metals",
-    "columns": [
-     "share_percent",
-     "ours_s",
-     "prefix_s",
-     "scan_s",
-     "trees_s",
-     "ratio"
-    ]
-   },
-   {
-    "head": "Main library, 40 metals",
-    "columns": [
-     "answers_billion",
-     "large_s",
-     "large_prefix_s",
-     "large_ratio"
-    ]
-   }
-  ]
+   "field": "block"
+  }
  },
  {
   "name": "table exact",
@@ -169,6 +128,11 @@
    {
     "field": "ours_s",
     "head": "Ours",
+    "format": ".3f"
+   },
+   {
+    "field": "corner_s",
+    "head": "Corner",
     "format": ".3f"
    },
    {
@@ -266,6 +230,49 @@
   }
  },
  {
+  "name": "table range",
+  "source": "table_range.csv",
+  "columns": [
+   {
+    "field": "question",
+    "head": "Query",
+    "rename": {
+     "Omega, size": "$\\Omega$, size",
+     "Omega, size, fcc": "$\\Omega$, size, fcc",
+     "Omega, size, bcc": "$\\Omega$, size, bcc"
+    }
+   },
+   {
+    "field": "share_percent",
+    "head": "Share (%)",
+    "format": "sig2"
+   },
+   {
+    "field": "ours_s",
+    "head": "Ours",
+    "format": ".3f"
+   },
+   {
+    "field": "corner_s",
+    "head": "Corner",
+    "format": ".3f"
+   },
+   {
+    "field": "prefix_s",
+    "head": "Prefix",
+    "format": ".3f"
+   },
+   {
+    "field": "ratio",
+    "head": "Speedup",
+    "format": ".1f"
+   }
+  ],
+  "rules_after": {
+   "field": "kind"
+  }
+ },
+ {
   "name": "table drawn",
   "source": "table_drawn.csv",
   "columns": [
@@ -294,12 +301,54 @@
     "format": ".2f"
    },
    {
+    "field": "corner_s",
+    "head": "Corner (s)",
+    "format": ".2f"
+   },
+   {
     "field": "prefix_s",
     "head": "Prefix (s)",
     "format": ".1f"
    },
    {
     "field": "ratio",
+    "head": "Speedup",
+    "format": ".1f"
+   }
+  ]
+ },
+ {
+  "name": "table drawn",
+  "source": "table_drawn.csv",
+  "columns": [
+   {
+    "field": "number",
+    "head": "No.",
+    "format": "d"
+   },
+   {
+    "field": "range_share_percent",
+    "head": "Share (%)",
+    "format": "sig2",
+    "align": "r"
+   },
+   {
+    "field": "range_ours_s",
+    "head": "Ours",
+    "format": ".3f"
+   },
+   {
+    "field": "range_corner_s",
+    "head": "Corner",
+    "format": ".3f"
+   },
+   {
+    "field": "range_prefix_s",
+    "head": "Prefix",
+    "format": ".3f"
+   },
+   {
+    "field": "range_ratio",
     "head": "Speedup",
     "format": ".1f"
    }
@@ -459,6 +508,60 @@
     "field": "supply",
     "head": "Supply",
     "format": ",.0f"
+   }
+  ]
+ },
+ {
+  "name": "table passes",
+  "source": "table_passes.csv",
+  "columns": [
+   {
+    "field": "question",
+    "head": "Query",
+    "rename": {
+     "Omega, size": "$\\Omega$, size",
+     "Omega, size, fcc": "$\\Omega$, size, fcc",
+     "Omega, size, bcc": "$\\Omega$, size, bcc"
+    }
+   },
+   {
+    "field": "all_billion",
+    "head": "Billion",
+    "format": "sig3"
+   },
+   {
+    "field": "all_percent",
+    "head": "Percent",
+    "format": "sig2"
+   },
+   {
+    "field": "usual_billion",
+    "head": "Billion",
+    "format": "sig3"
+   },
+   {
+    "field": "usual_percent",
+    "head": "Percent",
+    "format": "sig2"
+   }
+  ],
+  "rules_after": {
+   "field": "kind"
+  },
+  "groups": [
+   {
+    "head": "All amounts",
+    "columns": [
+     "all_billion",
+     "all_percent"
+    ]
+   },
+   {
+    "head": "Usual range",
+    "columns": [
+     "usual_billion",
+     "usual_percent"
+    ]
    }
   ]
  }

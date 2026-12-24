@@ -15,7 +15,7 @@ keywords = ["high-entropy alloys", "materials screening", "branch and bound", "e
 dependencies = ["numpy>=1.24"]
 
 [project.optional-dependencies]
-dev = ["matplotlib>=3.7"]
+dev = ["matplotlib>=3.7", "pytest>=7", "hypothesis>=6"]
 
 [project.urls]
 Homepage = "https://github.com/ilkimaydar/Elek"

@@ -1,0 +1,46 @@
+{
+ "note": "each limit is solved for the last amount of an alloy, so no box is used and no alloy is visited; study/recounts/without_boxes/line2.cpp, written by a blind reader of our text and run again by us",
+ "library": "14 metals, five per alloy, steps of one percent, 7,536,280,752 alloys",
+ "source_sha256": "521086080e09ca9d1a648b7c96042ff27505bbb1a267065570aeb2348b2832a5",
+ "made_utc": "2026-12-24T15:45:29Z",
+ "rows": [
+  {
+   "limits": "size mismatch at most 6.6 percent",
+   "sets": 2002,
+   "count": 1435166444,
+   "checked_by_listing": false,
+   "wrong_sets": 0,
+   "cpu_s": 1.93,
+   "search": 1435166444,
+   "equal": true
+  },
+  {
+   "limits": "mixing enthalpy above -11.6 and below 3.2 kJ/mol",
+   "sets": 2002,
+   "count": 1584777901,
+   "checked_by_listing": false,
+   "wrong_sets": 0,
+   "cpu_s": 3.65,
+   "search": 1584777901,
+   "equal": true
+  },
+  {
+   "limits": "both",
+   "sets": 2002,
+   "count": 471009689,
+   "checked_by_listing": false,
+   "wrong_sets": 0,
+   "cpu_s": 5.25,
+   "search": 471009689,
+   "equal": true
+  },
+  {
+   "limits": "both",
+   "sets": 6,
+   "count": 1222619,
+   "checked_by_listing": true,
+   "wrong_sets": 0,
+   "cpu_s": 0.13
+  }
+ ]
+}

@@ -85,6 +85,8 @@ python verify_elek_harness.py      # sources, counts that other programs confirm
 | S1 | main library of 2.48 trillion alloys | 26.8 |
 | S2 | drawn questions, all methods, coarse grids, published library | 24.3 |
 | S3 | counts for uncertain tables, rules in pairs, tests | 26.5 |
+| R1 | amounts of 5 to 35 percent of a metal, the prefix search with the corner test, paired trees, memory, a written list | 21.8 |
+| R2 | paired trees on the selective counts, all amounts and the usual range | 5.7 |
 
 ### 3. Tables and figures from the stored results
 
@@ -100,15 +102,23 @@ python plot_elek_figures.py        # results_elek/figures/*.pdf and *.png
 * `study/results/`: what every run wrote, with one row per query, method and repetition (not only means).
 * `study/recounts/`: programs that count by other means and share no code with the search.
 
+## What we measured
+
+The main library holds every alloy of five out of 40 metals in steps of one percent, 2.48 trillion in all. The machine has eight virtual processors.
+
+* **Selective queries take seconds.** Six queries that few alloys meet need 0.2 to 4.3 seconds, 10 to 129 times less than the faster of a prefix search and a join of two halves (paired trees). The boxes alone give a factor of 8.5 to 70 over a prefix search that already uses one of our bounds. A published rule on its own takes minutes. The search needs 37 MB of memory.
+* **Without small amounts the gain is small.** Many high-entropy alloys hold 5 to 35 percent of each metal. In this range the same six queries run 1.9 to 16 times as fast as the faster of these two, and most of this comes from the one bound. Of 28 queries that we had drawn at random, the prefix search with this bound was the fastest in more than half: it beat our search in 22 of them.
+
 ## Structure
 
 * `elek/`: the package. `screen.py` (libraries, limits, answers), `engine/` (the search `cj.hpp` and its rivals, C++17), `mkquery.py` (limits into whole numbers), `eltab.py` and `tables/` (properties of the elements), `questions.py` (all queries and libraries of the experiments), `selftest.py`.
 * `study/`: programs, plans, tests and results of the experiments; start with `study/README.md` and `study/DATA_SOURCES.md` (addresses, versions, checksums and licences of all public data).
 * `project.json` with name, author, version and addresses; `sync_metadata.py` writes them into all other files.
-* `verify_elek_theory.py`, `verify_elek_harness.py`, `run_elek_benchmarks.py`, `export_elek_tables.py`, `plot_elek_figures.py`, `figures/` (one program per figure).
+* `verify_elek_theory.py`, `verify_elek_harness.py`, `run_elek_benchmarks.py`, `export_elek_tables.py`, `plot_elek_figures.py`, `figures/` (one program per figure), `tests/` (counts and lists against a plain loop, for small libraries and limits that hypothesis draws, `python -m pytest tests`).
 
 ## Where it does not help
 
+* **Libraries in which every metal holds at least five percent.** There the boxes often cost more than they save. Try `count("corner test")` first, the prefix search with one of our bounds; even the plain prefix search was faster than our boxes in 12 of the 28 drawn queries.
 * **Coarse grids and queries that many alloys meet.** The search gains most where few alloys pass. In steps of five percent there is little to gain: every set of metals is then tested whole, and the search differs from a plain prefix search by one added bound only.
 * **Limits on sums alone.** Older joins of two halves answer them as well or better.
 * **The rules themselves.** The search is exact for the rule and the table of the elements that you name. Whether an alloy that passes is a good one is a question for the laboratory, and another table of radii gives other answers.

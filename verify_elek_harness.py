@@ -35,6 +35,8 @@ def main():
     import elek as package
     names = [m.name for m in pkgutil.walk_packages(package.__path__, "elek.") if not m.name.endswith("selftest")]
     check("every module of the package can be loaded", all(importlib.import_module(n) for n in names), f"{len(names)} modules")
+    r = run("-m", "pytest", "-q", "-p", "no:cacheprovider", "tests")
+    check("counts and lists against a plain loop, for libraries and limits that hypothesis draws", r.returncode == 0, r.stdout.strip().split("\n")[-1] + (r.stdout[-800:] if r.returncode else ""))
     same = [f for f in ("main.cpp", "cj.hpp", "simd.hpp", "enumr.hpp", "rival.hpp") if text("elek", "engine", f) == text("study", "code", f)]
     check("C++ sources equal those of the experiments", len(same) == 5, ", ".join(same))
     n = far = 0
@@ -56,9 +58,10 @@ def main():
     check("published rules on 14 metals counted again", now == shares, f"{len(now)} rules, {lib.where('omega rule').count().library:,} alloys")
     with tempfile.TemporaryDirectory() as d:
         r = run("study/analysis/make_tables.py", f"OUT={d}")
-        made = sorted(f for f in os.listdir(d) if f.endswith(".csv"))
-        same = [f for f in made if open(os.path.join(d, f), encoding="utf-8").read() == text("results_elek", "tables", f)]
-        check("tables made again from the results of the runs", r.returncode == 0 and len(made) == len(same) >= 7, f"{len(same)} of {len(made)} files equal the stored ones" + (r.stdout[-400:] + r.stderr[-400:] if r.returncode else ""))
+        r = run("study/analysis/make_tables_2.py", f"OUT={d}") if r.returncode == 0 else r
+        made = sorted(f for f in os.listdir(d) if f.endswith((".csv", ".json")))
+        same = [f for f in made if (_near(json.loads(text(d, f)), json.loads(text("results_elek", "tables", f))) if f.endswith(".json") else text(d, f) == text("results_elek", "tables", f))]
+        check("tables and numbers made again from the results of the runs", r.returncode == 0 and len(made) == len(same) >= 13, f"{len(same)} of {len(made)} files equal the stored ones" + (r.stdout[-400:] + r.stderr[-400:] if r.returncode else ""))
     with tempfile.TemporaryDirectory() as d:
         r = run("export_elek_tables.py", "--out", d)
         check("tables", r.returncode == 0 and os.path.getsize(os.path.join(d, "tables.md")) > 300, r.stdout.strip())
@@ -67,6 +70,17 @@ def main():
         check("figures", r.returncode == 0, f"{sum(f.endswith('.pdf') for f in os.listdir(d))} drawn" + (r.stdout[-600:] if r.returncode else ""))
     print(f"{sum(DONE)} of {len(DONE)} checks passed")
     return 0 if all(DONE) else 1
+
+
+def _near(a, b):
+    """the same content; numbers may differ in the last digits, because sum() of Python 3.12 and later rounds in another way"""
+    if isinstance(a, dict):
+        return isinstance(b, dict) and list(a) == list(b) and all(_near(a[k], b[k]) for k in a)
+    if isinstance(a, list):
+        return isinstance(b, list) and len(a) == len(b) and all(map(_near, a, b))
+    if isinstance(a, float) or isinstance(b, float):
+        return abs(a - b) <= 1e-9 * max(1, abs(a))
+    return a == b
 
 
 def _size(E, m, N):

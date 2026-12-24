@@ -1,0 +1,802 @@
+{
+ "range.best.gm": {
+  "value": 6.523436606778531,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/table_main.csv",
+  "note": "speedup over the best baseline, 40 metals in the usual range, six selective queries, geometric mean",
+  "status": "final"
+ },
+ "range.best.min": {
+  "value": 1.9107921814125401,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/table_main.csv",
+  "note": "",
+  "status": "final"
+ },
+ "range.best.max": {
+  "value": 15.911999999999999,
+  "round": ".0f",
+  "unit": "ratio",
+  "source": "results/table_main.csv",
+  "note": "",
+  "status": "final"
+ },
+ "main.best.floor": {
+  "value": 10,
+  "round": "d",
+  "unit": "ratio",
+  "source": "results/table_main.csv",
+  "note": "smallest speedup over the best baseline that ran, six selective queries on the main library, rounded down",
+  "status": "final"
+ },
+ "main.best.gm": {
+  "value": 34.29563375100974,
+  "round": ".0f",
+  "unit": "ratio",
+  "source": "results/table_main.csv",
+  "note": "",
+  "status": "final"
+ },
+ "main.best.max": {
+  "value": 129.12084717607974,
+  "round": ".0f",
+  "unit": "ratio",
+  "source": "results/table_main.csv",
+  "note": "",
+  "status": "final"
+ },
+ "main.best.designer": {
+  "value": 10.670320746111676,
+  "round": ".0f",
+  "unit": "ratio",
+  "source": "results/table_main.csv",
+  "note": "",
+  "status": "final"
+ },
+ "session.gain": {
+  "value": 7.88233845333719,
+  "round": ".0f",
+  "unit": "percent",
+  "source": "results/r1_times.csv",
+  "note": "our search in the second session against the first one, six selective queries on the main library, median",
+  "status": "final"
+ },
+ "boxes.main.gm": {
+  "value": 18.084667713639785,
+  "round": ".0f",
+  "unit": "ratio",
+  "source": "results/r1_times.csv",
+  "note": "corner test over our search, six selective queries on the main library, geometric mean",
+  "status": "final"
+ },
+ "boxes.main.min": {
+  "value": 8.53910198106658,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/r1_times.csv",
+  "note": "corner test over our search, six selective queries on the main library, smallest",
+  "status": "final"
+ },
+ "boxes.main.max": {
+  "value": 70.24559509202454,
+  "round": ".0f",
+  "unit": "ratio",
+  "source": "results/r1_times.csv",
+  "note": "corner test over our search, six selective queries on the main library, largest",
+  "status": "final"
+ },
+ "boxes.small.sel.gm": {
+  "value": 7.852365407625545,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/r1_times.csv",
+  "note": "corner test over our search, seven selective queries, small library, geometric mean",
+  "status": "final"
+ },
+ "boxes.small.sel.min": {
+  "value": 4.2030922693266835,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/r1_times.csv",
+  "note": "corner test over our search, seven selective queries, small library, smallest",
+  "status": "final"
+ },
+ "boxes.small.sel.max": {
+  "value": 11.834070796460178,
+  "round": ".0f",
+  "unit": "ratio",
+  "source": "results/r1_times.csv",
+  "note": "corner test over our search, seven selective queries, small library, largest",
+  "status": "final"
+ },
+ "boxes.small.broad.gm": {
+  "value": 2.229831584574373,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/r1_times.csv",
+  "note": "the same, nine broad queries, geometric mean",
+  "status": "final"
+ },
+ "boxes.small.broad.min": {
+  "value": 1.2151100535395598,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/r1_times.csv",
+  "note": "the same, nine broad queries, smallest",
+  "status": "final"
+ },
+ "boxes.small.broad.max": {
+  "value": 2.8961992432371377,
+  "round": ".0f",
+  "unit": "ratio",
+  "source": "results/r1_times.csv",
+  "note": "the same, nine broad queries, largest",
+  "status": "final"
+ },
+ "boxes.drawn.gm": {
+  "value": 4.633996075205106,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/r1_times.csv",
+  "note": "corner test over our search, 28 drawn queries on 127 billion alloys, geometric mean",
+  "status": "final"
+ },
+ "boxes.drawn.min": {
+  "value": 1.9170545514209967,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/r1_times.csv",
+  "note": "corner test over our search, 28 drawn queries on 127 billion alloys, smallest",
+  "status": "final"
+ },
+ "boxes.drawn.max": {
+  "value": 21.655341569767444,
+  "round": ".0f",
+  "unit": "ratio",
+  "source": "results/r1_times.csv",
+  "note": "corner test over our search, 28 drawn queries on 127 billion alloys, largest",
+  "status": "final"
+ },
+ "corner.small.sel": {
+  "value": 2.001608275190374,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/r1_times.csv",
+  "note": "prefix search over the same with the corner test, seven selective queries, small library",
+  "status": "final"
+ },
+ "corner.small.broad": {
+  "value": 1.5589411782464848,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/r1_times.csv",
+  "note": "",
+  "status": "final"
+ },
+ "range.g100": {
+  "value": 1.107908802,
+  "round": ".1f",
+  "unit": "billion",
+  "source": "results/r1_times.csv",
+  "note": "",
+  "status": "final"
+ },
+ "range.m100": {
+  "value": 18.621390249,
+  "round": ".1f",
+  "unit": "billion",
+  "source": "results/r1_times.csv",
+  "note": "",
+  "status": "final"
+ },
+ "range.b100": {
+  "value": 364.142285208,
+  "round": ".0f",
+  "unit": "billion",
+  "source": "results/r1_times.csv",
+  "note": "",
+  "status": "final"
+ },
+ "range.share": {
+  "value": 0.1470100223782109,
+  "round": "pct0",
+  "unit": "fraction",
+  "source": "results/r1_times.csv",
+  "note": "share of the main library with 5 to 35 percent of each metal",
+  "status": "final"
+ },
+ "range.b100.all": {
+  "value": 364142285208,
+  "round": ",d",
+  "unit": "alloys",
+  "source": "results/r1_times.csv",
+  "note": "",
+  "status": "final"
+ },
+ "range.drawn.wins": {
+  "value": 16,
+  "round": "d",
+  "unit": "queries",
+  "source": "results/r1_times.csv",
+  "note": "drawn queries in the usual range on which our search is faster than the prefix search",
+  "status": "final"
+ },
+ "range.drawn.corner.wins": {
+  "value": 22,
+  "round": "d",
+  "unit": "queries",
+  "source": "results/r1_times.csv",
+  "note": "on which the corner test alone is faster than our search",
+  "status": "final"
+ },
+ "range.drawn.losses": {
+  "value": 12,
+  "round": "d",
+  "unit": "queries",
+  "source": "results/r1_times.csv",
+  "note": "on which our search is slower than the prefix search",
+  "status": "final"
+ },
+ "range.drawn.gm": {
+  "value": 1.514875651555486,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/r1_times.csv",
+  "note": "prefix search over our search",
+  "status": "final"
+ },
+ "range.drawn.min": {
+  "value": 0.2672428694900605,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/r1_times.csv",
+  "note": "",
+  "status": "final"
+ },
+ "range.drawn.max": {
+  "value": 9.349217681004225,
+  "round": ".0f",
+  "unit": "ratio",
+  "source": "results/r1_times.csv",
+  "note": "",
+  "status": "final"
+ },
+ "range.drawn.boxes.gm": {
+  "value": 0.7975948015486487,
+  "round": ".2f",
+  "unit": "ratio",
+  "source": "results/r1_times.csv",
+  "note": "corner test over our search",
+  "status": "final"
+ },
+ "range.drawn.pc.gm": {
+  "value": 1.8993048207111307,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/r1_times.csv",
+  "note": "prefix search over the corner test",
+  "status": "final"
+ },
+ "range.drawn.pc.max": {
+  "value": 13.049698982769359,
+  "round": ".0f",
+  "unit": "ratio",
+  "source": "results/r1_times.csv",
+  "note": "",
+  "status": "final"
+ },
+ "range.drawn.slowest": {
+  "value": 3.741914618369987,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/r1_times.csv",
+  "note": "our search over the prefix search on the worst drawn query",
+  "status": "final"
+ },
+ "range.sel.gm": {
+  "value": 7.066232424735591,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/r1_times.csv",
+  "note": "prefix search over our search, 40 metals in the usual range, six selective queries, geometric mean",
+  "status": "final"
+ },
+ "range.sel.min": {
+  "value": 1.9107921814125401,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/r1_times.csv",
+  "note": "prefix search over our search, 40 metals in the usual range, six selective queries, smallest",
+  "status": "final"
+ },
+ "range.sel.max": {
+  "value": 15.911999999999999,
+  "round": ".0f",
+  "unit": "ratio",
+  "source": "results/r1_times.csv",
+  "note": "prefix search over our search, 40 metals in the usual range, six selective queries, largest",
+  "status": "final"
+ },
+ "range.sel.boxes.gm": {
+  "value": 1.4687170240802079,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/r1_times.csv",
+  "note": "corner test over our search there, geometric mean",
+  "status": "final"
+ },
+ "range.sel.boxes.min": {
+  "value": 0.6442842396190602,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/r1_times.csv",
+  "note": "corner test over our search there, smallest",
+  "status": "final"
+ },
+ "range.sel.boxes.max": {
+  "value": 3.102011305376627,
+  "round": ".0f",
+  "unit": "ratio",
+  "source": "results/r1_times.csv",
+  "note": "corner test over our search there, largest",
+  "status": "final"
+ },
+ "range.sel.boxes.wins": {
+  "value": 4,
+  "round": "word",
+  "unit": "queries",
+  "source": "results/r1_times.csv",
+  "note": "",
+  "status": "final"
+ },
+ "range.broad.n": {
+  "value": 6,
+  "round": "word",
+  "unit": "queries",
+  "source": "results/r1_times.csv",
+  "note": "broad rules that ran with 40 metals in the usual range",
+  "status": "final"
+ },
+ "range.broad.boxes.gm": {
+  "value": 0.8524533267290767,
+  "round": ".2f",
+  "unit": "ratio",
+  "source": "results/r1_times.csv",
+  "note": "",
+  "status": "final"
+ },
+ "range.broad.boxes.max": {
+  "value": 1.0910290777759168,
+  "round": ".2f",
+  "unit": "ratio",
+  "source": "results/r1_times.csv",
+  "note": "",
+  "status": "final"
+ },
+ "range.broad.corner.wins": {
+  "value": 4,
+  "round": "word",
+  "unit": "queries",
+  "source": "results/r1_times.csv",
+  "note": "broad rules with 40 metals in the usual range on which the corner test alone is faster than our search",
+  "status": "final"
+ },
+ "range.broad.max": {
+  "value": 1.8209125831382562,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/r1_times.csv",
+  "note": "",
+  "status": "final"
+ },
+ "range.small.n": {
+  "value": 16,
+  "round": "d",
+  "unit": "queries",
+  "source": "results/r1_times.csv",
+  "note": "",
+  "status": "final"
+ },
+ "range.small.corner.wins": {
+  "value": 12,
+  "round": "d",
+  "unit": "queries",
+  "source": "results/r1_times.csv",
+  "note": "14 metals in the usual range: queries on which the corner test alone is faster than our search",
+  "status": "final"
+ },
+ "range.small.boxes.gm": {
+  "value": 0.7593055606095168,
+  "round": ".2f",
+  "unit": "ratio",
+  "source": "results/r1_times.csv",
+  "note": "",
+  "status": "final"
+ },
+ "range.small.gm": {
+  "value": 1.792614231375583,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/r1_times.csv",
+  "note": "",
+  "status": "final"
+ },
+ "range.run.seconds": {
+  "value": 0.78861,
+  "round": ".1f",
+  "unit": "s",
+  "source": "results/r1_times.csv",
+  "note": "",
+  "status": "final"
+ },
+ "range.run.answers": {
+  "value": 129.19765,
+  "round": ".0f",
+  "unit": "million",
+  "source": "results/r1_times.csv",
+  "note": "",
+  "status": "final"
+ },
+ "range.run.ratio": {
+  "value": 7.641229505078556,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/r1_times.csv",
+  "note": "",
+  "status": "final"
+ },
+ "range.set": {
+  "value": 553401,
+  "round": ",d",
+  "unit": "alloys",
+  "source": "results/r1_times.csv",
+  "note": "alloys of one set of five metals in the usual range",
+  "status": "final"
+ },
+ "trees.main.n": {
+  "value": 4,
+  "round": "word",
+  "unit": "queries",
+  "source": "results/r1_times.csv",
+  "note": "",
+  "status": "final"
+ },
+ "trees.main.designer": {
+  "value": 45.85549,
+  "round": ".0f",
+  "unit": "s",
+  "source": "results/r1_times.csv",
+  "note": "",
+  "status": "final"
+ },
+ "trees.main.bcc": {
+  "value": 53.13793,
+  "round": ".0f",
+  "unit": "s",
+  "source": "results/r1_times.csv",
+  "note": "",
+  "status": "final"
+ },
+ "trees.main.cpu": {
+  "value": 304.4146,
+  "round": ".0f",
+  "unit": "s",
+  "source": "results/r1_times.csv",
+  "note": "",
+  "status": "final"
+ },
+ "trees.main.cpu.floor": {
+  "value": 8,
+  "round": "d",
+  "unit": "ratio",
+  "source": "results/r1_times.csv",
+  "note": "processor time of the paired trees over ours on the main library, smallest, rounded down",
+  "status": "final"
+ },
+ "trees.main.wins": {
+  "value": 4,
+  "round": "word",
+  "unit": "queries",
+  "source": "results/r1_times.csv",
+  "note": "on which the paired trees are faster than the prefix search",
+  "status": "final"
+ },
+ "memory.ours": {
+  "value": 37,
+  "round": "d",
+  "unit": "MB",
+  "source": "results/r1_other.json",
+  "note": "largest resident memory of our search on the main library, three queries, rounded up",
+  "status": "final"
+ },
+ "memory.trees": {
+  "value": 1.279971328,
+  "round": ".1f",
+  "unit": "GB",
+  "source": "results/r1_other.json",
+  "note": "",
+  "status": "final"
+ },
+ "list.count": {
+  "value": 931230,
+  "round": ",d",
+  "unit": "alloys",
+  "source": "results/r1_other.json",
+  "note": "",
+  "status": "final"
+ },
+ "list.seconds": {
+  "value": 1.14813,
+  "round": ".1f",
+  "unit": "s",
+  "source": "results/r1_other.json",
+  "note": "whole process, list written to a file",
+  "status": "final"
+ },
+ "list.mb": {
+  "value": 28.191752,
+  "round": ".0f",
+  "unit": "MB",
+  "source": "results/r1_other.json",
+  "note": "",
+  "status": "final"
+ },
+ "list.plain": {
+  "value": 0.25694,
+  "round": ".1f",
+  "unit": "s",
+  "source": "results/r1_times.csv",
+  "note": "the count alone, same session",
+  "status": "final"
+ },
+ "sets.main": {
+  "value": 150866,
+  "round": ",d",
+  "unit": "sets",
+  "source": "results/r1_other.json",
+  "note": "",
+  "status": "final"
+ },
+ "sets.main.share": {
+  "value": 0.22927684769790033,
+  "round": "pct0",
+  "unit": "fraction",
+  "source": "results/r1_other.json",
+  "note": "",
+  "status": "final"
+ },
+ "sets.range": {
+  "value": 17579,
+  "round": ",d",
+  "unit": "sets",
+  "source": "results/r1_other.json",
+  "note": "",
+  "status": "final"
+ },
+ "sets.range.share": {
+  "value": 0.026715480662849084,
+  "round": "pct1",
+  "unit": "fraction",
+  "source": "results/r1_other.json",
+  "note": "",
+  "status": "final"
+ },
+ "seven.prefix": {
+  "value": 42.78745,
+  "round": ".0f",
+  "unit": "s",
+  "source": "results/r1_times.csv",
+  "note": "",
+  "status": "final"
+ },
+ "seven.corner": {
+  "value": 33.71555,
+  "round": ".0f",
+  "unit": "s",
+  "source": "results/r1_times.csv",
+  "note": "",
+  "status": "final"
+ },
+ "seven.ratio": {
+  "value": 1.9539887904960795,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/r1_times.csv",
+  "note": "",
+  "status": "final"
+ },
+ "best.mo.min": {
+  "value": 60,
+  "round": "d",
+  "unit": "percent",
+  "source": "results/r1_other.json",
+  "note": "",
+  "status": "final"
+ },
+ "best.mo.max": {
+  "value": 82,
+  "round": "d",
+  "unit": "percent",
+  "source": "results/r1_other.json",
+  "note": "",
+  "status": "final"
+ },
+ "best.ca": {
+  "value": 98,
+  "round": "d",
+  "unit": "alloys",
+  "source": "results/r1_other.json",
+  "note": "",
+  "status": "final"
+ },
+ "best.dilute": {
+  "value": 100,
+  "round": "d",
+  "unit": "alloys",
+  "source": "results/r1_other.json",
+  "note": "",
+  "status": "final"
+ },
+ "best.range.sc": {
+  "value": 100,
+  "round": "d",
+  "unit": "alloys",
+  "source": "results/r1_other.json",
+  "note": "",
+  "status": "final"
+ },
+ "law.r2": {
+  "value": 0.32924835410814635,
+  "round": ".2f",
+  "unit": "fraction",
+  "source": "results/final_numbers.json",
+  "note": "share of the variation of the speedup that the line explains",
+  "status": "final"
+ },
+ "law.tenfold": {
+  "value": 0.2633177750225604,
+  "round": "pct0",
+  "unit": "fraction",
+  "source": "results/final_numbers.json",
+  "note": "rise of the speedup for each tenfold fewer answers",
+  "status": "final"
+ },
+ "law.n": {
+  "value": 26,
+  "round": "d",
+  "unit": "queries",
+  "source": "results/final_drawn.csv",
+  "note": "drawn queries with an answer",
+  "status": "final"
+ },
+ "certain1.fcc": {
+  "value": 0.5043264356922563,
+  "round": "pct0",
+  "unit": "fraction",
+  "source": "results/final_certain.csv",
+  "note": "share of the answers on the main library that are certain within 1 pm and 2 kJ/mol",
+  "status": "final"
+ },
+ "certain1.bcc": {
+  "value": 0.4892645770092449,
+  "round": "pct0",
+  "unit": "fraction",
+  "source": "results/final_certain.csv",
+  "note": "share of the answers on the main library that are certain within 1 pm and 2 kJ/mol",
+  "status": "final"
+ },
+ "certain1.narrow": {
+  "value": 0.17754367879041696,
+  "round": "pct0",
+  "unit": "fraction",
+  "source": "results/final_certain.csv",
+  "note": "share of the answers on the main library that are certain within 1 pm and 2 kJ/mol",
+  "status": "final"
+ },
+ "store.designer.prefix": {
+  "value": 3.75245,
+  "round": ".1f",
+  "unit": "s",
+  "source": "results/final_times.csv",
+  "note": "",
+  "status": "final"
+ },
+ "store.designer.scan": {
+  "value": 7.98277,
+  "round": ".1f",
+  "unit": "s",
+  "source": "results/final_times.csv",
+  "note": "",
+  "status": "final"
+ },
+ "store.designer.ratio": {
+  "value": 2.6194199155352345,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/final_times.csv",
+  "note": "",
+  "status": "final"
+ },
+ "store.rule.ratio": {
+  "value": 1.7989803280162533,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/final_best.csv",
+  "note": "",
+  "status": "final"
+ },
+ "store.per_alloy.seven": {
+  "value": 0.11649863056147836,
+  "round": "pct0",
+  "unit": "fraction",
+  "source": "results/final_best.csv",
+  "note": "our time per alloy with seven metals against six",
+  "status": "final"
+ },
+ "store.per_alloy.eight": {
+  "value": 0.34660775773208896,
+  "round": "pct0",
+  "unit": "fraction",
+  "source": "results/final_best.csv",
+  "note": "",
+  "status": "final"
+ },
+ "case.v.share": {
+  "value": 0.393620881654755,
+  "round": "pct0",
+  "unit": "fraction",
+  "source": "results/one_set.json",
+  "note": "share of all compositions of MoNbTiVZr that meet the six limits",
+  "status": "final"
+ },
+ "trees.build": {
+  "value": 0.3278462404392582,
+  "round": "pct0",
+  "unit": "fraction",
+  "source": "results/r1_other.json",
+  "note": "share of the wall-clock time in which the paired trees are built",
+  "status": "final"
+ },
+ "tables.rounding": {
+  "value": 0.007,
+  "round": ".3f",
+  "unit": "pm",
+  "source": "results/radius_shift.json",
+  "note": "the shift of the radii is rounded up to 0.1 pm on this library, which is this error of the radii",
+  "status": "final"
+ },
+ "line.n": {
+  "value": 3,
+  "round": "word",
+  "unit": "counts",
+  "source": "results/line_counts.json",
+  "note": "whole counts on the small library confirmed by a program that solves each limit for the last amount",
+  "status": "final"
+ },
+ "runs.all.minutes": {
+  "value": 109.75,
+  "round": ".0f",
+  "unit": "minutes",
+  "source": "results/r1_times.csv",
+  "note": "MAT-S0 to MAT-S3, MAT-R1 and MAT-R2",
+  "status": "final"
+ },
+ "all.trees": {
+  "value": 7,
+  "round": "d",
+  "unit": "pairs",
+  "source": "results/table_all.csv",
+  "note": "pairs of a query and a library with the paired trees as the best baseline, the new runs on the main library included",
+  "status": "final"
+ },
+ "all.prefix": {
+  "value": 128,
+  "round": "d",
+  "unit": "pairs",
+  "source": "results/table_all.csv",
+  "note": "",
+  "status": "final"
+ }
+}

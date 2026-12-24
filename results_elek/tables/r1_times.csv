@@ -1,0 +1,318 @@
+library,query,method,alloys,answers,wall_s,wall_min_s,wall_max_s,runs,cpu_s,job
+14 metals,Six limits of the designer,ours,7536280752,2983586,0.0143,0.01343,0.01453,3,0.09236,R1
+14 metals,Six limits of the designer,prefix search,7536280752,2983586,0.19493,0.19003,0.19839,3,1.43964,R1
+14 metals,Six limits of the designer,prefix search with corner test,7536280752,2983586,0.09488,0.09442,0.09616,3,0.74161,R1
+14 metals,Light fcc alloys,ours,7536280752,63360,0.00902,0.00894,0.00927,3,0.06273,R1
+14 metals,Light fcc alloys,prefix search,7536280752,63360,0.18262,0.18058,0.18351,3,1.30533,R1
+14 metals,Light fcc alloys,prefix search with corner test,7536280752,63360,0.08382,0.08342,0.0869,3,0.64046,R1
+14 metals,Light bcc alloys,ours,7536280752,207093,0.01492,0.01359,0.02513,3,0.09551,R1
+14 metals,Light bcc alloys,prefix search,7536280752,207093,0.337,0.33347,0.34393,3,2.65589,R1
+14 metals,Light bcc alloys,prefix search with corner test,7536280752,207093,0.11134,0.1106,0.11385,3,0.88243,R1
+14 metals,Narrow refractory window,ours,7536280752,0,0.00306,0.00298,0.00338,3,0.01668,R1
+14 metals,Narrow refractory window,prefix search,7536280752,0,0.0807,0.0793,0.08251,3,0.61919,R1
+14 metals,Narrow refractory window,prefix search with corner test,7536280752,0,0.02821,0.02586,0.03109,3,0.19727,R1
+14 metals,Four solid-solution rules,ours,7536280752,24724512,0.10025,0.09263,0.10247,3,0.46026,R1
+14 metals,Four solid-solution rules,prefix search,7536280752,24724512,0.4481,0.43857,0.45095,3,2.65391,R1
+14 metals,Four solid-solution rules,prefix search with corner test,7536280752,24724512,0.42136,0.41456,0.44315,3,2.45565,R1
+14 metals,"Omega, size",ours,7536280752,574375475,0.47986,0.47936,0.48368,3,2.76758,R1
+14 metals,"Omega, size",prefix search,7536280752,574375475,1.93797,1.86389,1.96654,3,13.82631,R1
+14 metals,"Omega, size",prefix search with corner test,7536280752,574375475,1.23759,1.22528,1.3497,3,8.56995,R1
+14 metals,"Enthalpy, size",ours,7536280752,471009689,0.337,0.30157,0.35233,3,2.01658,R1
+14 metals,"Enthalpy, size",prefix search,7536280752,471009689,1.63714,1.61719,1.78337,3,11.94865,R1
+14 metals,"Enthalpy, size",prefix search with corner test,7536280752,471009689,0.93662,0.91385,0.96674,3,6.70616,R1
+14 metals,Entropy over size,ours,7536280752,147595612,0.35064,0.34471,0.36455,3,1.94162,R1
+14 metals,Entropy over size,prefix search,7536280752,147595612,3.3551,3.3551,3.3551,1,24.53461,R1
+14 metals,Entropy over size,prefix search with corner test,7536280752,147595612,0.79777,0.793,0.87166,3,5.62462,R1
+14 metals,Packing,ours,7536280752,534541392,0.08405,0.07195,0.09015,3,0.42884,R1
+14 metals,Packing,prefix search,7536280752,534541392,0.10415,0.08581,0.1086,3,0.60925,R1
+14 metals,Packing,prefix search with corner test,7536280752,534541392,0.10213,0.08911,0.11416,3,0.61309,R1
+14 metals,Metallic glasses,ours,7536280752,3439268979,0.83844,0.83569,0.91733,3,5.55833,R1
+14 metals,Metallic glasses,prefix search,7536280752,3439268979,2.09457,2.08604,2.11577,3,15.45458,R1
+14 metals,Metallic glasses,prefix search with corner test,7536280752,3439268979,2.11128,2.10258,2.16526,3,15.58672,R1
+14 metals,"Omega, size, bcc",ours,7536280752,329251248,0.30757,0.30444,0.317,3,1.65283,R1
+14 metals,"Omega, size, bcc",prefix search,7536280752,329251248,1.62108,1.59214,1.78218,3,12.4517,R1
+14 metals,"Omega, size, bcc",prefix search with corner test,7536280752,329251248,0.88756,0.88379,0.94946,3,6.94211,R1
+14 metals,"Omega, size, fcc",ours,7536280752,169048026,0.17707,0.15925,0.18657,3,0.86431,R1
+14 metals,"Omega, size, fcc",prefix search,7536280752,169048026,0.71389,0.69005,0.71676,3,4.41225,R1
+14 metals,"Omega, size, fcc",prefix search with corner test,7536280752,169048026,0.51283,0.50778,0.53318,3,3.08646,R1
+14 metals,Size alone,ours,7536280752,1435166444,0.43468,0.42337,0.49421,3,3.12885,R1
+14 metals,Size alone,prefix search,7536280752,1435166444,1.52595,1.5236,1.63334,3,11.20452,R1
+14 metals,Size alone,prefix search with corner test,7536280752,1435166444,0.83084,0.80613,0.84428,3,5.95071,R1
+14 metals,Enthalpy alone,ours,7536280752,1584777901,0.547,0.53586,0.55396,3,3.10927,R1
+14 metals,Enthalpy alone,prefix search,7536280752,1584777901,0.93521,0.92765,0.93851,3,6.89939,R1
+14 metals,Enthalpy alone,prefix search with corner test,7536280752,1584777901,0.9352,0.9012,0.94337,3,6.92464,R1
+14 metals,"Electrons, fcc",ours,7536280752,1417869067,0.22766,0.22375,0.25225,3,1.61385,R1
+14 metals,"Electrons, fcc",prefix search,7536280752,1417869067,0.38868,0.37781,0.40466,3,2.60912,R1
+14 metals,"Electrons, fcc",prefix search with corner test,7536280752,1417869067,0.41399,0.35822,0.41436,3,2.62342,R1
+14 metals,"Electrons, bcc",ours,7536280752,4923832353,0.50816,0.50429,0.53692,3,3.38113,R1
+14 metals,"Electrons, bcc",prefix search,7536280752,4923832353,0.83149,0.8256,0.84292,3,6.50682,R1
+14 metals,"Electrons, bcc",prefix search with corner test,7536280752,4923832353,0.83296,0.82853,0.83407,3,6.48902,R1
+14 metals,High entropy,ours,7536280752,753014262,0.37152,0.3715,0.37686,3,2.57441,R1
+14 metals,High entropy,prefix search,7536280752,753014262,0.6023,0.58848,0.64658,3,4.46365,R1
+14 metals,High entropy,prefix search with corner test,7536280752,753014262,0.60736,0.59309,0.6943,3,4.45367,R1
+14 metals,Density 6.5,ours,7536280752,2788168629,0.4637,0.44557,0.51594,3,2.80851,R1
+14 metals,Density 6.5,prefix search,7536280752,2788168629,0.59171,0.56495,0.60772,3,4.50018,R1
+14 metals,Density 6.5,prefix search with corner test,7536280752,2788168629,0.57173,0.56927,0.57563,3,4.45724,R1
+14 metals,"Best 100, melting",ours,7536280752,,0.00705,0.00661,0.00738,3,0.03758,R1
+14 metals,"Best 100, melting",prefix search,7536280752,,0.10718,0.10583,0.10882,3,0.8126,R1
+14 metals,"Best 100, melting",prefix search with corner test,7536280752,,0.06151,0.06109,0.06178,3,0.46446,R1
+14 metals,"Best 100, low mass",ours,7536280752,,0.00452,0.00444,0.01323,3,0.02959,R1
+14 metals,"Best 100, low mass",prefix search,7536280752,,0.09587,0.09521,0.09603,3,0.71996,R1
+14 metals,"Best 100, low mass",prefix search with corner test,7536280752,,0.05349,0.05204,0.06022,3,0.39489,R1
+"40 metals, 5 to 35 percent",Six limits of the designer,ours,364142285208,129197650,0.78861,0.78262,0.79804,3,6.19646,R1
+"40 metals, 5 to 35 percent",Six limits of the designer,prefix search with corner test,364142285208,129197650,1.92849,1.92678,1.93648,3,15.30331,R1
+"40 metals, 5 to 35 percent",Six limits of the designer,prefix search,364142285208,129197650,6.02595,6.02595,6.02595,1,45.91805,R1
+"40 metals, 5 to 35 percent",Light bcc alloys,ours,364142285208,34553899,0.76284,0.75414,0.77283,3,5.99669,R1
+"40 metals, 5 to 35 percent",Light bcc alloys,prefix search with corner test,364142285208,34553899,0.68728,0.68667,0.76803,3,5.4404,R1
+"40 metals, 5 to 35 percent",Light bcc alloys,prefix search,364142285208,34553899,11.18117,11.18117,11.18117,1,86.67166,R1
+"40 metals, 5 to 35 percent",Light fcc alloys,ours,364142285208,43405532,0.60062,0.59538,0.69911,3,4.47688,R1
+"40 metals, 5 to 35 percent",Light fcc alloys,prefix search with corner test,364142285208,43405532,0.38697,0.3849,0.42432,3,2.90598,R1
+"40 metals, 5 to 35 percent",Light fcc alloys,prefix search,364142285208,43405532,1.14766,1.14663,1.17412,3,8.81305,R1
+"40 metals, 5 to 35 percent",Narrow refractory window,ours,364142285208,86593,0.06875,0.06813,0.07043,3,0.50915,R1
+"40 metals, 5 to 35 percent",Narrow refractory window,prefix search with corner test,364142285208,86593,0.11334,0.11326,0.11558,3,0.89482,R1
+"40 metals, 5 to 35 percent",Narrow refractory window,prefix search,364142285208,86593,1.09395,1.09362,1.09732,3,8.67352,R1
+"40 metals, 5 to 35 percent","Best 100, melting",ours,364142285208,,0.07607,0.07136,0.08537,3,0.50013,R1
+"40 metals, 5 to 35 percent","Best 100, melting",prefix search with corner test,364142285208,,0.23597,0.21384,0.24278,3,1.67041,R1
+"40 metals, 5 to 35 percent","Best 100, melting",prefix search,364142285208,,0.55591,0.49011,0.55951,3,3.88512,R1
+"40 metals, 5 to 35 percent","Best 100, low mass",ours,364142285208,,0.09458,0.09329,0.11343,3,0.71411,R1
+"40 metals, 5 to 35 percent","Best 100, low mass",prefix search with corner test,364142285208,,0.13078,0.12833,0.13585,3,1.02688,R1
+"40 metals, 5 to 35 percent","Best 100, low mass",prefix search,364142285208,,0.47313,0.47239,0.47919,3,3.70003,R1
+"40 metals, 5 to 35 percent","Omega, size, fcc",ours,364142285208,13247475196,16.47951,16.47951,16.47951,1,126.59013,R1
+"40 metals, 5 to 35 percent","Omega, size, fcc",prefix search with corner test,364142285208,13247475196,13.18744,13.18744,13.18744,1,100.63739,R1
+"40 metals, 5 to 35 percent","Omega, size, fcc",prefix search,364142285208,13247475196,18.04453,18.04453,18.04453,1,136.86786,R1
+"40 metals, 5 to 35 percent","Omega, size",ours,364142285208,44153772478,48.36973,48.36973,48.36973,1,374.79525,R1
+"40 metals, 5 to 35 percent","Omega, size",prefix search with corner test,364142285208,44153772478,41.18231,41.18231,41.18231,1,319.01363,R1
+"40 metals, 5 to 35 percent","Omega, size",prefix search,364142285208,44153772478,88.07705,88.07705,88.07705,1,682.32887,R1
+main library,Six limits of the designer,ours,2476989523008,2740276679,4.17268,4.12188,4.26746,3,31.785,R1
+main library,Six limits of the designer,prefix search with corner test,2476989523008,2740276679,43.33938,43.33938,43.33938,1,337.79852,R1
+main library,Light bcc alloys,ours,2476989523008,192772842,2.45135,2.39901,2.62012,3,18.9566,R1
+main library,Light bcc alloys,prefix search with corner test,2476989523008,192772842,25.92155,25.92155,25.92155,1,201.60148,R1
+main library,Light fcc alloys,ours,2476989523008,225602683,1.85809,1.84964,1.91528,3,14.63381,R1
+main library,Light fcc alloys,prefix search with corner test,2476989523008,225602683,15.86642,15.86642,15.86642,1,122.57083,R1
+main library,Light fcc alloys,prefix search,2476989523008,225602683,31.11031,31.11031,31.11031,1,239.50905,R1
+main library,Narrow refractory window,ours,2476989523008,931230,0.25694,0.25476,0.26097,3,2.00514,R1
+main library,Narrow refractory window,prefix search with corner test,2476989523008,931230,5.45614,5.44131,5.6884,3,43.18157,R1
+main library,Narrow refractory window,prefix search,2476989523008,931230,22.52351,22.52351,22.52351,1,174.66186,R1
+main library,"Best 100, melting",ours,2476989523008,,0.20375,0.20275,0.21013,3,1.59033,R1
+main library,"Best 100, melting",prefix search with corner test,2476989523008,,14.31254,14.31254,14.31254,1,111.53326,R1
+main library,"Best 100, low mass",ours,2476989523008,,0.36447,0.36022,0.39227,3,2.83833,R1
+main library,"Best 100, low mass",prefix search with corner test,2476989523008,,9.11416,9.11416,9.11416,1,70.45522,R1
+"seven of 15 metals, 5 to 35 percent",Six limits of the designer,prefix search,748725782805,9007983819,42.78745,42.78745,42.78745,1,319.63811,R1
+"seven of 15 metals, 5 to 35 percent",Six limits of the designer,ours,748725782805,9007983819,21.89749,21.89749,21.89749,1,171.08267,R1
+"seven of 15 metals, 5 to 35 percent",Six limits of the designer,prefix search with corner test,748725782805,9007983819,33.71555,33.71555,33.71555,1,251.96027,R1
+"14 metals, 5 to 35 percent",Six limits of the designer,ours,1107908802,63611,0.00445,0.00407,0.00449,3,0.0271,R1
+"14 metals, 5 to 35 percent",Six limits of the designer,prefix search,1107908802,63611,0.01475,0.01451,0.01532,3,0.11324,R1
+"14 metals, 5 to 35 percent",Six limits of the designer,prefix search with corner test,1107908802,63611,0.00635,0.00581,0.00645,3,0.0447,R1
+"14 metals, 5 to 35 percent",Light fcc alloys,ours,1107908802,10513,0.0052,0.00495,0.00559,3,0.03281,R1
+"14 metals, 5 to 35 percent",Light fcc alloys,prefix search,1107908802,10513,0.01393,0.01297,0.01414,3,0.10288,R1
+"14 metals, 5 to 35 percent",Light fcc alloys,prefix search with corner test,1107908802,10513,0.00427,0.00399,0.00434,3,0.03085,R1
+"14 metals, 5 to 35 percent",Light bcc alloys,ours,1107908802,29414,0.00617,0.00596,0.00667,3,0.03931,R1
+"14 metals, 5 to 35 percent",Light bcc alloys,prefix search,1107908802,29414,0.03474,0.0343,0.03495,3,0.26916,R1
+"14 metals, 5 to 35 percent",Light bcc alloys,prefix search with corner test,1107908802,29414,0.00442,0.00379,0.00448,3,0.02533,R1
+"14 metals, 5 to 35 percent",Narrow refractory window,ours,1107908802,0,0.01182,0.00184,0.01457,3,0.07738,R1
+"14 metals, 5 to 35 percent",Narrow refractory window,prefix search,1107908802,0,0.00352,0.00351,0.00516,3,0.0197,R1
+"14 metals, 5 to 35 percent",Narrow refractory window,prefix search with corner test,1107908802,0,0.00115,0.00107,0.00653,3,0.00498,R1
+"14 metals, 5 to 35 percent",Four solid-solution rules,ours,1107908802,1903938,0.03606,0.03577,0.04366,3,0.23366,R1
+"14 metals, 5 to 35 percent",Four solid-solution rules,prefix search,1107908802,1903938,0.06804,0.06635,0.07493,3,0.43957,R1
+"14 metals, 5 to 35 percent",Four solid-solution rules,prefix search with corner test,1107908802,1903938,0.06009,0.05982,0.06014,3,0.38523,R1
+"14 metals, 5 to 35 percent","Omega, size",ours,1107908802,50811487,0.14202,0.12978,0.14389,3,0.69919,R1
+"14 metals, 5 to 35 percent","Omega, size",prefix search,1107908802,50811487,0.26834,0.26415,0.27713,3,1.97224,R1
+"14 metals, 5 to 35 percent","Omega, size",prefix search with corner test,1107908802,50811487,0.11964,0.11745,0.12256,3,0.82647,R1
+"14 metals, 5 to 35 percent","Enthalpy, size",ours,1107908802,32887549,0.08346,0.08021,0.10038,3,0.49589,R1
+"14 metals, 5 to 35 percent","Enthalpy, size",prefix search,1107908802,32887549,0.26647,0.25225,0.27037,3,1.8097,R1
+"14 metals, 5 to 35 percent","Enthalpy, size",prefix search with corner test,1107908802,32887549,0.10325,0.09329,0.11042,3,0.68258,R1
+"14 metals, 5 to 35 percent",Entropy over size,ours,1107908802,12496739,0.05744,0.05003,0.07498,3,0.3992,R1
+"14 metals, 5 to 35 percent",Entropy over size,prefix search,1107908802,12496739,0.52219,0.50291,0.56111,3,3.76751,R1
+"14 metals, 5 to 35 percent",Entropy over size,prefix search with corner test,1107908802,12496739,0.04429,0.04386,0.04931,3,0.29774,R1
+"14 metals, 5 to 35 percent",Packing,ours,1107908802,78582942,0.03814,0.03776,0.04333,3,0.24024,R1
+"14 metals, 5 to 35 percent",Packing,prefix search,1107908802,78582942,0.01813,0.01758,0.01834,3,0.13289,R1
+"14 metals, 5 to 35 percent",Packing,prefix search with corner test,1107908802,78582942,0.01656,0.01649,0.01702,3,0.12622,R1
+"14 metals, 5 to 35 percent",Metallic glasses,ours,1107908802,618887944,0.37447,0.36536,0.37783,3,2.77006,R1
+"14 metals, 5 to 35 percent",Metallic glasses,prefix search,1107908802,618887944,0.34349,0.33498,0.3532,3,2.48428,R1
+"14 metals, 5 to 35 percent",Metallic glasses,prefix search with corner test,1107908802,618887944,0.33591,0.32625,0.33896,3,2.46768,R1
+"14 metals, 5 to 35 percent","Omega, size, bcc",ours,1107908802,29846809,0.09775,0.09549,0.10536,3,0.42928,R1
+"14 metals, 5 to 35 percent","Omega, size, bcc",prefix search,1107908802,29846809,0.23222,0.23151,0.23256,3,1.84024,R1
+"14 metals, 5 to 35 percent","Omega, size, bcc",prefix search with corner test,1107908802,29846809,0.08522,0.08316,0.09044,3,0.66505,R1
+"14 metals, 5 to 35 percent","Omega, size, fcc",ours,1107908802,10831075,0.05815,0.0513,0.05879,3,0.25501,R1
+"14 metals, 5 to 35 percent","Omega, size, fcc",prefix search,1107908802,10831075,0.07172,0.07008,0.07806,3,0.4237,R1
+"14 metals, 5 to 35 percent","Omega, size, fcc",prefix search with corner test,1107908802,10831075,0.04409,0.04225,0.04512,3,0.25,R1
+"14 metals, 5 to 35 percent",Size alone,ours,1107908802,129327936,0.12027,0.11664,0.12144,3,0.82402,R1
+"14 metals, 5 to 35 percent",Size alone,prefix search,1107908802,129327936,0.23289,0.22457,0.23504,3,1.71937,R1
+"14 metals, 5 to 35 percent",Size alone,prefix search with corner test,1107908802,129327936,0.07686,0.07672,0.08009,3,0.5842,R1
+"14 metals, 5 to 35 percent",Enthalpy alone,ours,1107908802,178192249,0.223,0.22152,0.2256,3,1.12183,R1
+"14 metals, 5 to 35 percent",Enthalpy alone,prefix search,1107908802,178192249,0.1455,0.14222,0.15456,3,1.08602,R1
+"14 metals, 5 to 35 percent",Enthalpy alone,prefix search with corner test,1107908802,178192249,0.14307,0.1395,0.14505,3,1.07431,R1
+"14 metals, 5 to 35 percent","Electrons, fcc",ours,1107908802,135593129,0.14098,0.13892,0.14392,3,0.53046,R1
+"14 metals, 5 to 35 percent","Electrons, fcc",prefix search,1107908802,135593129,0.0398,0.03592,0.04526,3,0.2726,R1
+"14 metals, 5 to 35 percent","Electrons, fcc",prefix search with corner test,1107908802,135593129,0.04136,0.0365,0.04544,3,0.2749,R1
+"14 metals, 5 to 35 percent","Electrons, bcc",ours,1107908802,755395780,0.28321,0.26613,0.2839,3,1.64099,R1
+"14 metals, 5 to 35 percent","Electrons, bcc",prefix search,1107908802,755395780,0.14963,0.14493,0.1556,3,1.04752,R1
+"14 metals, 5 to 35 percent","Electrons, bcc",prefix search with corner test,1107908802,755395780,0.15106,0.14358,0.15165,3,1.03587,R1
+"14 metals, 5 to 35 percent",High entropy,ours,1107908802,682523842,0.6575,0.65697,0.6841,3,4.53712,R1
+"14 metals, 5 to 35 percent",High entropy,prefix search,1107908802,682523842,0.11731,0.11234,0.12295,3,0.87318,R1
+"14 metals, 5 to 35 percent",High entropy,prefix search with corner test,1107908802,682523842,0.11353,0.11346,0.11556,3,0.86604,R1
+"14 metals, 5 to 35 percent",Density 6.5,ours,1107908802,389680599,0.20511,0.20129,0.21441,3,1.11056,R1
+"14 metals, 5 to 35 percent",Density 6.5,prefix search,1107908802,389680599,0.0826,0.08216,0.08263,3,0.65314,R1
+"14 metals, 5 to 35 percent",Density 6.5,prefix search with corner test,1107908802,389680599,0.08242,0.08187,0.08332,3,0.64909,R1
+"14 metals, 5 to 35 percent","Best 100, melting",ours,1107908802,,0.00563,0.00458,0.00574,3,0.03027,R1
+"14 metals, 5 to 35 percent","Best 100, melting",prefix search,1107908802,,0.00913,0.00904,0.00988,3,0.06783,R1
+"14 metals, 5 to 35 percent","Best 100, melting",prefix search with corner test,1107908802,,0.00419,0.00391,0.00426,3,0.02853,R1
+"14 metals, 5 to 35 percent","Best 100, low mass",ours,1107908802,,0.00266,0.00264,0.00301,3,0.01089,R1
+"14 metals, 5 to 35 percent","Best 100, low mass",prefix search,1107908802,,0.0075,0.00732,0.00765,3,0.05296,R1
+"14 metals, 5 to 35 percent","Best 100, low mass",prefix search with corner test,1107908802,,0.00378,0.00339,0.00389,3,0.02094,R1
+"23 metals, 5 to 35 percent",drawn 1,ours,18621390249,664442625,0.83536,0.81703,0.94789,3,6.42283,R1
+"23 metals, 5 to 35 percent",drawn 1,prefix search with corner test,18621390249,664442625,0.71328,0.67908,0.75487,3,5.11647,R1
+"23 metals, 5 to 35 percent",drawn 1,prefix search,18621390249,664442625,1.38205,1.38205,1.38205,1,10.45071,R1
+"23 metals, 5 to 35 percent",drawn 2,ours,18621390249,260588277,0.44868,0.44328,0.45557,3,1.46441,R1
+"23 metals, 5 to 35 percent",drawn 2,prefix search with corner test,18621390249,260588277,0.19533,0.19347,0.19856,3,1.54159,R1
+"23 metals, 5 to 35 percent",drawn 2,prefix search,18621390249,260588277,0.19363,0.19302,0.19415,3,1.51903,R1
+"23 metals, 5 to 35 percent",drawn 3,ours,18621390249,4311363021,6.07696,6.07696,6.07696,1,47.25028,R1
+"23 metals, 5 to 35 percent",drawn 3,prefix search with corner test,18621390249,4311363021,4.37584,4.37584,4.37584,1,32.3788,R1
+"23 metals, 5 to 35 percent",drawn 3,prefix search,18621390249,4311363021,4.14987,4.14987,4.14987,1,32.42379,R1
+"23 metals, 5 to 35 percent",drawn 4,ours,18621390249,1762309481,2.33756,2.33756,2.33756,1,17.17208,R1
+"23 metals, 5 to 35 percent",drawn 4,prefix search with corner test,18621390249,1762309481,2.69359,2.69359,2.69359,1,20.00302,R1
+"23 metals, 5 to 35 percent",drawn 4,prefix search,18621390249,1762309481,2.57236,2.57236,2.57236,1,19.8097,R1
+"23 metals, 5 to 35 percent",drawn 5,ours,18621390249,313023776,0.61403,0.61319,0.61585,3,2.21705,R1
+"23 metals, 5 to 35 percent",drawn 5,prefix search with corner test,18621390249,313023776,0.23004,0.22519,0.23077,3,1.79517,R1
+"23 metals, 5 to 35 percent",drawn 5,prefix search,18621390249,313023776,0.22578,0.22557,0.23057,3,1.78941,R1
+"23 metals, 5 to 35 percent",drawn 6,ours,18621390249,7791817771,6.27252,6.27252,6.27252,1,47.97476,R1
+"23 metals, 5 to 35 percent",drawn 6,prefix search with corner test,18621390249,7791817771,4.70499,4.70499,4.70499,1,36.09905,R1
+"23 metals, 5 to 35 percent",drawn 6,prefix search,18621390249,7791817771,4.69631,4.69631,4.69631,1,36.6513,R1
+"23 metals, 5 to 35 percent",drawn 7,ours,18621390249,3164196,0.03063,0.03046,0.03096,3,0.19898,R1
+"23 metals, 5 to 35 percent",drawn 7,prefix search with corner test,18621390249,3164196,0.02497,0.02489,0.02932,3,0.19518,R1
+"23 metals, 5 to 35 percent",drawn 7,prefix search,18621390249,3164196,0.25575,0.25105,0.25754,3,1.99672,R1
+"23 metals, 5 to 35 percent",drawn 8,ours,18621390249,147838845,0.33618,0.32935,0.33979,3,2.31467,R1
+"23 metals, 5 to 35 percent",drawn 8,prefix search with corner test,18621390249,147838845,0.24085,0.24041,0.27293,3,1.91119,R1
+"23 metals, 5 to 35 percent",drawn 8,prefix search,18621390249,147838845,3.14302,3.14302,3.14302,1,23.23988,R1
+"23 metals, 5 to 35 percent",drawn 9,ours,18621390249,15144,0.02006,0.01989,0.02634,3,0.11927,R1
+"23 metals, 5 to 35 percent",drawn 9,prefix search with corner test,18621390249,15144,0.01876,0.01837,0.0306,3,0.14356,R1
+"23 metals, 5 to 35 percent",drawn 9,prefix search,18621390249,15144,0.12886,0.12831,0.12928,3,1.02348,R1
+"23 metals, 5 to 35 percent",drawn 10,ours,18621390249,189781993,0.74065,0.72182,0.79237,3,5.58529,R1
+"23 metals, 5 to 35 percent",drawn 10,prefix search with corner test,18621390249,189781993,0.58673,0.57966,0.64989,3,4.36951,R1
+"23 metals, 5 to 35 percent",drawn 10,prefix search,18621390249,189781993,3.82481,3.82481,3.82481,1,29.94112,R1
+"23 metals, 5 to 35 percent",drawn 11,ours,18621390249,3906133154,3.27668,3.27668,3.27668,1,24.97163,R1
+"23 metals, 5 to 35 percent",drawn 11,prefix search with corner test,18621390249,3906133154,4.09244,4.09244,4.09244,1,32.14458,R1
+"23 metals, 5 to 35 percent",drawn 11,prefix search,18621390249,3906133154,4.10652,4.10652,4.10652,1,31.87354,R1
+"23 metals, 5 to 35 percent",drawn 12,ours,18621390249,2644521418,3.4958,3.4958,3.4958,1,26.13537,R1
+"23 metals, 5 to 35 percent",drawn 12,prefix search with corner test,18621390249,2644521418,3.40554,3.40554,3.40554,1,26.43728,R1
+"23 metals, 5 to 35 percent",drawn 12,prefix search,18621390249,2644521418,5.04444,5.04444,5.04444,1,38.94695,R1
+"23 metals, 5 to 35 percent",drawn 13,ours,18621390249,669006647,1.24545,1.24545,1.24545,1,8.58788,R1
+"23 metals, 5 to 35 percent",drawn 13,prefix search with corner test,18621390249,669006647,0.85733,0.84268,0.8901,3,6.33701,R1
+"23 metals, 5 to 35 percent",drawn 13,prefix search,18621390249,669006647,0.85114,0.8425,0.85774,3,6.31281,R1
+"23 metals, 5 to 35 percent",drawn 14,ours,18621390249,855572521,1.20285,1.20285,1.20285,1,9.21333,R1
+"23 metals, 5 to 35 percent",drawn 14,prefix search with corner test,18621390249,855572521,1.46769,1.46769,1.46769,1,11.23766,R1
+"23 metals, 5 to 35 percent",drawn 14,prefix search,18621390249,855572521,3.94999,3.94999,3.94999,1,29.69428,R1
+"23 metals, 5 to 35 percent",drawn 15,ours,18621390249,0,0.01697,0.00981,0.01779,3,0.09941,R1
+"23 metals, 5 to 35 percent",drawn 15,prefix search with corner test,18621390249,0,0.01063,0.00969,0.01085,3,0.07139,R1
+"23 metals, 5 to 35 percent",drawn 15,prefix search,18621390249,0,0.0226,0.02136,0.0241,3,0.15551,R1
+"23 metals, 5 to 35 percent",drawn 16,ours,18621390249,1671087,0.04096,0.02786,0.04668,3,0.24979,R1
+"23 metals, 5 to 35 percent",drawn 16,prefix search with corner test,18621390249,1671087,0.02784,0.02112,0.02886,3,0.17649,R1
+"23 metals, 5 to 35 percent",drawn 16,prefix search,18621390249,1671087,0.24901,0.24505,0.27329,3,1.96061,R1
+"23 metals, 5 to 35 percent",drawn 17,ours,18621390249,1377475387,1.65029,1.65029,1.65029,1,12.71292,R1
+"23 metals, 5 to 35 percent",drawn 17,prefix search with corner test,18621390249,1377475387,1.40288,1.40288,1.40288,1,10.55051,R1
+"23 metals, 5 to 35 percent",drawn 17,prefix search,18621390249,1377475387,1.70117,1.70117,1.70117,1,12.553,R1
+"23 metals, 5 to 35 percent",drawn 18,ours,18621390249,475228475,0.84069,0.83957,0.93769,3,5.99783,R1
+"23 metals, 5 to 35 percent",drawn 18,prefix search with corner test,18621390249,475228475,1.5141,1.5141,1.5141,1,12.00792,R1
+"23 metals, 5 to 35 percent",drawn 18,prefix search,18621390249,475228475,3.1896,3.1896,3.1896,1,24.39172,R1
+"23 metals, 5 to 35 percent",drawn 19,ours,18621390249,0,0.01054,0.01021,0.01484,3,0.06922,R1
+"23 metals, 5 to 35 percent",drawn 19,prefix search with corner test,18621390249,0,0.01884,0.0187,0.01886,3,0.14248,R1
+"23 metals, 5 to 35 percent",drawn 19,prefix search,18621390249,0,0.01899,0.01855,0.02179,3,0.14361,R1
+"23 metals, 5 to 35 percent",drawn 20,ours,18621390249,89290496,0.4102,0.40601,0.41612,3,2.64841,R1
+"23 metals, 5 to 35 percent",drawn 20,prefix search with corner test,18621390249,89290496,0.28216,0.28203,0.30627,3,2.24855,R1
+"23 metals, 5 to 35 percent",drawn 20,prefix search,18621390249,89290496,2.77059,2.77059,2.77059,1,21.89352,R1
+"23 metals, 5 to 35 percent",drawn 21,ours,18621390249,29920052,0.19569,0.19498,0.19734,3,0.53238,R1
+"23 metals, 5 to 35 percent",drawn 21,prefix search with corner test,18621390249,29920052,0.09798,0.09739,0.11123,3,0.77797,R1
+"23 metals, 5 to 35 percent",drawn 21,prefix search,18621390249,29920052,0.09982,0.09737,0.10896,3,0.78981,R1
+"23 metals, 5 to 35 percent",drawn 22,ours,18621390249,771626632,1.03593,1.03593,1.03593,1,7.55159,R1
+"23 metals, 5 to 35 percent",drawn 22,prefix search with corner test,18621390249,771626632,1.52869,1.52869,1.52869,1,12.09024,R1
+"23 metals, 5 to 35 percent",drawn 22,prefix search,18621390249,771626632,3.29682,3.29682,3.29682,1,24.18761,R1
+"23 metals, 5 to 35 percent",drawn 23,ours,18621390249,5210422,0.05292,0.05104,0.05538,3,0.21966,R1
+"23 metals, 5 to 35 percent",drawn 23,prefix search with corner test,18621390249,5210422,0.05121,0.05087,0.05753,3,0.39985,R1
+"23 metals, 5 to 35 percent",drawn 23,prefix search,18621390249,5210422,0.05165,0.05095,0.05331,3,0.40289,R1
+"23 metals, 5 to 35 percent",drawn 24,ours,18621390249,18287908,0.06456,0.06396,0.07607,3,0.2711,R1
+"23 metals, 5 to 35 percent",drawn 24,prefix search with corner test,18621390249,18287908,0.04529,0.04514,0.0459,3,0.35182,R1
+"23 metals, 5 to 35 percent",drawn 24,prefix search,18621390249,18287908,0.05902,0.05813,0.05988,3,0.46639,R1
+"23 metals, 5 to 35 percent",drawn 25,ours,18621390249,17149794,0.11605,0.11408,0.12722,3,0.40016,R1
+"23 metals, 5 to 35 percent",drawn 25,prefix search with corner test,18621390249,17149794,0.10204,0.1001,0.1031,3,0.80327,R1
+"23 metals, 5 to 35 percent",drawn 25,prefix search,18621390249,17149794,0.10085,0.10056,0.10158,3,0.79628,R1
+"23 metals, 5 to 35 percent",drawn 26,ours,18621390249,208287812,0.75205,0.74795,0.76628,3,2.68781,R1
+"23 metals, 5 to 35 percent",drawn 26,prefix search with corner test,18621390249,208287812,0.1973,0.19701,0.20838,3,1.5643,R1
+"23 metals, 5 to 35 percent",drawn 26,prefix search,18621390249,208287812,0.20098,0.19774,0.20576,3,1.58582,R1
+"23 metals, 5 to 35 percent",drawn 27,ours,18621390249,0,0.00407,0.00403,0.00441,3,0.0185,R1
+"23 metals, 5 to 35 percent",drawn 27,prefix search with corner test,18621390249,0,0.00299,0.00293,0.00318,3,0.02066,R1
+"23 metals, 5 to 35 percent",drawn 27,prefix search,18621390249,0,0.00306,0.00306,0.00318,3,0.02122,R1
+"23 metals, 5 to 35 percent",drawn 28,ours,18621390249,19406606,0.07867,0.06513,0.082,3,0.30055,R1
+"23 metals, 5 to 35 percent",drawn 28,prefix search with corner test,18621390249,19406606,0.05357,0.0526,0.05369,3,0.41997,R1
+"23 metals, 5 to 35 percent",drawn 28,prefix search,18621390249,19406606,0.05842,0.05808,0.05865,3,0.46032,R1
+23 metals,drawn 1,ours,126667488024,7548984897,3.45655,3.45655,3.45655,1,26.18462,R1
+23 metals,drawn 1,prefix search with corner test,126667488024,7548984897,9.00974,9.00974,9.00974,1,67.04449,R1
+23 metals,drawn 2,ours,126667488024,4075770355,1.15799,1.15799,1.15799,1,5.81361,R1
+23 metals,drawn 2,prefix search with corner test,126667488024,4075770355,2.21993,2.21993,2.21993,1,17.59705,R1
+23 metals,drawn 3,ours,126667488024,24578563010,13.78916,13.78916,13.78916,1,105.85963,R1
+23 metals,drawn 3,prefix search with corner test,126667488024,24578563010,28.00572,28.00572,28.00572,1,212.50437,R1
+23 metals,drawn 4,ours,126667488024,13254436148,5.98884,5.98884,5.98884,1,47.46522,R1
+23 metals,drawn 4,prefix search with corner test,126667488024,13254436148,17.99029,17.99029,17.99029,1,138.38958,R1
+23 metals,drawn 5,ours,126667488024,1298207638,1.27084,1.27084,1.27084,1,6.01848,R1
+23 metals,drawn 5,prefix search with corner test,126667488024,1298207638,2.45005,2.45005,2.45005,1,19.37558,R1
+23 metals,drawn 6,ours,126667488024,52538342359,14.81685,14.81685,14.81685,1,114.83162,R1
+23 metals,drawn 6,prefix search with corner test,126667488024,52538342359,31.40503,31.40503,31.40503,1,239.63297,R1
+23 metals,drawn 7,ours,126667488024,265038628,0.34858,0.34858,0.34858,1,2.22288,R1
+23 metals,drawn 7,prefix search with corner test,126667488024,265038628,1.49837,1.49837,1.49837,1,11.83639,R1
+23 metals,drawn 8,ours,126667488024,2522996139,1.58104,1.58104,1.58104,1,12.51302,R1
+23 metals,drawn 8,prefix search with corner test,126667488024,2522996139,6.26093,6.26093,6.26093,1,48.37725,R1
+23 metals,drawn 9,ours,126667488024,3341089,0.09788,0.09788,0.09788,1,0.48187,R1
+23 metals,drawn 9,prefix search with corner test,126667488024,3341089,0.92583,0.92583,0.92583,1,6.78435,R1
+23 metals,drawn 10,ours,126667488024,209895709,0.61325,0.61325,0.61325,1,4.82775,R1
+23 metals,drawn 10,prefix search with corner test,126667488024,209895709,8.87212,8.87212,8.87212,1,68.71792,R1
+23 metals,drawn 11,ours,126667488024,24119106002,7.2269,7.2269,7.2269,1,55.24053,R1
+23 metals,drawn 11,prefix search with corner test,126667488024,24119106002,27.14976,27.14976,27.14976,1,208.63636,R1
+23 metals,drawn 12,ours,126667488024,23986186428,9.96056,9.96056,9.96056,1,76.77474,R1
+23 metals,drawn 12,prefix search with corner test,126667488024,23986186428,29.14987,29.14987,29.14987,1,222.27907,R1
+23 metals,drawn 13,ours,126667488024,6765100019,3.38405,3.38405,3.38405,1,24.65029,R1
+23 metals,drawn 13,prefix search with corner test,126667488024,6765100019,8.9471,8.9471,8.9471,1,68.72015,R1
+23 metals,drawn 14,ours,126667488024,11736914291,4.99364,4.99364,4.99364,1,37.47156,R1
+23 metals,drawn 14,prefix search with corner test,126667488024,11736914291,15.97727,15.97727,15.97727,1,122.07626,R1
+23 metals,drawn 15,ours,126667488024,0,0.01524,0.01524,0.01524,1,0.10935,R1
+23 metals,drawn 15,prefix search with corner test,126667488024,0,0.17446,0.17446,0.17446,1,1.3818,R1
+23 metals,drawn 16,ours,126667488024,181933992,0.27527,0.27527,0.27527,1,1.73809,R1
+23 metals,drawn 16,prefix search with corner test,126667488024,181933992,1.33056,1.33056,1.33056,1,10.53752,R1
+23 metals,drawn 17,ours,126667488024,12926073294,4.98374,4.98374,4.98374,1,36.8205,R1
+23 metals,drawn 17,prefix search with corner test,126667488024,12926073294,13.68602,13.68602,13.68602,1,102.16274,R1
+23 metals,drawn 18,ours,126667488024,6678447892,3.05133,3.05133,3.05133,1,24.15482,R1
+23 metals,drawn 18,prefix search with corner test,126667488024,6678447892,13.93685,13.93685,13.93685,1,108.42319,R1
+23 metals,drawn 19,ours,126667488024,2,0.02356,0.02356,0.02356,1,0.12674,R1
+23 metals,drawn 19,prefix search with corner test,126667488024,2,0.42232,0.42232,0.42232,1,3.35455,R1
+23 metals,drawn 20,ours,126667488024,304375300,0.80431,0.80431,0.80431,1,5.76102,R1
+23 metals,drawn 20,prefix search with corner test,126667488024,304375300,6.78208,6.78208,6.78208,1,51.82883,R1
+23 metals,drawn 21,ours,126667488024,113253423,0.38655,0.38655,0.38655,1,1.40171,R1
+23 metals,drawn 21,prefix search with corner test,126667488024,113253423,1.42336,1.42336,1.42336,1,11.2136,R1
+23 metals,drawn 22,ours,126667488024,9826224034,3.73447,3.73447,3.73447,1,29.51545,R1
+23 metals,drawn 22,prefix search with corner test,126667488024,9826224034,13.98325,13.98325,13.98325,1,108.53794,R1
+23 metals,drawn 23,ours,126667488024,5846103,0.05504,0.05504,0.05504,1,0.33791,R1
+23 metals,drawn 23,prefix search with corner test,126667488024,5846103,1.19191,1.19191,1.19191,1,8.34757,R1
+23 metals,drawn 24,ours,126667488024,80797374,0.22271,0.22271,0.22271,1,0.90893,R1
+23 metals,drawn 24,prefix search with corner test,126667488024,80797374,0.95353,0.95353,0.95353,1,7.49806,R1
+23 metals,drawn 25,ours,126667488024,133005596,0.32373,0.32373,0.32373,1,1.07275,R1
+23 metals,drawn 25,prefix search with corner test,126667488024,133005596,1.38423,1.38423,1.38423,1,10.97712,R1
+23 metals,drawn 26,ours,126667488024,235686499,0.43957,0.43957,0.43957,1,2.08318,R1
+23 metals,drawn 26,prefix search with corner test,126667488024,235686499,2.21219,2.21219,2.21219,1,17.51815,R1
+23 metals,drawn 27,ours,126667488024,0,0.00627,0.00627,0.00627,1,0.0337,R1
+23 metals,drawn 27,prefix search with corner test,126667488024,0,0.06495,0.06495,0.06495,1,0.51115,R1
+23 metals,drawn 28,ours,126667488024,73344409,0.19521,0.19521,0.19521,1,0.82036,R1
+23 metals,drawn 28,prefix search with corner test,126667488024,73344409,1.0728,1.0728,1.0728,1,8.49894,R1
+main library,Six limits of the designer,paired trees,2476989523008,2740276679,45.85549,45.85549,45.85549,1,256.28073,R1
+main library,Light bcc alloys,paired trees,2476989523008,192772842,53.13793,53.13793,53.13793,1,304.4146,R1
+"40 metals, 5 to 35 percent","Omega, size, bcc",ours,364142285208,17626750071,25.61105,25.61105,25.61105,1,198.75295,R2
+"40 metals, 5 to 35 percent","Omega, size, bcc",prefix search with corner test,364142285208,17626750071,27.90394,27.90394,27.90394,1,217.25956,R2
+"40 metals, 5 to 35 percent","Enthalpy, size",ours,364142285208,21681371707,30.03359,30.03359,30.03359,1,231.56902,R2
+"40 metals, 5 to 35 percent","Enthalpy, size",prefix search with corner test,364142285208,21681371707,32.76752,32.76752,32.76752,1,253.0714,R2
+"40 metals, 5 to 35 percent",Size alone,ours,364142285208,65031351364,41.82531,41.82531,41.82531,1,322.80423,R2
+"40 metals, 5 to 35 percent",Size alone,prefix search with corner test,364142285208,65031351364,26.87171,26.87171,26.87171,1,208.02904,R2
+"40 metals, 5 to 35 percent",Entropy over size,ours,364142285208,10974062850,22.56331,22.56331,22.56331,1,170.9855,R2
+"40 metals, 5 to 35 percent",Entropy over size,prefix search with corner test,364142285208,10974062850,16.63959,16.63959,16.63959,1,123.29417,R2
+main library,Light fcc alloys,paired trees,2476989523008,225602683,31.18003,31.18003,31.18003,1,140.73311,R2
+main library,Narrow refractory window,paired trees,2476989523008,931230,22.63279,22.63279,22.63279,1,62.15773,R2
+"40 metals, 5 to 35 percent",Six limits of the designer,paired trees,364142285208,129197650,6.2644,6.2644,6.2644,1,26.80169,R2
+"40 metals, 5 to 35 percent",Light bcc alloys,paired trees,364142285208,34553899,6.92179,6.92179,6.92179,1,31.3375,R2
+"40 metals, 5 to 35 percent",Light fcc alloys,paired trees,364142285208,43405532,4.51589,4.51589,4.51589,1,14.50515,R2
+"40 metals, 5 to 35 percent",Narrow refractory window,paired trees,364142285208,86593,3.91036,3.91036,3.91036,1,7.77438,R2

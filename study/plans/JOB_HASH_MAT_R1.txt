@@ -1,0 +1,13 @@
+# 2026-12-24T14:47:27Z: plan and every file of MAT-R1_range_corner, before the job was filed (jobR1; engine, builder, questions and rivals equal job13)
+4bafc0ca6125a3d0c9dc5ff343fcaaab86f02362d7adf999e4ea40c2b9cf7740  jobR1/PLAN_R1.md
+48183c0a5a4c8967a6069b04e95095186e8abf19075901549836f4d3c2c6ffd9  jobR1/cj.hpp
+e9149a696a3b32c7418c93cb33fc015cf2d7c6d27ec53e76c4f008ebcaedc228  jobR1/eltab.py
+4f929fe51709423832a508309efc2888dec310d122811ae36c45e28446a52a1c  jobR1/enumr.hpp
+0ecac292ebf7e79055e724306e45eb54e5e3b78bb6286f5872d3a0dc51b0dd09  jobR1/main.cpp
+9c3a31ec7a2f3e5be63db5e66e38550c5ce6bd90a5169f2ccbb7c13c19723e75  jobR1/mkquery.py
+8476e2c21a23140b522521ee99d93fffce35c171f7850c55d71d5d6ff9b08c67  jobR1/persets.cpp
+20348ab08d6d132051fc64e11610b276dc981a0ebdf04f3b6ada00dd98d7cf49  jobR1/questions.py
+f64dec4511cca0c91982be2ac2716f928fd94fecc0016f3f7bca1d985c6ed644  jobR1/range.py
+5e4d3bf12c5156bb5bca8be28f7b779b2b23b55927fce11f07370dbf45392bda  jobR1/rival.hpp
+a91f9db17aee546044ca905d5c850ea392950f5a5d8fe94791c17b0c2de94f43  jobR1/run_job.py
+11f5604a0ac60505c6776e3982a22a6a1bb2815ca0217ad2161bec5eef52d438  jobR1/simd.hpp

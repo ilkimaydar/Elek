@@ -10,11 +10,11 @@ The notebook `Elek_Benchmarks.ipynb` at the top of the repository repeats the ma
 ## Folders
 | folder | content |
 |---|---|
-| `code/` | `cj.hpp` the search (one header, C++17, AVX2 or AVX-512); `simd.hpp` vector types; `enumr.hpp`, `rival.hpp` baselines: older prefix search and scan, paired trees; the prefix search and the scan of the manuscript are modes `kprefix` and `kscan` of `cj.hpp` and share its kernel; `main.cpp` command line; `mkquery.py` turns limits into whole numbers; `questions.py` all queries; `eltab.py` reads the element tables; `short.py` the runs of our experiments; `kit/` the two baselines of an independent team, unchanged |
+| `code/` | `cj.hpp` the search (one header, C++17, AVX2 or AVX-512); `simd.hpp` vector types; `enumr.hpp`, `rival.hpp` baselines: older prefix search and scan, paired trees; the prefix search and the scan of the manuscript are modes `kprefix` and `kscan` of `cj.hpp` and share its kernel; `main.cpp` command line; `mkquery.py` turns limits into whole numbers; `questions.py` all queries; `eltab.py` reads the element tables; `short.py` the runs of our experiments; `range.py`, `trees.py` the later runs in the usual range of 5 to 35 percent and with the paired trees on the main library; `persets.cpp` counts the answers in every set of metals; `kit/` the two baselines of an independent team, unchanged |
 | `code/test_*.py`, `code/audit_run.py` | tests: every method against a complete listing, limits beside an alloy against 50 digits, limits with every published digit against whole numbers of any size, the theorem on errors in the tables against random tables and corners, content of dropped and counted boxes |
 | `plans/` | hypotheses, limits and stop rules, each fixed (SHA-256) before the run it governs |
-| `results/` | one folder per run with `result.json` (all rows) and the log: `S0_tests`, `S1_main_library`, `S2_drawn_and_all_methods`, `S3_counts`, and `pilot`, the run before the final one (tightness of the bounds); `final_*.csv`, `final_numbers.json` and `final_keys.json` the numbers of the tables, figures and sentences |
-| `recounts/` | programs that count by other means and share no code with the search; `run_recounts.py` runs them all beside the search in about a minute; `gabski.py` compares a published count for two tables of radii |
+| `results/` | one folder per run with `result.json` (all rows) and the log: `S0_tests`, `S1_main_library`, `S2_drawn_and_all_methods`, `S3_counts`, `R1_range_corner` (corner test alone, usual range, list, memory, sets of metals with an answer), `R2_paired_trees`, and `pilot`, the run before the final one (tightness of the bounds); `final_*.csv`, `final_numbers.json` and `final_keys.json` the numbers of the tables, figures and sentences |
+| `recounts/` | programs that count by other means and share no code with the search; `run_recounts.py` runs them all beside the search in about a minute; `gabski.py` compares a published count for two tables of radii; `without_boxes/` solves each limit for the last amount and visits no alloy (`g++ -O3 -march=native -ffast-math -o line2 line2.cpp`, `./line2 g14.txt 0`, `1` or `2`; stored result `results/line_counts.json`) |
 | `analysis/` | `final_tables.py` makes the files `results/final_*` from the raw results, `final_keys.py` the single numbers of the text, `final_questions.py` the queries in words |
 | `data/` | list of the data files with sizes and checksums; the second table of radii as read |
 
@@ -27,6 +27,8 @@ MAT_QUICK=1 python3 run_job.py short.py S1                         # every step 
 python3 run_job.py short.py S1                                     # main table on 2.48 trillion alloys, 8 processors, 30 minutes
 python3 run_job.py short.py S2                                     # drawn queries, all methods, coarse grids, published library
 python3 run_job.py short.py S3                                     # counts for uncertain tables, rules in pairs, tests
+python3 run_job.py range.py R1                                     # corner test and usual range, 22 minutes
+python3 run_job.py trees.py R2                                     # paired trees on 40 metals, 6 minutes
 ```
 One query from Python (tables unpacked into `tables/`, `MAT_TABLES` set to that folder):
 ```
@@ -38,6 +40,9 @@ build("q.txt", pool(40), 5, 100, [("omega", ">=1.1"), ("delta", None, "<=6.6"), 
 `tables=("all", 1, 2)` asks for the alloys that pass for every table of radii within 1 pm (root mean square over the atoms) and of pair enthalpies within 2 kJ/mol, `("some", 1, 2)` for those that pass for at least one. Limits carry their sign ("<", "<="), because billions of alloys lie exactly on some of them.
 The files of `analysis/` run without a new measurement: `python3 analysis/final_tables.py S0=results/S0_tests S1=results/S1_main_library S2=results/S2_drawn_and_all_methods S3=results/S3_counts`, then `python3 analysis/final_keys.py`.
 Tested with g++ 13.3, Python 3.13, numpy 2.4 on Ubuntu 24.04. A query whose numbers would leave the exact range of the program is refused, never answered wrongly.
+
+## Which method to use
+`ours` divides boxes. That pays where few alloys pass, the steps are fine and small amounts are allowed. With five percent or more of every metal (`build(..., nmin=5, nmax=35)`), or on coarse grids, the prefix search with the corner test is usually faster: `CJ_SETPTS=1e12 ./cj sets q.txt 8`. On 28 drawn queries in that range it was the faster one of the two in 22, and `ours` was slower than the plain prefix search (`kprefix`) in 12. All of them return the same alloys.
 
 ## What "exact" means here
 Every count is exact for the element tables that it names, used with all digits in which they are published. Sums are whole numbers; limits with a logarithm are decided with 19 digits where the rounded table of entropies could decide wrongly. Another table of the elements gives another count.

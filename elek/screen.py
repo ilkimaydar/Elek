@@ -28,9 +28,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 FLAGS = ["-O3", "-march=native", "-std=c++17", "-fopenmp", "-ffp-contract=off", "-w"]
 RULES = {k: list(v) for k, v in {**questions.RULES, **questions.SINGLE, **questions.CONTROLS}.items()}      # published rules, single limits, limits on means alone
 DESIGN = {k: list(v) for k, v in questions.DESIGN.items()}                                                  # questions of a designer, several limits each
-METHODS = {"search": "ours", "scan": "kscan", "prefix search": "kprefix", "paired trees": "kdjoin", "metric tree": "moore", "listing": "oracle"}
+METHODS = {"search": "ours", "scan": "kscan", "prefix search": "kprefix", "corner test": "sets", "paired trees": "kdjoin", "metric tree": "moore", "listing": "oracle"}
 """search: the method of our experiments. The others are its rivals: scan (every composition, with the vector kernel of the search), prefix search (a depth-first listing that gives up
-partial alloys by bounds), paired trees (two halves of the alloy in two trees), metric tree (bounds from published ideas on such trees), listing (the plain loop, for small libraries)."""
+partial alloys by bounds), corner test (the prefix search with one of our bounds, no boxes), paired trees (two halves of the alloy in two trees), metric tree (bounds from published ideas on such trees), listing (the plain loop, for small libraries)."""
 
 
 def engine() -> str:
@@ -96,7 +96,7 @@ class Screen:
         try:
             build(path, self.metals, self.parts, self.grid, self.limits, nmin=self.smallest, nmax=self.largest, order="vec", tables=tables, strict=True)
             cmd = [exe, METHODS[method], path, str(threads)] + (["0", "1"] if method == "search" and show else [])
-            r = subprocess.run(cmd, capture_output=True, text=True, env={**os.environ, "CJ_PRINT": str(show)} if show else None)
+            r = subprocess.run(cmd, capture_output=True, text=True, env={**os.environ, **({"CJ_PRINT": str(show)} if show else {}), **({"CJ_SETPTS": "1e12"} if method == "corner test" else {})})
             if r.returncode or not r.stdout.startswith("{"):
                 raise RuntimeError((r.stderr or r.stdout)[-800:] or "the search failed")
             d = json.loads(r.stdout)

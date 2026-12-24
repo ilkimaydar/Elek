@@ -9,7 +9,7 @@ selective,Six limits of the designer,14/5/2,G50,0.00596,prefix search,0.0132,2.2
 selective,Six limits of the designer,14/5/1,G100,0.01456,prefix search,0.19378,13.309065934065934
 selective,Six limits of the designer,40/4/1,F4,0.16653,prefix search,0.52886,3.1757641265837986
 selective,Six limits of the designer,23/5/1,M100,0.11349,prefix search,1.5981,14.081416864922021
-selective,Six limits of the designer,40/5/1,B100,4.29748,prefix search,86.15626,20.04808864730028
+selective,Six limits of the designer,40/5/1,B100,4.29748,paired trees,45.85549,10.670320746111676
 selective,Light fcc alloys,10/5/5,P10,0.00055,prefix search,0.00054,0.9818181818181818
 selective,Light fcc alloys,15/5/5,P15,0.00078,prefix search,0.00116,1.4871794871794872
 selective,Light fcc alloys,23/5/5,P23,0.00294,prefix search,0.00429,1.459183673469388
@@ -20,7 +20,7 @@ selective,Light fcc alloys,14/5/2,G50,0.00675,prefix search,0.01255,1.8592592592
 selective,Light fcc alloys,14/5/1,G100,0.00953,prefix search,0.17935,18.819517313746065
 selective,Light fcc alloys,40/4/1,F4,0.02774,prefix search,0.20604,7.427541456380678
 selective,Light fcc alloys,23/5/1,M100,0.06342,prefix search,1.72125,27.14049195837275
-selective,Light fcc alloys,40/5/1,B100,2.05951,prefix search,32.20026,15.634913158955285
+selective,Light fcc alloys,40/5/1,B100,2.05951,paired trees,31.18003,15.139538045457414
 selective,Light bcc alloys,10/5/5,P10,0.00062,prefix search,0.00075,1.2096774193548387
 selective,Light bcc alloys,15/5/5,P15,0.00089,prefix search,0.00209,2.3483146067415728
 selective,Light bcc alloys,23/5/5,P23,0.00339,prefix search,0.01074,3.168141592920354
@@ -31,7 +31,7 @@ selective,Light bcc alloys,14/5/2,G50,0.00966,prefix search,0.02394,2.4782608695
 selective,Light bcc alloys,14/5/1,G100,0.01654,prefix search,0.33608,20.319226118500605
 selective,Light bcc alloys,40/4/1,F4,0.04827,prefix search,0.964,19.970996478143775
 selective,Light bcc alloys,23/5/1,M100,0.07608,prefix search,3.96643,52.13498948475289
-selective,Light bcc alloys,40/5/1,B100,2.48095,prefix search,111.96439,45.12964388641448
+selective,Light bcc alloys,40/5/1,B100,2.48095,paired trees,53.13793,21.418380056026923
 selective,Narrow refractory window,10/5/5,P10,0.00071,prefix search,0.00062,0.8732394366197183
 selective,Narrow refractory window,15/5/5,P15,0.00071,prefix search,0.00081,1.140845070422535
 selective,Narrow refractory window,23/5/5,P23,0.00184,prefix search,0.00222,1.2065217391304348
@@ -42,7 +42,7 @@ selective,Narrow refractory window,14/5/2,G50,0.00289,prefix search,0.00609,2.10
 selective,Narrow refractory window,14/5/1,G100,0.01475,prefix search,0.09313,6.313898305084747
 selective,Narrow refractory window,40/4/1,F4,0.01976,prefix search,0.13064,6.611336032388665
 selective,Narrow refractory window,23/5/1,M100,0.01334,prefix search,0.5362,40.194902548725636
-selective,Narrow refractory window,40/5/1,B100,0.32059,prefix search,25.1206,78.35740353722824
+selective,Narrow refractory window,40/5/1,B100,0.32059,paired trees,22.63279,70.59730496896347
 selective,Four solid-solution rules,10/5/5,P10,0.00073,prefix search,0.00081,1.1095890410958904
 selective,Four solid-solution rules,15/5/5,P15,0.0018,prefix search,0.00217,1.2055555555555557
 selective,Four solid-solution rules,23/5/5,P23,0.00756,prefix search,0.01049,1.3875661375661374
