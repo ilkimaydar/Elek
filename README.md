@@ -9,14 +9,17 @@ Maintained by Ilkim Aydar, University of the District of Columbia. A manuscript 
 [![verification](https://github.com/ilkimaydar/Elek/actions/workflows/ci.yml/badge.svg)](https://github.com/ilkimaydar/Elek/actions/workflows/ci.yml)
 [![Quickstart in Colab](https://img.shields.io/badge/Colab-Quickstart-F9AB00)](https://colab.research.google.com/github/ilkimaydar/Elek/blob/main/Elek_Quickstart.ipynb)
 [![Benchmarks in Colab](https://img.shields.io/badge/Colab-Benchmarks-F9AB00)](https://colab.research.google.com/github/ilkimaydar/Elek/blob/main/Elek_Benchmarks.ipynb)
+[![Demo](https://img.shields.io/badge/Hugging_Face-Demo-FFD21E)](https://huggingface.co/spaces/ilkimaydar/Elek-demo)
 <!-- end -->
 
 **Elek** (Turkish for "sieve") counts and lists the alloys that meet published design rules in libraries of up to trillions of compositions, exactly and without listing the library. A library holds every alloy of, for example, five out of forty metals with amounts in steps of one percent. Many rules compare every atom with the average of the alloy, so they cannot be added up from two halves, and a plain search has to touch every composition.
 
 <p align="center"><img src="results_elek/figures/slice.png" width="520" alt="A triangle of alloys of titanium, zirconium and niobium with fixed molybdenum and vanadium. Large boxes inside the allowed region are counted whole, boxes outside are dropped whole, and only small boxes along the three borders are tested alloy by alloy."></p>
 
-1. **An exact search over boxes** (`Screen.count`, `Screen.list`). Similar compositions form a box, every rule is bounded on the whole box, and a box that the bounds decide is counted or dropped as a whole. Only the others are divided. The answer is the same as that of a complete listing, whatever the limits are.
+1. **An exact search over boxes** (`Screen.count`, `Screen.list`). Similar compositions form a box, every rule is bounded on the whole box, and a box that the bounds decide is counted or dropped as a whole. Only the others are divided. The answer equals that of a complete listing as long as rounding stays inside the safety margins of the program. For the entropy and the measures of spread this is proved for the libraries of our study; for limits on the enthalpy, on Omega and on entropy over squared mismatch it was checked on 2.9 million random boxes.
 2. **Alloys that pass for sure** (`Screen.certain`, `Screen.possible`). Tables of atomic radii and mixing enthalpies differ from source to source. The same search counts the alloys that pass for every table within stated errors, and those that pass for at least one.
+
+**Older work.** One test for a whole group of candidates is old. Kifer, Gehrke, Bucila and White did it in 2003 for sets of items and a limit on their variance ([doi 10.1145/773153.773180](https://doi.org/10.1145/773153.773180)), and Xiang, Ceberio and Kreinovich gave the exact range of the entropy of a mixture in 2007 ([doi 10.1007/s11155-007-9045-6](https://doi.org/10.1007/s11155-007-9045-6)). New in Elek are the tests for the size mismatch and for Omega, several rules in one query, and answers that hold for a whole range of element tables.
 
 ## Installation and quick start
 

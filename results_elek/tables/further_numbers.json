@@ -360,7 +360,7 @@
   "status": "final"
  },
  "margin.boxes": {
-  "value": 1.750893,
+  "value": 2.922882,
   "round": ".1f",
   "unit": "million",
   "source": "results_elek/tables/rounding_margins.json",

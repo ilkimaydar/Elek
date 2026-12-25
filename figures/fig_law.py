@@ -17,7 +17,7 @@ for d in R: b.plot([d['rshare']] * 2, [d['ours'], d['corner']], color='#a9a9a9',
 l3 = b.plot([d['rshare'] for d in R], [d['corner'] for d in R], ls='none', marker='^', ms=4.3, mfc=brown, mec='#ffffff', mew=0.5, zorder=4)[0]; l4 = b.plot([d['rshare'] for d in R], [d['ours'] for d in R], zorder=3, **drawn)[0]
 fs._reg(a)['lines'] += [('drawn queries, 1 to 96 percent of a metal', l1), ('six queries on the main library', l2)]; fs._reg(b)['lines'] += [('_b: corner test, drawn queries, 5 to 35 percent', l3), ('_b: our search, drawn queries, 5 to 35 percent', l4)]
 for ax, l, h in ((a, 'a', '1 to 96 % of a metal'), (b, 'b', '5 to 35 % of a metal')):
-    ax.set_xlim(1.4, LO / 1.5); t = [-1, -3, -5, -7]; ax.set_xticks([10. ** z for z in t], [f'{10. ** (z + 2):g}' if z > -5 else f'$10^{{{z + 2}}}$' for z in t]); ax.minorticks_off(); fs.grid(ax); fs.panel(ax, l, h)
+    ax.set_xlim(1.4, LO / 1.5); t = [-1, -4, -7]; ax.set_xticks([10. ** z for z in t], [f'{10. ** (z + 2):.5f}'.rstrip('0').rstrip('.') for z in t]); ax.minorticks_off(); fs.grid(ax); fs.panel(ax, l, h)
 fig.supxlabel('Alloys that pass (percent, log scale)', fontsize=8.5); w = [0.2, 0.5, 1, 2, 5, 10, 20, 50, 100]; a.set_ylim(0.16, 130); a.set_yticks(w, [f'{z:g}' for z in w]); a.set_ylabel('Speedup over the best baseline')
 T = dict(fontsize=8, color=fs.SOFT, ha='right', zorder=8); b.text(LO / 1.2, 1.12, 'ours faster', va='bottom', **T); b.text(LO / 1.2, 0.86, 'ours slower', va='top', **T)
 fig.legend([l2, l1, l3], ['main library', 'drawn queries', 'corner test alone'], loc='outside upper center', ncols=3, columnspacing=0.9, handletextpad=0.1, borderpad=0.0, fontsize=8)

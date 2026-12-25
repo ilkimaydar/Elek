@@ -3,6 +3,26 @@
  "what": "largest bound of the rounding error over the margin, random boxes, limits on the pair sum, on Omega and on the entropy over the squared mismatch",
  "rows": [
   {
+   "limit": "pair sum alone, both ends, |H| up to 30 kJ/mol, N (20, 50, 100, 200)",
+   "boxes": 289639,
+   "largest": 0.049
+  },
+  {
+   "limit": "pair sum alone, both ends, |H| up to 200 kJ/mol, N (20, 50, 100, 200)",
+   "boxes": 289585,
+   "largest": 0.074
+  },
+  {
+   "limit": "pair sum alone, both ends, |H| up to 200 kJ/mol, N (100,)",
+   "boxes": 295221,
+   "largest": 0.06
+  },
+  {
+   "limit": "pair sum alone, both ends, |H| up to 200 kJ/mol, N (200,)",
+   "boxes": 297544,
+   "largest": 0.082
+  },
+  {
    "limit": "Omega, box excluded, |H| up to 30 kJ/mol, N (20, 50, 100, 200)",
    "boxes": 29761,
    "largest": 0.075
@@ -73,6 +93,6 @@
    "largest": 0.111
   }
  ],
- "boxes": 1750893,
+ "boxes": 2922882,
  "largest": 0.337
 }

@@ -142,8 +142,8 @@
    "largest": 9.438858966686615,
    "below_one": 0,
    "best_rival": {
-    "scan": 3,
-    "prefix search": 7
+    "prefix search": 7,
+    "scan": 3
    }
   },
   "G100 control": {
@@ -177,8 +177,8 @@
    "largest": 7.207485255642765,
    "below_one": 1,
    "best_rival": {
-    "scan": 4,
-    "prefix search": 5
+    "prefix search": 5,
+    "scan": 4
    }
   },
   "P23 selective": {
@@ -200,8 +200,8 @@
    "largest": 9.3684794672586,
    "below_one": 1,
    "best_rival": {
-    "scan": 5,
-    "prefix search": 4
+    "prefix search": 4,
+    "scan": 5
    }
   },
   "P23 control": {
@@ -234,8 +234,8 @@
    "largest": 2.105354058721934,
    "below_one": 4,
    "best_rival": {
-    "scan": 4,
-    "prefix search": 5
+    "prefix search": 5,
+    "scan": 4
    }
   },
   "P33 selective": {
@@ -257,8 +257,8 @@
    "largest": 8.994922295737805,
    "below_one": 3,
    "best_rival": {
-    "scan": 4,
-    "prefix search": 5
+    "prefix search": 5,
+    "scan": 4
    }
   },
   "G50 selective": {
@@ -280,8 +280,8 @@
    "largest": 2.3473500291205593,
    "below_one": 3,
    "best_rival": {
-    "scan": 2,
-    "prefix search": 7
+    "prefix search": 7,
+    "scan": 2
    }
   },
   "P15 selective": {
@@ -303,8 +303,8 @@
    "largest": 4.971098265895954,
    "below_one": 2,
    "best_rival": {
-    "scan": 3,
-    "prefix search": 6
+    "prefix search": 6,
+    "scan": 3
    }
   },
   "P10 selective": {
@@ -326,8 +326,8 @@
    "largest": 2.106060606060606,
    "below_one": 3,
    "best_rival": {
-    "scan": 3,
-    "prefix search": 6
+    "prefix search": 6,
+    "scan": 3
    }
   },
   "H6 selective": {

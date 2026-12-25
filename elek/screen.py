@@ -1,6 +1,6 @@
 """One library of alloys, its limits, and exact answers.
 
-Limits are tuples as in the manuscript; a number is a closed limit, a string carries its sign as printed in the source:
+Limits are tuples; a number is a closed limit, a string carries its sign as printed in the source:
     ("omega", ">=1.1")                      melting temperature times mixing entropy over mixing enthalpy
     ("delta", None, "<=6.6")                spread of the atomic radii in percent
     ("hmix", ">-11.6", "<3.2")              enthalpy of mixing in kJ/mol
@@ -29,7 +29,7 @@ FLAGS = ["-O3", "-march=native", "-std=c++17", "-fopenmp", "-ffp-contract=off", 
 RULES = {k: list(v) for k, v in {**questions.RULES, **questions.SINGLE, **questions.CONTROLS}.items()}      # published rules, single limits, limits on means alone
 DESIGN = {k: list(v) for k, v in questions.DESIGN.items()}                                                  # questions of a designer, several limits each
 METHODS = {"search": "ours", "scan": "kscan", "prefix search": "kprefix", "corner test": "sets", "paired trees": "kdjoin", "metric tree": "moore", "listing": "oracle"}
-"""search: the method of our experiments. The others are its rivals: scan (every composition, with the vector kernel of the search), prefix search (a depth-first listing that gives up
+"""search: our method. The others are its rivals: scan (every composition, with the vector kernel of the search), prefix search (a depth-first listing that gives up
 partial alloys by bounds), corner test (the prefix search with one of our bounds, no boxes), paired trees (two halves of the alloy in two trees), metric tree (bounds from published ideas on such trees), listing (the plain loop, for small libraries)."""
 
 
@@ -101,7 +101,7 @@ class Answer:
 
 
 class Screen:
-    """All alloys of `parts` metals out of `metals` (symbols, or a number: the first n of the manuscript), with amounts in steps of one `grid`-th;
+    """All alloys of `parts` metals out of `metals` (symbols, or a number: the first n of our order of 40), with amounts in steps of one `grid`-th;
     every metal takes at least `smallest` and at most `largest` steps. parts: 3 to 8."""
 
     def __init__(self, metals: Sequence[str] | int = 40, parts: int = 5, grid: int = 20, smallest: int = 1, largest: int | None = None, limits: Sequence[tuple] = ()):

@@ -2,7 +2,7 @@
 
 `data/data_files.csv` lists every file with its size in bytes and its SHA-256 as our runs read it. The programs test the checksum of the element tables at every run.
 
-| set in the manuscript | source | what is used | licence | cite |
+| set in our experiments | source | what is used | licence | cite |
 |---|---|---|---|---|
 | Tables of the elements: radii, melting temperatures, molar masses, molar volumes, electronegativities, supply index, group | Python package matminer 0.10.1 on PyPI, folder `magpie_elementdata` | seven tables, all digits as published; the values of the 40 metals stand in `data/elements_40.csv` | BSD-style licence of matminer (Lawrence Berkeley National Laboratory) | L. Ward et al., Computational Materials Science 152, 60-69, 2018, doi 10.1016/j.commatsci.2018.05.018; radii: D. B. Miracle et al., International Materials Reviews 55(4), 218-256, 2010, doi 10.1179/095066010X12646898728200 |
 | Enthalpies of mixing of pairs of metals | the same package, `MiedemaLiquidDeltaHf.tsv` | 780 pairs of the 40 metals, `data/pair_enthalpies_40.csv` | as above | A. Takeuchi and A. Inoue, Materials Transactions 46(12), 2817-2829, 2005, doi 10.2320/matertrans.46.2817 |

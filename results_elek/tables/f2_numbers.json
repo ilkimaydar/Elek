@@ -631,6 +631,14 @@
   "note": "",
   "status": "final"
  },
+ "main.sel.median": {
+  "value": 35.26612507497454,
+  "round": ".0f",
+  "unit": "ratio",
+  "source": "results_elek/tables/table_main.csv",
+  "note": "median speedup over the best baseline that ran, six selective queries on the main library",
+  "status": "final"
+ },
  "main.best.designer": {
   "value": 11.110803027909746,
   "round": ".0f",
