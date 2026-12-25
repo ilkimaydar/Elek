@@ -37,6 +37,12 @@
    "what": "paired trees on the selective counts, all amounts and the usual range",
    "command": "cd code; python3 run_job.py trees.py R2",
    "minutes": 5.7
+  },
+  {
+   "name": "F1",
+   "what": "a test on the entropy added to the prefix search: six queries on 14 metals, one thread of another machine (Intel Xeon, 2.1 GHz)",
+   "command": "cd code; python3 -B prefix_entropy.py ../entropy_test",
+   "minutes": 1.0
   }
  ]
 }

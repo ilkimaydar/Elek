@@ -87,6 +87,7 @@ python verify_elek_harness.py      # sources, counts that other programs confirm
 | S3 | counts for uncertain tables, rules in pairs, tests | 26.5 |
 | R1 | amounts of 5 to 35 percent of a metal, the prefix search with the corner test, paired trees, memory, a written list | 21.8 |
 | R2 | paired trees on the selective counts, all amounts and the usual range | 5.7 |
+| F1 | a test on the entropy added to the prefix search: six queries on 14 metals, one thread of another machine (Intel Xeon, 2.1 GHz) | 1.0 |
 
 ### 3. Tables and figures from the stored results
 
@@ -120,6 +121,7 @@ The main library holds every alloy of five out of 40 metals in steps of one perc
 
 * **Libraries in which every metal holds at least five percent.** There the boxes often cost more than they save. Try `count("corner test")` first, the prefix search with one of our bounds; even the plain prefix search was faster than our boxes in 12 of the 28 drawn queries.
 * **Coarse grids and queries that many alloys meet.** The search gains most where few alloys pass. In steps of five percent there is little to gain: every set of metals is then tested whole, and the search differs from a plain prefix search by one added bound only.
+* **Limits on the entropy, against a better prefix search.** Our prefix search checks such a limit on complete alloys only. With a test on parts of alloys (`study/code/entropy_test.patch`, tried after the other runs, once, on 14 metals) it is 2.1 times as fast on our query *high entropy*, where our search then takes 1.2 times as long as the prefix search. On the drawn query with the largest speedup our lead falls from 44 to 19. The package and all tables hold the form without this test.
 * **Limits on sums alone.** Older joins of two halves answer them as well or better.
 * **The rules themselves.** The search is exact for the rule and the table of the elements that you name. Whether an alloy that passes is a good one is a question for the laboratory, and another table of radii gives other answers.
 * A query whose numbers would leave the exact range of the program is refused, never answered wrongly.

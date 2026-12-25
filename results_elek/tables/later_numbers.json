@@ -1,0 +1,242 @@
+{
+ "sample.broad.min": {
+  "value": 0.1841922410710373,
+  "round": "pct0",
+  "unit": "fraction",
+  "source": "results_elek/tables/later_rows.csv",
+  "note": "three broad rules on the main library, smallest",
+  "status": "final"
+ },
+ "sample.broad.max": {
+  "value": 0.28654113517303936,
+  "round": "pct0",
+  "unit": "fraction",
+  "source": "results_elek/tables/later_rows.csv",
+  "note": "largest",
+  "status": "final"
+ },
+ "alone.designer": {
+  "value": 0.004006925640907503,
+  "round": "pct1",
+  "unit": "fraction",
+  "source": "results_elek/tables/later_rows.csv",
+  "note": "designer's query on the main library",
+  "status": "final"
+ },
+ "alone.broad.min": {
+  "value": 0.06620779408418609,
+  "round": "pct0",
+  "unit": "fraction",
+  "source": "results_elek/tables/later_rows.csv",
+  "note": "three broad rules on the main library, smallest",
+  "status": "final"
+ },
+ "alone.broad.max": {
+  "value": 0.18175685746675074,
+  "round": "pct0",
+  "unit": "fraction",
+  "source": "results_elek/tables/later_rows.csv",
+  "note": "largest",
+  "status": "final"
+ },
+ "alone.size": {
+  "value": 0.18175685746675074,
+  "round": "pct1",
+  "unit": "fraction",
+  "source": "results_elek/tables/later_rows.csv",
+  "note": "omega rule, main library",
+  "status": "final"
+ },
+ "whole.size": {
+  "value": 0.09128935238022388,
+  "round": "pct1",
+  "unit": "fraction",
+  "source": "results_elek/tables/later_rows.csv",
+  "note": "omega rule, counted in whole boxes",
+  "status": "final"
+ },
+ "alone.fcc": {
+  "value": 0.06620779408418609,
+  "round": "pct1",
+  "unit": "fraction",
+  "source": "results_elek/tables/later_rows.csv",
+  "note": "Omega and fcc, main library",
+  "status": "final"
+ },
+ "whole.fcc": {
+  "value": 0.027987680934480924,
+  "round": "pct1",
+  "unit": "fraction",
+  "source": "results_elek/tables/later_rows.csv",
+  "note": "Omega and fcc, counted in whole boxes",
+  "status": "final"
+ },
+ "alone.bcc": {
+  "value": 0.10120537397492672,
+  "round": "pct1",
+  "unit": "fraction",
+  "source": "results_elek/tables/later_rows.csv",
+  "note": "Omega and bcc, main library",
+  "status": "final"
+ },
+ "whole.bcc": {
+  "value": 0.03443534777023137,
+  "round": "pct1",
+  "unit": "fraction",
+  "source": "results_elek/tables/later_rows.csv",
+  "note": "Omega and bcc, counted in whole boxes",
+  "status": "final"
+ },
+ "trees.range.cpu.floor": {
+  "value": 3,
+  "round": "word",
+  "unit": "ratio",
+  "source": "results_elek/tables/later_rows.csv",
+  "note": "smallest of four queries, rounded down",
+  "status": "final"
+ },
+ "trees.build.min": {
+  "value": 0.3040624653613718,
+  "round": "pct0",
+  "unit": "fraction",
+  "source": "results_elek/tables/later_rows.csv",
+  "note": "four selective counts, smallest",
+  "status": "final"
+ },
+ "trees.build.max": {
+  "value": 0.7511972673276252,
+  "round": "pct0",
+  "unit": "fraction",
+  "source": "results_elek/tables/later_rows.csv",
+  "note": "largest",
+  "status": "final"
+ },
+ "range.window.ours": {
+  "value": 30.03359,
+  "round": ".0f",
+  "unit": "s",
+  "source": "results_elek/tables/later_rows.csv",
+  "note": "enthalpy window",
+  "status": "final"
+ },
+ "range.window.corner": {
+  "value": 32.76752,
+  "round": ".0f",
+  "unit": "s",
+  "source": "results_elek/tables/later_rows.csv",
+  "note": "enthalpy window",
+  "status": "final"
+ },
+ "range.size.ours": {
+  "value": 41.82531,
+  "round": ".0f",
+  "unit": "s",
+  "source": "results_elek/tables/later_rows.csv",
+  "note": "mismatch only",
+  "status": "final"
+ },
+ "range.size.corner": {
+  "value": 26.87171,
+  "round": ".0f",
+  "unit": "s",
+  "source": "results_elek/tables/later_rows.csv",
+  "note": "mismatch only",
+  "status": "final"
+ },
+ "range.lambda.ours": {
+  "value": 22.56331,
+  "round": ".0f",
+  "unit": "s",
+  "source": "results_elek/tables/later_rows.csv",
+  "note": "Lambda rule",
+  "status": "final"
+ },
+ "range.lambda.corner": {
+  "value": 16.63959,
+  "round": ".0f",
+  "unit": "s",
+  "source": "results_elek/tables/later_rows.csv",
+  "note": "Lambda rule",
+  "status": "final"
+ },
+ "boxes.cells.min": {
+  "value": 7.703978130720414,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results_elek/tables/table_main.csv",
+  "note": "our time from the first session, corner test from a later one, smallest",
+  "status": "final"
+ },
+ "boxes.cells.max": {
+  "value": 66.04162052417867,
+  "round": ".0f",
+  "unit": "ratio",
+  "source": "results_elek/tables/table_main.csv",
+  "note": "largest",
+  "status": "final"
+ },
+ "drawn.ent.n": {
+  "value": 11,
+  "round": "d",
+  "unit": "queries",
+  "source": "results_elek/tables/table_drawn.csv",
+  "note": "drawn queries with a limit on the entropy",
+  "status": "final"
+ },
+ "enttest.control": {
+  "value": 2.1261729596076284,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results_elek/tables/prefix_entropy.json",
+  "note": "control High entropy",
+  "status": "final"
+ },
+ "enttest.drawn": {
+  "value": 2.3448655637225557,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results_elek/tables/prefix_entropy.json",
+  "note": "drawn query 10",
+  "status": "final"
+ },
+ "enttest.other.min": {
+  "value": 0.9722201726555005,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results_elek/tables/prefix_entropy.json",
+  "note": "the four other queries with a limit on the entropy, smallest",
+  "status": "final"
+ },
+ "enttest.other.max": {
+  "value": 1.428440029433407,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results_elek/tables/prefix_entropy.json",
+  "note": "largest",
+  "status": "final"
+ },
+ "enttest.control.ours": {
+  "value": 1.2323929389351655,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results_elek/tables/prefix_entropy.json",
+  "note": "control High entropy, our search over the prefix search with the test",
+  "status": "final"
+ },
+ "enttest.drawn.ours": {
+  "value": 18.60114010866661,
+  "round": ".0f",
+  "unit": "ratio",
+  "source": "results_elek/tables/prefix_entropy.json",
+  "note": "drawn query 10, prefix search with the test over ours",
+  "status": "final"
+ },
+ "enttest.drawn.before": {
+  "value": 43.61717288679077,
+  "round": ".0f",
+  "unit": "ratio",
+  "source": "results_elek/tables/prefix_entropy.json",
+  "note": "drawn query 10, prefix search without the test over ours",
+  "status": "final"
+ }
+}

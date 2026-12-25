@@ -56,12 +56,17 @@ def main():
              "packing parameter": ("packing rule",), "entropy over mismatch": ("Lambda rule",)}
     now = {k: lib.where(*q).count().count for k, q in asked.items()}
     check("published rules on 14 metals counted again", now == shares, f"{len(now)} rules, {lib.where('omega rule').count().library:,} alloys")
+    with tempfile.TemporaryDirectory() as d:                              # the prefix search with a test on the entropy (run F1), on a small library: three methods, one count
+        r = run("study/code/prefix_entropy.py", os.path.join(d, "patched"), "quick")
+        rows = json.loads(text(d, "patched", "result.json"))["rows"] if r.returncode == 0 else []
+        check("test on the entropy in the prefix search: made with the patch, same counts", len(rows) == 6 and all(len({v["count"] for k, v in x.items() if k != "question"}) == 1 for x in rows), f"{len(rows)} queries" + (r.stderr[-600:] if r.returncode else ""))
     with tempfile.TemporaryDirectory() as d:
         r = run("study/analysis/make_tables.py", f"OUT={d}")
         r = run("study/analysis/make_tables_2.py", f"OUT={d}") if r.returncode == 0 else r
+        r = run("study/analysis/later_numbers.py", f"OUT={d}") if r.returncode == 0 else r
         made = sorted(f for f in os.listdir(d) if f.endswith((".csv", ".json")))
         same = [f for f in made if (_near(json.loads(text(d, f)), json.loads(text("results_elek", "tables", f))) if f.endswith(".json") else text(d, f) == text("results_elek", "tables", f))]
-        check("tables and numbers made again from the results of the runs", r.returncode == 0 and len(made) == len(same) >= 13, f"{len(same)} of {len(made)} files equal the stored ones" + (r.stdout[-400:] + r.stderr[-400:] if r.returncode else ""))
+        check("tables and numbers made again from the results of the runs", r.returncode == 0 and len(made) == len(same) >= 16, f"{len(same)} of {len(made)} files equal the stored ones" + (r.stdout[-400:] + r.stderr[-400:] if r.returncode else ""))
     with tempfile.TemporaryDirectory() as d:
         r = run("export_elek_tables.py", "--out", d)
         check("tables", r.returncode == 0 and os.path.getsize(os.path.join(d, "tables.md")) > 300, r.stdout.strip())

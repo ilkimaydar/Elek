@@ -1,0 +1,159 @@
+{
+ "job": "F1, local",
+ "started_utc": "2026-12-24T16:54:55Z",
+ "finished_utc": "2026-12-24T16:55:55Z",
+ "cpu": [
+  "Intel(R) Xeon(R) Processor @ 2.10GHz"
+ ],
+ "threads": 1,
+ "library": "G100",
+ "processor_seconds": 35.15922,
+ "engine_sha256": "6850d3ef2dabe090ea13abfe145a41e23f608cf2e2802578a83fb5de35438b4b",
+ "engine_before_the_patch": "48183c0a5a4c8967a6069b04e95095186e8abf19075901549836f4d3c2c6ffd9",
+ "rows": [
+  {
+   "question": "high entropy",
+   "ours": {
+    "cpu": 1.21615,
+    "wall": 1.81344,
+    "count": 753014262,
+    "candidates_evaluated": 1610312704,
+    "library": 7536280752
+   },
+   "prefix": {
+    "cpu": 2.09815,
+    "wall": 3.15212,
+    "count": 753014262,
+    "candidates_evaluated": 7536280752,
+    "library": 7536280752
+   },
+   "prefix_with_entropy_test": {
+    "cpu": 0.98682,
+    "wall": 1.13664,
+    "count": 753014262,
+    "candidates_evaluated": 3307342038,
+    "library": 7536280752
+   }
+  },
+  {
+   "question": "light fcc",
+   "ours": {
+    "cpu": 0.02255,
+    "wall": 0.03455,
+    "count": 63360,
+    "candidates_evaluated": 3527936,
+    "library": 7536280752
+   },
+   "prefix": {
+    "cpu": 0.52706,
+    "wall": 0.66327,
+    "count": 63360,
+    "candidates_evaluated": 1782806749,
+    "library": 7536280752
+   },
+   "prefix_with_entropy_test": {
+    "cpu": 0.54212,
+    "wall": 0.84192,
+    "count": 63360,
+    "candidates_evaluated": 1688650918,
+    "library": 7536280752
+   }
+  },
+  {
+   "question": "light bcc",
+   "ours": {
+    "cpu": 0.04483,
+    "wall": 0.06878,
+    "count": 207093,
+    "candidates_evaluated": 5068800,
+    "library": 7536280752
+   },
+   "prefix": {
+    "cpu": 1.553,
+    "wall": 2.53961,
+    "count": 207093,
+    "candidates_evaluated": 2203858132,
+    "library": 7536280752
+   },
+   "prefix_with_entropy_test": {
+    "cpu": 1.0872,
+    "wall": 1.65276,
+    "count": 207093,
+    "candidates_evaluated": 1896281322,
+    "library": 7536280752
+   }
+  },
+  {
+   "question": "narrow refractory",
+   "ours": {
+    "cpu": 0.00512,
+    "wall": 0.01087,
+    "count": 0,
+    "candidates_evaluated": 143616,
+    "library": 7536280752
+   },
+   "prefix": {
+    "cpu": 0.3011,
+    "wall": 0.46251,
+    "count": 0,
+    "candidates_evaluated": 934167144,
+    "library": 7536280752
+   },
+   "prefix_with_entropy_test": {
+    "cpu": 0.27526,
+    "wall": 0.42054,
+    "count": 0,
+    "candidates_evaluated": 861671132,
+    "library": 7536280752
+   }
+  },
+  {
+   "question": "glass region",
+   "ours": {
+    "cpu": 2.79457,
+    "wall": 5.21331,
+    "count": 3439268979,
+    "candidates_evaluated": 2902037504,
+    "library": 7536280752
+   },
+   "prefix": {
+    "cpu": 9.21045,
+    "wall": 15.98978,
+    "count": 3439268979,
+    "candidates_evaluated": 7536280752,
+    "library": 7536280752
+   },
+   "prefix_with_entropy_test": {
+    "cpu": 7.39732,
+    "wall": 13.62459,
+    "count": 3439268979,
+    "candidates_evaluated": 7501854360,
+    "library": 7536280752
+   }
+  },
+  {
+   "question": "drawn 10",
+   "ours": {
+    "cpu": 0.11227,
+    "wall": 0.17735,
+    "count": 4274728,
+    "candidates_evaluated": 21575936,
+    "library": 7536280752
+   },
+   "prefix": {
+    "cpu": 4.8969,
+    "wall": 8.74745,
+    "count": 4274728,
+    "candidates_evaluated": 7300818739,
+    "library": 7536280752
+   },
+   "prefix_with_entropy_test": {
+    "cpu": 2.08835,
+    "wall": 3.64376,
+    "count": 4274728,
+    "candidates_evaluated": 3225505460,
+    "library": 7536280752
+   }
+  }
+ ]
+}
