@@ -10,6 +10,9 @@
 #include <omp.h>
 #include <time.h>
 #include "simd.hpp"
+#ifdef CJ_ERR
+#include <quadmath.h>
+#endif
 namespace cj {
 using namespace std;
 typedef int64_t i64; typedef int32_t i32; typedef uint32_t u32; typedef uint64_t u64; typedef float f32; typedef double f64;
@@ -19,16 +22,32 @@ static inline f64 wall(){timespec t;clock_gettime(CLOCK_MONOTONIC,&t);return t.t
 static inline u64 mix(u64 x){x^=x>>33;x*=0xff51afd7ed558ccdULL;x^=x>>33;x*=0xc4ceb9fe1a85ec53ULL;x^=x>>33;return x;}
 static inline u64 hashc(const int*e,const int*n,int m){u64 h=0;for(int i=0;i<m;i++)h+=mix(((u64)e[i]<<20)|(u64)n[i]|(0x5bd1e995ULL<<32));return mix(h);} // order free
 
-struct Lin{vector<i64>c;f64 LO,HI;i64 D=0;vector<i64>x;i64 xLO=0,xHI=0;}; /* c: 32-bit coefficients with the outer limits LO, HI; D: width in which their rounding matters; x, xLO, xHI: the exact limit */ struct Var{vector<i64>y;int rel;f64 klo,khi;long double kloL,khiL;}; /* rel 0: limits on V; 1: on V/S^2; 2: on V/(S^2 S_e), the rule "entropy over squared mismatch" */ struct Rng{vector<i64>y;i64 lo,hi;};
-struct Query{ int E=0,m=0,N=0,nmin=1,nmax=0; vector<Lin>lin; vector<Var>var; vector<Rng>rng; bool ent=false; i64 entLo=0; bool pair=false; f64 qLo=0,qHi=0; bool omega=false; vector<i64>T; f64 omK=0; vector<i64>H; i64 tol=0; vector<i32>entT; vector<long double>entL; long double entA=0,omKL=0; f64 dE=0; f32 omM=1e-6f; i32 entOut=0,entIn=0; /* entL: 1e8 phi(n) in long double; a table sum below entOut fails for sure, from entIn on it passes for sure */ vector<i64>obj; int topk=0; bool lam=false; int gL=-1; long double gLo=0,gHi=0; vector<i64>gW; // gL: linear sum whose window depends on the smallest and the largest atom (packing parameter)
+struct Lin{vector<i64>c;f64 LO,HI;i64 D=0;vector<i64>x;i64 xLO=0,xHI=0;}; /* c: 32-bit coefficients with the outer limits LO, HI; D: width in which their rounding matters; x, xLO, xHI: the exact limit */ struct Var{vector<i64>y;int rel;f64 klo,khi;long double kloL,khiL;
+#ifdef CJ_ERR
+__float128 kloQ=0,khiQ=0;
+#endif
+}; /* rel 0: limits on V; 1: on V/S^2; 2: on V/(S^2 S_e), the rule "entropy over squared mismatch" */ struct Rng{vector<i64>y;i64 lo,hi;};
+struct Query{ int E=0,m=0,N=0,nmin=1,nmax=0; vector<Lin>lin; vector<Var>var; vector<Rng>rng; bool ent=false; i64 entLo=0; bool pair=false; f64 qLo=0,qHi=0; bool omega=false; vector<i64>T; f64 omK=0; vector<i64>H; i64 tol=0; vector<i32>entT; vector<long double>entL; long double entA=0,omKL=0;
+#ifdef CJ_ERR
+__float128 omKQ=0;
+#endif
+ f64 dE=0; f32 omM=1e-6f; i32 entOut=0,entIn=0; /* entL: 1e8 phi(n) in long double; a table sum below entOut fails for sure, from entIn on it passes for sure */ vector<i64>obj; int topk=0; bool lam=false; int gL=-1; long double gLo=0,gHi=0; vector<i64>gW; // gL: linear sum whose window depends on the smallest and the largest atom (packing parameter)
   f64 library()const{ vector<f64>d(N+1,0);d[0]=1;for(int k=0;k<m;k++){vector<f64>e(N+1,0);for(int t=0;t<=N;t++)if(d[t]>0)for(int n=nmin;n<=min(nmax,N-t);n++)e[t+n]+=d[t];d.swap(e);}f64 r=1;for(int i=1;i<=m;i++)r=r*(E-m+i)/i;return floor(r+0.5)*d[N]; }
   bool wide()const{for(auto&l:lin)if(l.D)return true;return false;} bool needH()const{return pair||omega;} bool needE()const{return ent||omega||lam;} f64 smax()const{return 1e8*log((f64)m)+m+1;}
   static long double solid(long double s,long double r){return 1-sqrtl(((s+r)*(s+r)-r*r)/((s+r)*(s+r)));} long double gammaOf(i64 S,i64 lo,i64 hi)const{const long double r=(long double)S/N;return solid(lo,r)/solid(hi,r);} bool passGam(i64 S,i64 lo,i64 hi)const{const long double g=gammaOf(S,lo,hi);return g>=gLo&&g<=gHi;}
   // gamma falls strictly with the mean radius for a fixed pair (smallest, largest), so the rule is a window on S: found by bisection over the integers
   void gammaWindows(){const auto&y=lin[gL].c;gW.assign((size_t)E*E*2,0);for(int a=0;a<E;a++)for(int b=0;b<E;b++)if(y[a]<=y[b]){i64 l=y[a]*N,h=y[b]*N,x=l,z=h+1;while(x<z){i64 c=(x+z)/2;if(gammaOf(c,y[a],y[b])<=gHi)z=c;else x=c+1;}i64 A=x;x=l;z=h+1;while(x<z){i64 c=(x+z)/2;if(gammaOf(c,y[a],y[b])<gLo)z=c;else x=c+1;}gW[2*(a*E+b)]=A;gW[2*(a*E+b)+1]=x-1;}}
   static Query read(const char*fn){ Query q; ifstream f(fn); if(!f){fprintf(stderr,"cannot open %s\n",fn);exit(2);} string k; auto vec=[&](vector<i64>&v){v.resize(q.E);for(auto&x:v)f>>x;};
-    while(f>>k){ if(k=="lib")f>>q.E>>q.m>>q.N>>q.nmin>>q.nmax; else if(k=="lin"){Lin l;f>>l.LO>>l.HI;vec(l.c);q.lin.push_back(l);} else if(k=="var"){Var v;string a,b;f>>v.rel>>a>>b;v.klo=strtod(a.c_str(),0);v.khi=strtod(b.c_str(),0);v.kloL=strtold(a.c_str(),0);v.khiL=strtold(b.c_str(),0);vec(v.y);q.var.push_back(v);if(v.rel==2)q.lam=true;} else if(k=="linx"){Lin&l=q.lin.back();f>>l.D>>l.xLO>>l.xHI;vec(l.x);} else if(k=="gam"){Lin l;l.LO=-INFV;l.HI=INFV;f>>q.gLo>>q.gHi;vec(l.c);q.gL=q.lin.size();q.lin.push_back(l);} else if(k=="rng"){Rng r;f>>r.lo>>r.hi;vec(r.y);q.rng.push_back(r);}
-      else if(k=="ent"){q.ent=true;f>>q.entLo;if(q.entA==0)q.entA=q.entLo;} else if(k=="entx"){string a;f>>a;q.entA=strtold(a.c_str(),0);} else if(k=="H"){q.H.resize((size_t)q.E*q.E);for(auto&x:q.H)f>>x;} else if(k=="tol")f>>q.tol; else if(k=="pair"){q.pair=true;f>>q.qLo>>q.qHi;} else if(k=="omega"){string a;q.omega=true;f>>a;q.omK=strtod(a.c_str(),0);q.omKL=strtold(a.c_str(),0);vec(q.T);} else if(k=="topk"){f>>q.topk;vec(q.obj);} else{fprintf(stderr,"unknown key %s\n",k.c_str());exit(2);} }
+    while(f>>k){ if(k=="lib")f>>q.E>>q.m>>q.N>>q.nmin>>q.nmax; else if(k=="lin"){Lin l;f>>l.LO>>l.HI;vec(l.c);q.lin.push_back(l);} else if(k=="var"){Var v;string a,b;f>>v.rel>>a>>b;v.klo=strtod(a.c_str(),0);v.khi=strtod(b.c_str(),0);v.kloL=strtold(a.c_str(),0);v.khiL=strtold(b.c_str(),0);
+#ifdef CJ_ERR
+v.kloQ=strtoflt128(a.c_str(),0);v.khiQ=strtoflt128(b.c_str(),0);
+#endif
+vec(v.y);q.var.push_back(v);if(v.rel==2)q.lam=true;} else if(k=="linx"){Lin&l=q.lin.back();f>>l.D>>l.xLO>>l.xHI;vec(l.x);} else if(k=="gam"){Lin l;l.LO=-INFV;l.HI=INFV;f>>q.gLo>>q.gHi;vec(l.c);q.gL=q.lin.size();q.lin.push_back(l);} else if(k=="rng"){Rng r;f>>r.lo>>r.hi;vec(r.y);q.rng.push_back(r);}
+      else if(k=="ent"){q.ent=true;f>>q.entLo;if(q.entA==0)q.entA=q.entLo;} else if(k=="entx"){string a;f>>a;q.entA=strtold(a.c_str(),0);} else if(k=="H"){q.H.resize((size_t)q.E*q.E);for(auto&x:q.H)f>>x;} else if(k=="tol")f>>q.tol; else if(k=="pair"){q.pair=true;f>>q.qLo>>q.qHi;} else if(k=="omega"){string a;q.omega=true;f>>a;q.omK=strtod(a.c_str(),0);q.omKL=strtold(a.c_str(),0);
+#ifdef CJ_ERR
+q.omKQ=strtoflt128(a.c_str(),0);
+#endif
+vec(q.T);} else if(k=="topk"){f>>q.topk;vec(q.obj);} else{fprintf(stderr,"unknown key %s\n",k.c_str());exit(2);} }
     q.entT.assign(q.N+1,0); q.entL.assign(q.N+1,0); for(int n=1;n<q.N;n++){const long double x=(long double)n/q.N;q.entL[n]=-x*logl(x)*1e8L;q.entT[n]=(i32)llroundl(q.entL[n]);} q.dE=0.5*q.m+0.01; { const f64 lo=(f64)q.entT[max(0,q.N-(q.m-1)*q.nmin)]+(q.m-1.0)*q.entT[min(q.N,q.nmin)]; q.omM=(f32)(1e-6+2*q.dE/max(lo,1.0)); q.entOut=(i32)min((long double)2000000000,ceill(q.entA-q.dE)); q.entIn=(i32)min((long double)2000000000,ceill(q.entA+q.dE)); } q.check(); if(q.gL>=0)q.gammaWindows(); return q; }
   // Every integer path has a guard. 32-bit lanes hold only differences to the balance element (or to the smallest value of the pool); squared terms and
   // variances are integers below 2^53 in doubles, so they are exact; a query that would leave these ranges is refused, never answered wrongly.
@@ -55,14 +74,18 @@ static void oracleRec(const Query&q,int i,int from,int left,int*e,int*n,Result&o
 static Result oracle(const Query&q){Result o;int e[8],n[8];f64 t=wall(),c=cpus();oracleRec(q,0,0,q.N,e,n,o);if(q.topk){sort(o.top.begin(),o.top.end());if((int)o.top.size()>q.topk)o.top.resize(q.topk);}o.wallTotal=wall()-t;o.cpu=cpus()-c;return o;}
 
 // ================================================================ engine: join of pair tiles (method C) and boxes per element set (method A)
-struct Params{int g=8;int threads=2;bool list=false;int print=0;bool noPrune=false;bool plain=false;bool kernel=true;f64 setPts=30000;}; // plain: ablation, interval bounds without centring for variance and pair terms
+struct Params{int g=8;int threads=2;bool list=false;int print=0;bool noPrune=false;bool plain=false;bool kernel=true;f64 setPts=30000;bool proved=false;}; // proved: margins with a proof for the pair sum, Omega and the entropy over squared mismatch (switch CJ_PROVED); plain: ablation, interval bounds without centring for variance and pair terms
 struct Engine{
   const Query&q; Params P; int L,V,R,F_,fT,fO; // functionals: 0 amount, 1..L linear, then T (omega), objective, then s1,s2 per variance
-  f32 hMag=0; vector<i32>mxE,mnE; int W; vector<f32>phi,dphi; // phi, dphi: entropy term and slope at n=k/2
+  f32 hMag=0; vector<i32>mxE,mnE; int W; vector<f32>phi,dphi; vector<f64>phiD,dphiD,aphiD; // phi, dphi: entropy term and slope at n=k/2; phiD, dphiD: the same rounded from 19 digits to doubles, aphiD: the slope with the absolute value of both of its terms
   struct TileT{int n=0;vector<i32>e1,e2,l1,l2,s1,s2;}tab[3]; // tab[1]: single elements, tab[2]: pairs, in cell order
   bool fast=false; vector<i32>phT; // fast: every variance of the query fits 32 bits, so the leaf kernels may be used; phT: entropy table with 16 zeros in front
   bool anyD=false;
-  Engine(const Query&q_,Params p):q(q_),P(p){anyD=q.wide();L=q.lin.size();V=q.var.size();R=q.rng.size();F_=1+L;fT=q.omega?F_++:-1;fO=q.topk?F_++:-1; W=q.N+1; if(q.needH()){f64 h=1;for(i64 z:q.H)h=max(h,fabs((f64)z));hMag=(f32)(6.0*h*q.N);} mxE.assign(W*W,0);mnE=mxE;phi.assign(2*W+2,0);dphi=phi;for(int k=1;k<2*W+2;k++){f64 x=0.5*k/q.N;phi[k]=(f32)(-x*log(x)*1e8);dphi[k]=(f32)(-(log(x)+1)/q.N*1e8);}if(q.needE())for(int a=0;a<W;a++){i32 x=0,y=INT_MAX;for(int b=a;b<W;b++){x=max(x,q.entT[b]);y=min(y,q.entT[b]);mxE[a*W+b]=x;mnE[a*W+b]=y;}} if(F_+2*V>MF||1+L+V+4>31){fprintf(stderr,"too many constraints\n");exit(4);}
+  Engine(const Query&q_,Params p):q(q_),P(p){anyD=q.wide();L=q.lin.size();V=q.var.size();R=q.rng.size();F_=1+L;fT=q.omega?F_++:-1;fO=q.topk?F_++:-1; W=q.N+1; if(q.needH()){f64 h=1;for(i64 z:q.H)h=max(h,fabs((f64)z));hMag=(f32)(6.0*h*q.N);} mxE.assign(W*W,0);mnE=mxE;phi.assign(2*W+2,0);dphi=phi;for(int k=1;k<2*W+2;k++){f64 x=0.5*k/q.N;phi[k]=(f32)(-x*log(x)*1e8);dphi[k]=(f32)(-(log(x)+1)/q.N*1e8);} 
+#ifdef CJ_ERR
+phiQ.assign(2*W+2,0);dphiQ=phiQ;for(int k=1;k<2*W+2;k++){const __float128 x=0.5Q*k/q.N,g=logq(x);phiQ[k]=-x*g*1e8Q;dphiQ[k]=-(g+1)/q.N*1e8Q;}
+#endif
+phiD.assign(2*W+2,0);dphiD=phiD;aphiD=phiD;for(int k=1;k<2*W+2;k++){const long double x=0.5L*k/q.N,g=logl(x);phiD[k]=(f64)(-x*g*1e8L);dphiD[k]=(f64)(-(g+1)/q.N*1e8L);aphiD[k]=(f64)((fabsl(g)+1)/q.N*1e8L);}if(q.needE())for(int a=0;a<W;a++){i32 x=0,y=INT_MAX;for(int b=a;b<W;b++){x=max(x,q.entT[b]);y=min(y,q.entT[b]);mxE[a*W+b]=x;mnE[a*W+b]=y;}} if(F_+2*V>MF||1+L+V+4>31){fprintf(stderr,"too many constraints\n");exit(4);}
     fast=true;for(auto&v:q.var){i64 a,b;Query::span(v.y,a,b);if((f64)(b-a)*(b-a)*q.N*q.N>2.0e9||max(fabs((f64)a),fabs((f64)b))*q.N>1.6e7)fast=false;}phT.assign(16,0);phT.insert(phT.end(),q.entT.begin(),q.entT.end());phT.resize(phT.size()+16,0); }
   int nf()const{return F_+2*V;}
   inline i64 wid(int f)const{return f>0&&f<=L?q.lin[f-1].D:0;} // width of a linear limit in which the rounding of its coefficients matters
@@ -98,9 +121,9 @@ struct Engine{
       b.cnt.assign(m,0);b.idx.assign(m,0);for(int i=0;i<k;i++){f64 c=0;int x=1<<30;for(int j=16*i;j<min(a.n,16*i+16);j++){c+=a.cnt[j];x=min(x,a.idx[j]);}b.cnt[i]=c;b.idx[i]=x;} }
     for(int f=0;f<K;f++){f64 a=1e300,b=-1e300;const Lev&t=S.v[2];for(int i=0;i<t.n;i++){a=min(a,(f64)t.lo[f][i]);b=max(b,(f64)t.hi[f][i]);}S.mn[f]=a;S.mx[f]=b;} }
   struct Outer{int p=0,nf=0,c[3]={-1,-1,-1},nc[3]={0,0,0};}; // balance element p; components beyond five: fixed elements c[0]<c[1]<c[2]<p with their amounts
-  struct OC{ Outer o; f64 LO[MF],HI[MF],sh[MF]; int Np; f64 Yv[4]; i32 ke,iq0; }; // windows after removing constants; entropy and pair sum of the fixed part
+  struct OC{ Outer o; f64 LO[MF],HI[MF],sh[MF]; int Np; f64 Yv[4]; i32 ke,iq0; f64 keD; }; // windows after removing constants; entropy and pair sum of the fixed part
   inline i32 hh(int i,int j)const{return(i<0||j<0)?0:(i32)q.H[(size_t)i*q.E+j];}
-  OC outer(const Outer&o)const{OC x;x.o=o;x.Np=q.N;x.ke=0;x.iq0=0;for(int k=0;k<o.nf;k++)x.Np-=o.nc[k];for(int f=0;f<nf();f++){f64 lo,hi;win(f,lo,hi);x.sh[f]=0;for(int k=0;k<o.nf;k++)x.sh[f]+=(f64)o.nc[k]*rel(f,o.c[k],o.p);f64 c=((f>0&&f<F_)?(f64)q.N*raw(f,o.p):0)+x.sh[f];x.LO[f]=lo<=-INFV?-INFV:lo-c;x.HI[f]=hi>=INFV?INFV:hi-c;}for(int v=0;v<V;v++)x.Yv[v]=(f64)q.N*q.var[v].y[o.p];
+  OC outer(const Outer&o)const{OC x;x.o=o;x.Np=q.N;x.ke=0;x.iq0=0;{long double z=0;for(int k=0;k<o.nf;k++)z+=q.entL[o.nc[k]];x.keD=(f64)z;}for(int k=0;k<o.nf;k++)x.Np-=o.nc[k];for(int f=0;f<nf();f++){f64 lo,hi;win(f,lo,hi);x.sh[f]=0;for(int k=0;k<o.nf;k++)x.sh[f]+=(f64)o.nc[k]*rel(f,o.c[k],o.p);f64 c=((f>0&&f<F_)?(f64)q.N*raw(f,o.p):0)+x.sh[f];x.LO[f]=lo<=-INFV?-INFV:lo-c;x.HI[f]=hi>=INFV?INFV:hi-c;}for(int v=0;v<V;v++)x.Yv[v]=(f64)q.N*q.var[v].y[o.p];
     for(int k=0;k<o.nf;k++){x.ke+=q.entT[o.nc[k]];if(q.needH()){x.iq0+=x.Np*o.nc[k]*hh(o.c[k],o.p);for(int l=k+1;l<o.nf;l++)x.iq0+=hh(o.c[k],o.c[l])*o.nc[k]*o.nc[l];}}return x;}
   // calls f for every choice of the amounts nc[k..] that leaves between nmin and nmax for each of the other five components
   template<class F>void amounts(Outer&o,int k,int left,const F&f)const{ if(k==o.nf){if(left>=5*q.nmin&&left<=5.0*q.nmax)f(o);return;}for(int n=q.nmin;n<=min(q.nmax,left-(5+o.nf-1-k)*q.nmin);n++){o.nc[k]=n;amounts(o,k+1,left-n,f);} }
@@ -150,7 +173,7 @@ struct Engine{
   void emit(const PC&x,const int*l,u32 lanes,const int*hs,Loc&lo,Heap*hp)const{ while(lanes){int v=__builtin_ctz(lanes);lanes&=lanes-1;int e[9],n[9],k=0,s=0;for(int i=0;i<4;i++)if(x.e[i]>=0){e[k]=x.e[i];n[k]=l[i]+((v>>i&1)?hs[i]:0);s+=n[k];k++;}for(int i=0;i<x.c->o.nf;i++){e[k]=x.c->o.c[i];n[k]=x.c->o.nc[i];s+=n[k];k++;}e[k]=x.c->o.p;n[k]=q.N-s;k++;u64 h=hashc(e,n,k);if(P.list){lo.hash+=h;keep(lo,e,n,k);}if(hp){i64 t=0;for(int i=0;i<k;i++)t+=q.obj[e[i]]*n[i];hp->push((f64)t,h);}} }
   // audit build (-DCJ_AUDIT): a random sample of the decisions is checked by brute force. A rejected child box must hold no answer, an accepted one only answers.
 #ifdef CJ_AUDIT
-  mutable i64 aBox=0,aCand=0,aBad=0; int aEvery=50;
+  mutable i64 aBox=0,aCand=0,aBad=0; int aEvery=getenv("CJ_EVERY")?atoi(getenv("CJ_EVERY")):50;
   void audit(const PC&x,int t,const int*l,u32 dead,u32 full,bool topk)const{ static thread_local mt19937 g(77); if(topk||g()%aEvery)return; const Lv&y=x.lv[t];i64 n=0,bad=0;for(int v=0;v<16;v++){if(y.dead0>>v&1)continue;bool D_=dead>>v&1,A_=full>>v&1;if(!D_&&!A_)continue;int s[4];for(int i=0;i<4;i++)s[i]=max(1,y.hs[i]);for(int a=0;a<s[0];a++)for(int b=0;b<s[1];b++)for(int c=0;c<s[2];c++)for(int d=0;d<s[3];d++){int X[4]={a,b,c,d},e[9],m[9],k=0,S=0;for(int i=0;i<4;i++)if(x.e[i]>=0){e[k]=x.e[i];m[k]=l[i]+((v>>i&1)?y.hs[i]:0)+X[i];S+=m[k];k++;}for(int i=0;i<x.c->o.nf;i++){e[k]=x.c->o.c[i];m[k]=x.c->o.nc[i];S+=m[k];k++;}e[k]=x.c->o.p;m[k]=q.N-S;k++;bool ok=m[k-1]>=q.nmin&&m[k-1]<=q.nmax&&passes(q,e,m);n++;if(ok?D_:A_)bad++;}}
     #pragma omp critical
     {aBox++;aCand+=n;aBad+=bad;} }
@@ -241,6 +264,76 @@ struct Engine{
         if(nH){const I16 Q=ldi(&r.q_[j])+I(qL)+ldi(&tri.x3[j])*I(g3)+ldi(&tri.x4[j])*I(g4);I16 tP=I(0);if(tl_){const I16 u=ldi(&tri.x3[j]),v=ldi(&tri.x4[j]),np=I(R_)-ldi(&tri.t[j]);tP=tolP(u*u+v*v+np*np+I(x*x+y*y+fsq));}if(q.pair){live&=~(tl_?gt(Q+tP,I(qhi))|lt(Q-tP,I(qlo)):out16(Q,qlo,qhi));if(!live)continue;}if(q.omega){live&=~omegaFail(ldi(&r.f[fT][j])+I(T0+a1[fT]*x+a2[fT]*y),en,iabs(Q)+tP,live,amb);if(!live)continue;}}
         if(amb&live){live&=~settle(c,e,x,y,a3,a4,&tri.x3[j],&tri.x4[j],amb&live,lo);if(!live)continue;}
         lo.cnt+=__builtin_popcount(live);if(P.list||hp){int n[2]={x,y};emitLanes(c,e,n,a3,a4,&tri.x3[j],&tri.x4[j],live,lo,hp);} } } } }
+  // ================ proved margins (switch CJ_PROVED; the writing step, 2026-12-25; proof: supplement, Section S1, "Proved margins")
+  // (1) Pair sum Q and number of pairs P of a box: every term is a multiple of 1/8 and below 2^50, so these doubles carry no rounding error, and the margin is zero.
+  // (2) Omega and the entropy over squared mismatch: every path from a stored number to a bound has at most 50 roundings of relative size 2^-53. The error is therefore below 51*2^-53 < 6e-15 times
+  //     the same expression with every term replaced by its absolute value (mag). The margin is 1e-12 mag, more than 170 times as much.
+  // The struct holds the numbers of one step for 16 child boxes; the real type is a template only for the test, which computes the same bounds with more digits.
+#ifdef CJ_MUTANT
+#define CJ_RA 0
+#else
+#define CJ_RA ra
+#endif
+  static constexpr f64 PMG=1e-12;
+  template<class T_>struct Bd{T_ lw[16],hw[16],tl[16],th[16],up[16],um[16],lp[16],lm[16];f64 mag[16];}; // Q in [lw,hw]; tolerance times P in [tl,th]; F+ <= up, F- <= um, F+ >= lp, F- >= lm, F+- = K T S -+ Q without the tolerance
+  template<class T_>void boxBounds(const PC&x,const Lv&y,const int*l,const SL&z,bool om,u32 okc,T_ K,const vector<T_>&ph,const vector<T_>&dp_,T_ ke,Bd<T_>&b)const{
+    static const int I2[6]={0,0,0,1,1,2},J2[6]={1,2,3,2,3,3};const OC&c=*x.c;const int*hs=y.hs,*w=y.w;const i32*M=x.iM;T_ X[4][16],G[4][16],Q[16],d[16],r[4],ra=0,rb=0;
+    for(int i=0;i<4;i++){r[i]=(T_)w[i]/2;for(int v=0;v<16;v++){X[i][v]=(T_)(l[i]+((v>>i&1)?hs[i]:0))+r[i];G[i][v]=(T_)x.ic[i]-(T_)(2.0*x.id_[i])*X[i][v];}const T_ e=(T_)x.id_[i]*r[i]*r[i];if(e>0)ra+=e;else rb-=e;}
+    for(int k=0;k<6;k++)if(M[k]){const int i=I2[k],j=J2[k];const T_ m=M[k],e=(m<0?-m:m)*r[i]*r[j];ra+=e;rb+=e;for(int v=0;v<16;v++){G[i][v]+=m*X[j][v];G[j][v]+=m*X[i][v];}}
+    for(int v=0;v<16;v++){Q[v]=x.iq0;d[v]=0;}for(int i=0;i<4;i++){const T_ h=x.ic[i];for(int v=0;v<16;v++)Q[v]+=X[i][v]*(G[i][v]+h)/2;if(w[i])for(int v=0;v<16;v++)d[v]+=(G[i][v]<0?-G[i][v]:G[i][v])*r[i];}
+    for(int v=0;v<16;v++){b.lw[v]=Q[v]-d[v]-(CJ_RA);b.hw[v]=Q[v]+d[v]+rb;b.tl[v]=b.th[v]=0;}
+    if(q.tol){const T_ t=q.tol,C0=fixedSq(c.o),n2=(T_)q.N*q.N;T_ r1=0,r2=0;for(int i=0;i<4;i++){r1+=r[i];r2+=r[i]*r[i];}for(int v=0;v<16;v++){T_ np=c.Np,C=C0,e=0;for(int i=0;i<4;i++){np-=X[i][v];C+=X[i][v]*X[i][v];}C+=np*np;for(int i=0;i<4;i++)if(w[i]){const T_ g=np-X[i][v];e+=(g<0?-g:g)*r[i];}
+        const T_ P0=(n2-C)/2,hi=P0+e;T_ lo=P0-e-(r2+r1*r1)/2;if(lo<0)lo=0;b.tl[v]=t>0?t*lo:t*hi;b.th[v]=t>0?t*hi:t*lo;}}
+    if(!om)return;
+    // K T S -+ Q in centred form for the lanes in which every amount of the box is at least one
+    const i32*aT=x.a[fT];T_ t1=0,tc=(T_)z.T;for(int i=0;i<4;i++){const T_ a=aT[i];t1+=(a<0?-a:a)*r[i];tc+=a*r[i];}const T_ kq=(T_)5.0e7/(T_)q.N;T_ sw=0;for(int i=0;i<4;i++)sw+=r[i];const int S0=l[0]+l[1]+l[2]+l[3],w0=w[0]+w[1]+w[2]+w[3];
+    for(int v=0;v<16;v++){ if(!(okc>>v&1)){b.up[v]=b.um[v]=(T_)INFV;b.lp[v]=b.lm[v]=-(T_)INFV;b.mag[v]=0;continue;}
+      int g_=S0;for(int i=0;i<4;i++)g_+=(v>>i&1)*hs[i];const int nh=c.Np-g_,nl=nh-w0,k2=2*nh-w0; // balance amount: from nl to nh, twice its centre is k2
+      const T_ Tc=tc+(T_)y.off[fT][v],KT=K*Tc,dn_=dp_[k2];T_ Sc=ke+ph[k2],R=sw*sw/(T_)nl,D_=0,mD=0,dgp=0,dgm=0,mg=0,gS[4];int li[4];
+      for(int i=0;i<4;i++){gS[i]=0;li[i]=l[i]+((v>>i&1)?hs[i]:0);if(x.e[i]<0)continue;const int k=2*li[i]+w[i];Sc+=ph[k];if(w[i]){gS[i]=dp_[k]-dn_;D_+=(gS[i]<0?-gS[i]:gS[i])*r[i];mD+=(T_)(aphiD[k]+aphiD[k2])*r[i];R+=r[i]*r[i]/(T_)li[i];}}
+      R*=kq;const T_ KS=K*Sc,W0=KT*Sc;for(int i=0;i<4;i++)if(w[i]){const T_ a=aT[i],gu=KT*gS[i]+KS*a,u=gu-G[i][v],m=gu+G[i][v];dgp+=(u<0?-u:u)*r[i];dgm+=(m<0?-m:m)*r[i];mg+=(KS*(a<0?-a:a)+(G[i][v]<0?-G[i][v]:G[i][v]))*r[i];}
+      const T_ r1=K*t1*(D_+R),r2=KT*R,aQ=Q[v]<0?-Q[v]:Q[v],aT_=b.tl[v]<0?-b.tl[v]:b.tl[v],aH=b.th[v]<0?-b.th[v]:b.th[v];
+      b.up[v]=W0-Q[v]+dgp+r1+ra;b.um[v]=W0+Q[v]+dgm+r1+rb;b.lp[v]=W0-Q[v]-dgp-r1-r2-rb;b.lm[v]=W0+Q[v]-dgm-r1-r2-ra;b.mag[v]=(f64)(W0+aQ+KT*mD+mg+K*t1*(mD+R)+r2+ra+rb+aT_+aH); } }
+  void provedPair(const PC&x,const Lv&y,const int*l,const SL&z,bool uP,bool uO,u32 okc,const i32*eM,const i32*em,u32&dead,u32*um,u32&U)const{ Bd<f64>b;boxBounds<f64>(x,y,l,z,uO,okc&~dead,q.omK,phiD,dphiD,x.c->keD,b);
+#ifdef CJ_ERR
+    errTest(x,y,l,z,uO,okc&~dead,b);
+#endif
+    if(uP){u32 u=0;for(int v=0;v<16;v++){dead|=(u32)(b.lw[v]+b.tl[v]>q.qHi||b.hw[v]-b.tl[v]<q.qLo)<<v;u|=(u32)!(b.hw[v]+b.th[v]<=q.qHi&&b.lw[v]-b.th[v]>=q.qLo)<<v;}um[bP()]=u;U|=u;}
+    if(uO){const i32*o=y.off[fT];u32 u=0;for(int v=0;v<16;v++)if(!(dead>>v&1)){const f64 B=(f64)z.T+o[v],Th=B+(f64)y.wh[fT],Tl=B+(f64)y.wl[fT],A=((b.lw[v]<=0&&b.hw[v]>=0)?0:min(fabs(b.lw[v]),fabs(b.hw[v])))+b.tl[v],Z=max(fabs(b.lw[v]),fabs(b.hw[v]))+b.th[v],mu=PMG*b.mag[v]; // the first test uses the range of the whole table of entropies
+        if(Th*((f64)eM[v]+q.dE)*q.omK*(1+PMG)<A||b.up[v]-b.tl[v]<-mu||b.um[v]-b.tl[v]<-mu)dead|=1u<<v;
+        else if(!(b.lp[v]-b.th[v]>mu&&b.lm[v]-b.th[v]>mu)&&!(Tl>0&&Tl*((f64)em[v]-q.dE)*q.omK*(1-PMG)>=Z))u|=1u<<v;}um[bO()]=u;U|=u;} }
+  // V <= K S^2 S_e and >= in doubles: the entropy replaced by its range, and the centred form of the whole expression where every amount of the box is at least one (Section S2.2)
+  template<class T_>struct Rb{T_ lo[16],hi[16];f64 mag[16];};
+  template<class T_>void ratioForm(const PC&x,const Lv&y,const SL&z,int v,T_ k,int j,T_&lo,T_&hi,T_&mag)const{ // V - k S^2 on child box j
+    const i32*a1=x.a[F_+2*v];const T_ Y=(T_)x.c->Yv[v],s=(T_)(z.s1[v]+y.vc1[v])+(T_)y.off[F_+2*v][j],A=(T_)q.N*((T_)(z.s2[v]+y.vc2[v])+(T_)y.off2[v][j]),g=s+Y;T_ d=0,m=0,Z=0;const T_ as=s<0?-s:s;
+    for(int i=0;i<4;i++)if(y.r[i]!=0){const T_ a=a1[i],r=(T_)y.r[i],aa=a<0?-a:a,h=(T_)q.N*a-2*s-2*k*g;d+=(h<0?-h:h)*aa*r;m+=((T_)q.N*aa+2*as+2*k*g)*aa*r;Z+=aa*r;}
+    const T_ T=k*g*g;lo=A-s*s-T-d-(1+k)*Z*Z;hi=A-s*s-T+d;mag=A+s*s+T+m+(1+k)*Z*Z; }
+  template<class T_>void ratioCentre(const PC&x,const Lv&y,const int*l,const SL&z,int v,T_ K,const vector<T_>&ph,const vector<T_>&dp_,T_ ke,int j,T_&lo,T_&hi,T_&mag)const{ // V - K S^2 S_e on child box j
+    const OC&c=*x.c;const int*hs=y.hs,*w=y.w;const i32*a1=x.a[F_+2*v];const T_ Y=(T_)c.Yv[v],s=(T_)(z.s1[v]+y.vc1[v])+(T_)y.off[F_+2*v][j],A=(T_)q.N*((T_)(z.s2[v]+y.vc2[v])+(T_)y.off2[v][j]),g=s+Y,as=s<0?-s:s;
+    int g_=0,w0=0;T_ sw=0;for(int i=0;i<4;i++){g_+=l[i]+(j>>i&1)*hs[i];w0+=w[i];sw+=(T_)w[i]/2;}const int nh=c.Np-g_,nl=nh-w0,k2=2*nh-w0;const T_ dn_=dp_[k2],G2=K*g*g;T_ Sc=ke+ph[k2],R=sw*sw/(T_)nl,D_=0,mD=0,Z=0,d=0,m=0,gS[4];
+    for(int i=0;i<4;i++){gS[i]=0;if(x.e[i]<0)continue;const int li=l[i]+(j>>i&1)*hs[i],k=2*li+w[i];const T_ r=(T_)w[i]/2;Sc+=ph[k];if(w[i]){gS[i]=dp_[k]-dn_;D_+=(gS[i]<0?-gS[i]:gS[i])*r;mD+=(T_)(aphiD[k]+aphiD[k2])*r;R+=r*r/(T_)li;Z+=(T_)(a1[i]<0?-(f64)a1[i]:(f64)a1[i])*r;}}
+    R*=(T_)5.0e7/(T_)q.N;const T_ KE=K*Sc;for(int i=0;i<4;i++)if(w[i]){const T_ a=a1[i],aa=a<0?-a:a,r=(T_)w[i]/2,h=a*((T_)q.N*a-2*s)-G2*gS[i]-2*a*KE*g;d+=(h<0?-h:h)*r;m+=(aa*((T_)q.N*aa+2*as)+G2*(T_)(aphiD[2*(l[i]+(j>>i&1)*hs[i])+w[i]]+aphiD[k2])+2*aa*KE*g)*r;}
+    const T_ T=KE*g*g,gz=g+Z,P1=K*D_*Z*(2*g+Z),Rm=K*R*gz*gz;lo=A-s*s-T-d-Z*Z*(1+KE)-P1;hi=A-s*s-T+d+P1+Rm;mag=A+s*s+T+m+Z*Z*(1+KE)+K*mD*Z*(2*g+Z)+Rm; }
+  void provedRatio(const PC&x,const Lv&y,const int*l,const SL&z,int v,u32 okc,const i32*eM,const i32*em,u32&dead,u32&um,u32&U)const{ const Var&w=q.var[v];u32 u=0;
+    for(int h=0;h<2;h++){const f64 K=h?w.klo:w.khi;if(h?K<=-INFV:K>=INFV)continue;for(int j=0;j<16;j++){ if(dead>>j&1)continue;f64 lo1,hi1,m1,lo2,hi2,m2;ratioForm<f64>(x,y,z,v,K*((f64)eM[j]+q.dE),j,lo1,hi1,m1);ratioForm<f64>(x,y,z,v,K*max(0.0,(f64)em[j]-q.dE),j,lo2,hi2,m2); // V - k S^2 falls with k
+        bool D_=h?hi2<-PMG*m2:lo1>PMG*m1,A_=h?lo1>PMG*m1:hi2<-PMG*m2;
+        if(okc>>j&1){f64 lo,hi,m;ratioCentre<f64>(x,y,l,z,v,K,phiD,dphiD,x.c->keD,j,lo,hi,m);D_|=h?hi<-PMG*m:lo>PMG*m;A_|=h?lo>PMG*m:hi<-PMG*m;
+#ifdef CJ_ERR
+          {__float128 a,b_,c_;ratioCentre<__float128>(x,y,l,z,v,h?w.kloQ:w.khiQ,phiQ,dphiQ,keQ(*x.c),j,a,b_,c_);note((f64)(a-lo),m,2);note((f64)(b_-hi),m,2);}
+#endif
+        }
+        if(D_)dead|=1u<<j;if(!A_)u|=1u<<j;} }
+    um=u;U|=u; }
+#ifdef CJ_ERR
+  // test build: the same bounds with 33 digits from the same stored numbers; errR: largest |difference| / margin of (0) the pair sum, where the difference has to be zero, (1) Omega, (2) the entropy over squared mismatch
+  mutable f64 errR[3]={0,0,0};mutable i64 errN[3]={0,0,0};vector<__float128>phiQ,dphiQ;
+  void note(f64 e,f64 m,int k)const{const f64 r=k?fabs(e)/(PMG*m):fabs(e);
+    #pragma omp critical(cj_err)
+    {errN[k]++;if(!(r<=errR[k]))errR[k]=r;} }
+  static __float128 keQ_(const Query&q,const Outer&o){__float128 z=0;for(int k=0;k<o.nf;k++){const __float128 x=(__float128)o.nc[k]/q.N;z+=-x*logq(x)*1e8Q;}return z;} __float128 keQ(const OC&c)const{return keQ_(q,c.o);}
+  void errTest(const PC&x,const Lv&y,const int*l,const SL&z,bool uO,u32 okc,const Bd<f64>&b)const{ static thread_local mt19937 g(5);if(g()%7)return;Bd<__float128>c;boxBounds<__float128>(x,y,l,z,uO,okc,q.omKQ,phiQ,dphiQ,keQ(*x.c),c);
+    for(int v=0;v<16;v++){note((f64)(c.lw[v]-b.lw[v]),1,0);note((f64)(c.hw[v]-b.hw[v]),1,0);note((f64)(c.tl[v]-b.tl[v]),1,0);note((f64)(c.th[v]-b.th[v]),1,0);if(uO&&(okc>>v&1)){note((f64)(c.up[v]-b.up[v]),b.mag[v],1);note((f64)(c.um[v]-b.um[v]),b.mag[v],1);note((f64)(c.lp[v]-b.lp[v]),b.mag[v],1);note((f64)(c.lm[v]-b.lm[v]),b.mag[v],1);}} }
+#endif
 #ifdef CJ_COUNT
   mutable f64 cOpen[3]={0,0,0},cWhole[3]={0,0,0},cDrop[8]={0},cFull[8]={0},cTest[8]={0}; // alloys left open and counted whole per cell level; per box side (index log2): dropped, counted whole, tested one by one
   f64 boxValid(const int*l,const int*s,int Np)const{ int T=Np-q.nmin-l[0]-l[1]-l[2]-l[3];if(T<0)return 0;f64 d[65]={1};int top=0;for(int i=0;i<4;i++){f64 e[65]={0};for(int a=0;a<=top;a++)for(int b=0;b<s[i];b++)e[a+b]+=d[a];top+=s[i]-1;memcpy(d,e,sizeof d);}f64 r=0;for(int a=0;a<=min(T,top);a++)r+=d[a];return r; }
@@ -279,10 +372,11 @@ struct Engine{
         sC=Sc;sD=d;sR=rho;alignas(64) f32 hi_[16],lo_[16];stf(hi_,Sc+d+F(200.f));stf(lo_,Sc-d-rho-F(200.f)); // 200 units of 1e-8 cover the rounding of the float sums
         for(int v=0;v<16;v++)if(okc>>v&1){if(hi_[v]<(f32)eM[v])eM[v]=(i32)hi_[v]+1;if(lo_[v]>(f32)em[v])em[v]=(i32)lo_[v]-1;}a=ldi(eM);b=ldi(em); }
       if(uE){dead|=lt(a,I(q.entOut));u32 u=lt(b,I(q.entIn));um[bE()]=u;U|=u;amb|=u;} if(dead==0xFFFF){CJ_CHECK(dead,0);return;} }
-    if(uL)for(int v=0;v<V;v++)if(q.var[v].rel==2&&(und>>bV(v)&1)){ ratioRule(x,y,z,v,leaf,okc,eM,em,gS,sC,sD,sR,c,dead,um[bV(v)],U);amb|=um[bV(v)]; if(dead==0xFFFF){CJ_CHECK(dead,0);return;} }
+    if(uL)for(int v=0;v<V;v++)if(q.var[v].rel==2&&(und>>bV(v)&1)){ if(P.proved&&!leaf){provedRatio(x,y,l,z,v,okc,eM,em,dead,um[bV(v)],U);if(dead==0xFFFF){CJ_CHECK(dead,0);return;}continue;} ratioRule(x,y,z,v,leaf,okc,eM,em,gS,sC,sD,sR,c,dead,um[bV(v)],U);amb|=um[bV(v)]; if(dead==0xFFFF){CJ_CHECK(dead,0);return;} }
     if(uP||uO){
       if(leaf){ I16 X[4];for(int i=0;i<4;i++)X[i]=I(l[i])+bit16(i,hs[i]);const i32*M=x.iM;I16 Q=X[0]*(I(x.ic[0])-I(x.id_[0])*X[0]+I(M[0])*X[1]+I(M[1])*X[2]+I(M[2])*X[3])+X[1]*(I(x.ic[1])-I(x.id_[1])*X[1]+I(M[3])*X[2]+I(M[4])*X[3])+X[2]*(I(x.ic[2])-I(x.id_[2])*X[2]+I(M[5])*X[3])+X[3]*(I(x.ic[3])-I(x.id_[3])*X[3])+I(x.iq0);
         I16 tP=I(0);if(q.tol){const I16 np=I(c.Np)-X[0]-X[1]-X[2]-X[3];tP=tolP(X[0]*X[0]+X[1]*X[1]+X[2]*X[2]+X[3]*X[3]+np*np+I(fixedSq(c.o)));}if(uP)dead|=gt(Q+tP,I(cl(floor(q.qHi))))|lt(Q-tP,I(cl(ceil(q.qLo))));if(uO){const D16 k=(tod(ldi(y.off[fT]))+D((f64)z.T))*D(q.omK),r=tod(iabs(Q)+tP);dead|=lt(k*(tod(ldi(eM))+D(q.dE)),r);amb|=~ge(k*(tod(ldi(eM))-D(q.dE)),r)&0xFFFF;} }
+      else if(P.proved){provedPair(x,y,l,z,uP,uO,okc,eM,em,dead,um,U);}
       else{ f32 X[4],g[4];for(int i=0;i<4;i++)X[i]=l[i]+y.r[i];const f32*M=x.hM,*D_=x.hd,*H=x.hc;g[0]=H[0]-2*D_[0]*X[0]+M[0]*X[1]+M[1]*X[2]+M[2]*X[3];g[1]=H[1]-2*D_[1]*X[1]+M[0]*X[0]+M[3]*X[2]+M[4]*X[3];g[2]=H[2]-2*D_[2]*X[2]+M[1]*X[0]+M[3]*X[1]+M[5]*X[3];g[3]=H[3]-2*D_[3]*X[3]+M[2]*X[0]+M[4]*X[1]+M[5]*X[2];
         F16 Q=F(x.hq0),d=F(0);f32 sc=0;for(int i=0;i<4;i++){F16 gi=F(g[i])+ldf(y.G[i]);Q=Q+F(0.5f)*(F(X[i])+ldf(y.X[i]))*(gi+F(H[i]));if(w[i])d=d+fabs16(gi)*F(y.r[i]);sc+=(l[i]+2*hs[i]+1)*(fabsf(H[i])+hMag);}const f32 mg=6e-7f*sc+1.0f;F16 lw=Q-d-F(y.ra+mg),hw=Q+d+F(y.rb+mg);
         if(P.plain){F16 a_[4],b_[4];lw=hw=F(x.hq0);for(int i=0;i<4;i++){a_[i]=F((f32)l[i])+ldf(y.X[i]);b_[i]=a_[i]+F((f32)w[i]);const F16 hc=F(H[i]),hd=F(D_[i]);if(H[i]>=0){lw=lw+hc*a_[i];hw=hw+hc*b_[i];}else{lw=lw+hc*b_[i];hw=hw+hc*a_[i];}if(D_[i]>=0){lw=lw-hd*b_[i]*b_[i];hw=hw-hd*a_[i]*a_[i];}else{lw=lw-hd*a_[i]*a_[i];hw=hw-hd*b_[i]*b_[i];}}int kk=0;for(int i=0;i<4;i++)for(int j=i+1;j<4;j++){const f32 m_=M[kk++];const F16 mm_=F(m_);if(m_>=0){lw=lw+mm_*a_[i]*a_[j];hw=hw+mm_*b_[i]*b_[j];}else{lw=lw+mm_*b_[i]*b_[j];hw=hw+mm_*a_[i]*a_[j];}}lw=lw-F(4*mg);hw=hw+F(4*mg);}
@@ -389,6 +483,9 @@ struct Engine{
   void fin(Result&r,const Loc&t,Heap*H,f64 t0,f64 c0)const{r.count=t.cnt;r.hash=t.hash;r.library=q.library();r.st["super_tests"]=t.stt;r.st["group_tests"]=t.gt;r.st["tile_tests"]=t.pt;r.st["tile_pairs_open"]=t.ts;r.st["box_steps"]=t.boxes;r.st["candidates_evaluated"]=t.cand;r.st["counted_in_blocks"]=t.full;r.items=t.items;r.st["kernel_boxes"]=t.k4;if(q.needE()||anyD){r.st["log_settled"]=t.rx;if(t.rx&&t.gap<1e9)r.st["log_closest"]=t.gap;}if(H){r.top=H->h;sort(r.top.begin(),r.top.end());}
 #ifdef CJ_COUNT
     for(int i=0;i<3;i++){r.st["open_level_"+to_string(i)]=cOpen[i];}for(int i=0;i<7;i++){r.st["dropped_side_"+to_string(1<<i)]=cDrop[i];r.st["whole_side_"+to_string(1<<i)]=cFull[i];r.st["tested_side_"+to_string(1<<i)]=cTest[i];}
+#endif
+#ifdef CJ_ERR
+    r.st["err_pair"]=errR[0];r.st["err_omega"]=errR[1];r.st["err_lambda"]=errR[2];r.st["err_pair_n"]=errN[0];r.st["err_omega_n"]=errN[1];r.st["err_lambda_n"]=errN[2];
 #endif
 #ifdef CJ_AUDIT
     r.st["audited_boxes"]=aBox;r.st["audited_candidates"]=aCand;r.st["audit_errors"]=aBad;

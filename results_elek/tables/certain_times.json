@@ -1,0 +1,72 @@
+{
+ "source": "study/results/S3_counts/result.json",
+ "what": "designer's query on the main library, seconds for the nominal table and for the tables within an error, one session, one run each",
+ "rows": [
+  {
+   "tables": null,
+   "answers": 2740276679,
+   "wall_s": 4.21687,
+   "cpu_s": 32.67275
+  },
+  {
+   "tables": [
+    "all",
+    1,
+    2
+   ],
+   "answers": 1958643560,
+   "wall_s": 4.02383,
+   "cpu_s": 27.85219
+  },
+  {
+   "tables": [
+    "some",
+    1,
+    2
+   ],
+   "answers": 3689365430,
+   "wall_s": 5.03903,
+   "cpu_s": 39.42721
+  },
+  {
+   "tables": [
+    "all",
+    2,
+    5
+   ],
+   "answers": 1324771135,
+   "wall_s": 2.92273,
+   "cpu_s": 23.01541
+  },
+  {
+   "tables": [
+    "some",
+    2,
+    5
+   ],
+   "answers": 4789807216,
+   "wall_s": 6.20371,
+   "cpu_s": 45.03911
+  },
+  {
+   "tables": [
+    "all",
+    6,
+    5
+   ],
+   "answers": 132320991,
+   "wall_s": 1.23227,
+   "cpu_s": 8.97925
+  },
+  {
+   "tables": [
+    "some",
+    6,
+    5
+   ],
+   "answers": 7430979685,
+   "wall_s": 7.59648,
+   "cpu_s": 59.75581
+  }
+ ]
+}

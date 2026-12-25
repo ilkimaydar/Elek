@@ -2,7 +2,11 @@ test,number,of,alloys,wrong
 All methods against a complete listing,549,random queries,,0
 "A limit close to an alloy, against 50 digits",275,queries,,0
 "A limit that needs more than 32 bits, against whole numbers",332,queries,,0
-"Boxes dropped or counted, opened and listed",248201,boxes,869567960,0
+"Boxes dropped or counted, every alloy listed",248201,boxes,869567960,0
 Recount by an independent program,5,queries,12324670512,0
 Recount of the designer's query on the main library,1,query,234645349025,0
 Closed form of Theorem 1 against random tables,10996050,tables,219921,0
+"Queries on the main library with proved margins, against the timed program",21,queries,,0
+"Boxes with proved margins, a limit planted on an alloy",381769,boxes,7050946432,0
+"Certain alloys of the main library, by a second independent program",9,counts,829633854680,0
+"Counts behind the figure on two tables of radii, by a third independent program",156,counts,53867048235,0

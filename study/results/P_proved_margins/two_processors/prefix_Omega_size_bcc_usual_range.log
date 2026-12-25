@@ -1,0 +1,5 @@
+{"mode":"kprefix","E":40,"m":5,"N":100,"g":0,"threads":2,"library":364142285208,"count":17626750071,"hash":"0000000000000000","wall":454.69972,"wall_build":0.00034,"cpu":231.95758,"box_steps":0,"candidates_evaluated":309740485589,"counted_in_blocks":0,"group_tests":0,"kernel_boxes":0,"left_rows":537399846,"log_closest":3.503277859863776e-11,"log_settled":439,"sets":658008,"super_tests":0,"tile_pairs_open":653025,"tile_tests":0}
+
+real	7m34.716s
+user	3m51.802s
+sys	0m0.167s

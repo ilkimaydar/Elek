@@ -4,7 +4,7 @@
 #include "enumr.hpp"
 #include "rival.hpp"
 int main(int c,char**v){ using namespace cj; if(c<3){fprintf(stderr,"usage: cj <ours|sets|join|boxes|kprefix|kscan|prefix|enum|kdjoin|oracle> query.txt [threads=2] [g=8] [list=0] [plain_bounds=0]\n");return 1;}
-  string mode=v[1];Query q=Query::read(v[2]);Params P;if(c>3)P.threads=atoi(v[3]);if(c>4)P.g=atoi(v[4]);if(c>5)P.list=atoi(v[5]);if(c>6)P.plain=atoi(v[6]);if(getenv("CJ_NOKERNEL"))P.kernel=false;if(getenv("CJ_PRINT"))P.print=atoi(getenv("CJ_PRINT"));Result r;
+  string mode=v[1];Query q=Query::read(v[2]);Params P;if(c>3)P.threads=atoi(v[3]);if(c>4)P.g=atoi(v[4]);if(c>5)P.list=atoi(v[5]);if(c>6)P.plain=atoi(v[6]);if(getenv("CJ_NOKERNEL"))P.kernel=false;if(getenv("CJ_PROVED"))P.proved=atoi(getenv("CJ_PROVED"));if(getenv("CJ_PRINT"))P.print=atoi(getenv("CJ_PRINT"));Result r;
   if(mode=="oracle")r=oracle(q);else if(mode=="join")r=Engine(q,P).join();
   // ours: whole element sets through the kernel where a set is small, cells of partial alloys and boxes otherwise; side of the cells from the grid unless it is given
   else if(mode=="ours"){if(c<=4||P.g<=0)P.g=q.m>5?8:(q.N<=25?4:(q.N<=60?8:16));const bool small=Engine(q,P).subPoints()<=P.setPts;r=small?Engine(q,P).sets(0):Engine(q,P).join();}else if(mode=="boxes")r=Engine(q,P).boxes();else if(mode=="sets"||mode=="kprefix"||mode=="kscan"){if(getenv("CJ_SETPTS"))P.setPts=atof(getenv("CJ_SETPTS"));r=Engine(q,P).sets(mode=="sets"?0:(mode=="kprefix"?1:2));}else if(mode=="kdjoin")r=Engine(q,P).rangeJoin();else if(mode=="prefix")r=Enumerator(q,P.threads,true,P.list).run();else if(mode=="enum")r=Enumerator(q,P.threads,false,P.list).run();

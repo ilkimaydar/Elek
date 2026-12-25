@@ -37,6 +37,8 @@
     "field": "question",
     "head": "Query",
     "rename": {
+     "Six limits of the designer": "Designer's six limits",
+     "Narrow refractory window": "Narrow window",
      "Omega, size": "Ω, size",
      "Omega, size, fcc": "Ω, size, fcc",
      "Omega, size, bcc": "Ω, size, bcc"
@@ -61,6 +63,7 @@
     "field": "question",
     "head": "Query",
     "rename": {
+     "Six limits of the designer": "Designer's six limits",
      "Narrow refractory window": "Narrow window",
      "Omega, size": "Ω, size",
      "Omega, size, fcc": "Ω, size, fcc",
@@ -166,6 +169,8 @@
    }
   ],
   "rename": {
+   "Six limits of the designer": "Designer's six limits",
+   "Narrow refractory window": "Narrow window",
    "Omega, size": "Ω, size",
    "Omega, size, fcc": "Ω, size, fcc",
    "Omega, size, bcc": "Ω, size, bcc",
@@ -240,6 +245,8 @@
    }
   ],
   "rename": {
+   "Six limits of the designer": "Designer's six limits",
+   "Narrow refractory window": "Narrow window",
    "Omega, size": "Ω, size",
    "Omega, size, fcc": "Ω, size, fcc",
    "Omega, size, bcc": "Ω, size, bcc",
@@ -265,6 +272,8 @@
     "field": "question",
     "head": "Query",
     "rename": {
+     "Six limits of the designer": "Designer's six limits",
+     "Narrow refractory window": "Narrow window",
      "Omega, size": "Ω, size",
      "Omega, size, fcc": "Ω, size, fcc",
      "Omega, size, bcc": "Ω, size, bcc"
@@ -399,6 +408,8 @@
     "field": "question",
     "head": "Query",
     "rename": {
+     "Six limits of the designer": "Designer's six limits",
+     "Narrow refractory window": "Narrow window",
      "Omega, size": "Ω, size",
      "Omega, size, fcc": "Ω, size, fcc",
      "Omega, size, bcc": "Ω, size, bcc"
@@ -558,6 +569,8 @@
     "field": "question",
     "head": "Query",
     "rename": {
+     "Six limits of the designer": "Designer's six limits",
+     "Narrow refractory window": "Narrow window",
      "Omega, size": "Ω, size",
      "Omega, size, fcc": "Ω, size, fcc",
      "Omega, size, bcc": "Ω, size, bcc"

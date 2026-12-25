@@ -1,0 +1,238 @@
+{
+ "source": "study/results/P_proved_margins",
+ "plan": "study/plans/PLAN_P.md",
+ "cpu": [
+  "AMD EPYC 7B12"
+ ],
+ "seconds": 3111.0,
+ "skipped": [],
+ "queries_of_table_3": 21,
+ "queries_of_table_3_wanted": 21,
+ "missing": [],
+ "tables_repeated": 12,
+ "other_queries": 106,
+ "other_libraries": [
+  "F4",
+  "G100",
+  "G100R",
+  "M100",
+  "M100R"
+ ],
+ "tests": {
+  "cases": 190,
+  "counts": 727,
+  "boxes": 381769,
+  "alloys": 7050946432,
+  "wrong": 0,
+  "largest_error_over_margin": 0.0004186185864099706,
+  "mutant_cases": 29,
+  "mutant_found": 19
+ },
+ "recount": {
+  "queries": [
+   "running question",
+   "light fcc",
+   "narrow refractory",
+   "light bcc"
+  ],
+  "computed": 829633854680,
+  "rows": [
+   {
+    "query": "running question",
+    "kind": "nominal",
+    "eps_pm": 0,
+    "eta_kJ": 0,
+    "answers": 2740276679,
+    "answers_shift_not_rounded": 2740276679,
+    "share": 1.0,
+    "share_shift_not_rounded": 1.0,
+    "compared": true
+   },
+   {
+    "query": "running question",
+    "kind": "all",
+    "eps_pm": 1,
+    "eta_kJ": 2,
+    "answers": 1958643560,
+    "answers_shift_not_rounded": 1961135961,
+    "share": 0.7147612410856123,
+    "share_shift_not_rounded": 0.7156707846434218,
+    "compared": true
+   },
+   {
+    "query": "running question",
+    "kind": "all",
+    "eps_pm": 2,
+    "eta_kJ": 5,
+    "answers": 1324771135,
+    "answers_shift_not_rounded": 1328323335,
+    "share": 0.4834442978522316,
+    "share_shift_not_rounded": 0.4847405903132163,
+    "compared": true
+   },
+   {
+    "query": "running question",
+    "kind": "all",
+    "eps_pm": 6,
+    "eta_kJ": 5,
+    "answers": 132320991,
+    "answers_shift_not_rounded": 133819725,
+    "share": 0.04828745652365565,
+    "share_shift_not_rounded": 0.048834384507784226,
+    "compared": true
+   },
+   {
+    "query": "light fcc",
+    "kind": "nominal",
+    "eps_pm": 0,
+    "eta_kJ": 0,
+    "answers": 225602683,
+    "answers_shift_not_rounded": 225602683,
+    "share": 1.0,
+    "share_shift_not_rounded": 1.0,
+    "compared": true
+   },
+   {
+    "query": "light fcc",
+    "kind": "all",
+    "eps_pm": 1,
+    "eta_kJ": 2,
+    "answers": 113777397,
+    "answers_shift_not_rounded": 114002807,
+    "share": 0.5043264356922563,
+    "share_shift_not_rounded": 0.5053255816111016,
+    "compared": true
+   },
+   {
+    "query": "light fcc",
+    "kind": "all",
+    "eps_pm": 2,
+    "eta_kJ": 5,
+    "answers": 17195396,
+    "answers_shift_not_rounded": 17296571,
+    "share": 0.07621982048857105,
+    "share_shift_not_rounded": 0.07666828589977363,
+    "compared": true
+   },
+   {
+    "query": "light fcc",
+    "kind": "all",
+    "eps_pm": 6,
+    "eta_kJ": 5,
+    "answers": 410883,
+    "answers_shift_not_rounded": 416385,
+    "share": 0.0018212682337647554,
+    "share_shift_not_rounded": 0.0018456562415970913,
+    "compared": false
+   },
+   {
+    "query": "narrow refractory",
+    "kind": "nominal",
+    "eps_pm": 0,
+    "eta_kJ": 0,
+    "answers": 931230,
+    "answers_shift_not_rounded": 931230,
+    "share": 1.0,
+    "share_shift_not_rounded": 1.0,
+    "compared": true
+   },
+   {
+    "query": "narrow refractory",
+    "kind": "all",
+    "eps_pm": 1,
+    "eta_kJ": 2,
+    "answers": 165334,
+    "answers_shift_not_rounded": 167447,
+    "share": 0.17754367879041696,
+    "share_shift_not_rounded": 0.17981272081011135,
+    "compared": true
+   },
+   {
+    "query": "narrow refractory",
+    "kind": "all",
+    "eps_pm": 2,
+    "eta_kJ": 5,
+    "answers": 0,
+    "answers_shift_not_rounded": 0,
+    "share": 0.0,
+    "share_shift_not_rounded": 0.0,
+    "compared": true
+   },
+   {
+    "query": "narrow refractory",
+    "kind": "all",
+    "eps_pm": 6,
+    "eta_kJ": 5,
+    "answers": 0,
+    "answers_shift_not_rounded": 0,
+    "share": 0.0,
+    "share_shift_not_rounded": 0.0,
+    "compared": false
+   },
+   {
+    "query": "light bcc",
+    "kind": "nominal",
+    "eps_pm": 0,
+    "eta_kJ": 0,
+    "answers": 192772842,
+    "answers_shift_not_rounded": 192772842,
+    "share": 1.0,
+    "share_shift_not_rounded": 1.0,
+    "compared": true
+   },
+   {
+    "query": "light bcc",
+    "kind": "all",
+    "eps_pm": 1,
+    "eta_kJ": 2,
+    "answers": 94316923,
+    "answers_shift_not_rounded": 94485291,
+    "share": 0.4892645770092449,
+    "share_shift_not_rounded": 0.49013797804568343,
+    "compared": true
+   },
+   {
+    "query": "light bcc",
+    "kind": "all",
+    "eps_pm": 2,
+    "eta_kJ": 5,
+    "answers": 25485095,
+    "answers_shift_not_rounded": 25584271,
+    "share": 0.13220272490457965,
+    "share_shift_not_rounded": 0.13271719571369914,
+    "compared": true
+   },
+   {
+    "query": "light bcc",
+    "kind": "all",
+    "eps_pm": 6,
+    "eta_kJ": 5,
+    "answers": 159682,
+    "answers_shift_not_rounded": 162634,
+    "share": 0.0008283428222736894,
+    "share_shift_not_rounded": 0.0008436561826483836,
+    "compared": false
+   }
+  ],
+  "equal": 13
+ },
+ "scan": [
+  {
+   "library": "B100",
+   "question": "omega rule",
+   "answers": 403589254775
+  }
+ ],
+ "prefix_bcc_usual": {
+  "answers": 17626750071,
+  "library": 364142285208,
+  "equal": true
+ },
+ "huang": {
+  "library": 53867048235,
+  "counts": 156,
+  "different": 0,
+  "closer_than_1e_10_to_the_limit_on_Omega": 4,
+  "note": "the program works in doubles, whose error is about 1e-15 of the two sides; the search decides such alloys with 19 digits, and all counts are equal"
+ }
+}

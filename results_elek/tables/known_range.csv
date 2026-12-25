@@ -1,0 +1,5 @@
+range,group,alloys,accepted,rejected
+5 to 35 percent of every metal,single phase,66,65,1
+5 to 35 percent of every metal,several phases or other,108,98,10
+outside,single phase,25,24,1
+outside,several phases or other,40,39,1

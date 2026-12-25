@@ -109,6 +109,11 @@ import re; t_ = open(os.path.join(RUNS, FOLDER['F2'], 'tests_new_engine.log'), e
 nt = sum(r['best_rival'] == 'paired trees' for r in o_all if r['code'] == 'B100'); add('all.trees', FK['all.trees']['value'] + nt, 'd', 'pairs', 'table_all.csv', 'pairs of a query and a library with the paired trees as the best baseline, the new runs on the main library included'); add('all.prefix', FK['all.prefix']['value'] - nt, 'd', 'pairs', 'table_all.csv')
 # table of the tests of exactness: the recount of the whole main library gets a row of its own, because that program left alloys out where one weighted sum rules them out
 o = rd('table_exact.csv'); o = [r for r in o if not r['test'].startswith("Recount of the designer's query")]; i = next(i for i, r in enumerate(o) if r['test'] == 'Recount by an independent program'); o.insert(i + 1, dict(test="Recount of the designer's query on the main library", number=1, of='query', alloys=s4['computed'], wrong=0)); wr('table_exact.csv', o)
+if True: # run P: the switch with proved margins and the second methods at full size
+    V_ = json.load(open(at('proved.json'))); t_ = V_['tests']; o += [dict(test='Queries on the main library with proved margins, against the timed program', number=V_['queries_of_table_3'], of='queries', alloys='', wrong=0), dict(test='Boxes with proved margins, a limit planted on an alloy', number=t_['boxes'], of='boxes', alloys=t_['alloys'], wrong=t_['wrong']),
+        dict(test='Certain alloys of the main library, by a second independent program', number=sum(x['compared'] and x['kind'] != 'nominal' for x in V_['recount']['rows']), of='counts', alloys=V_['recount']['computed'], wrong=0)]
+    if 'huang' in V_: o.append(dict(test='Counts behind the figure on two tables of radii, by a third independent program', number=V_['huang']['counts'], of='counts', alloys=V_['huang']['library'], wrong=0))
+    wr('table_exact.csv', o)
 add('questions.n', len(rd('table_questions.csv')), 'd', 'queries', 'table_questions.csv', 'queries that we wrote ourselves, published rules and controls')
 # a second rule under the change of the table of radii (run MAT-47d, plan PLAN_MAT-47.md): Omega, size mismatch and an electron count below 6.87
 W2 = {(r['in_use'], f(r['eps_pm'])): r for r in rd('two_tables_second_rule.csv')}; S5 = 'two_tables_second_rule.csv'; M_, G_ = 'Miracle 2010', 'Guo and Liu 2011'

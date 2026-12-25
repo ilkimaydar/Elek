@@ -63,6 +63,12 @@
    "minutes": 6.9
   },
   {
+   "name": "P",
+   "what": "the counts once more with margins against rounding that a proof covers, and every count of the main library by a second method",
+   "command": "cd code; python3 run_job.py proved.py P",
+   "minutes": 51.9
+  },
+  {
    "name": "47",
    "what": "two rules under a change of the table of radii, ten sizes of the error",
    "command": "cd code; python3 run_job.py two_tables.py FULL",

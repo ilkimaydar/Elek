@@ -102,9 +102,11 @@ class Answer:
 
 class Screen:
     """All alloys of `parts` metals out of `metals` (symbols, or a number: the first n of our order of 40), with amounts in steps of one `grid`-th;
-    every metal takes at least `smallest` and at most `largest` steps. parts: 3 to 8."""
+    every metal takes at least `smallest` and at most `largest` steps. parts: 3 to 8.
+    proved: the bounds of a box are computed in numbers of 64 bits, with margins against rounding that a proof covers, for every kind of limit and for the tables and grids of our study. Without it the margins for limits on the enthalpy,
+    on Omega and on the entropy over squared mismatch are those of the timed runs, which were tested and not proved. It costs a little time; we know of no count that it changes."""
 
-    def __init__(self, metals: Sequence[str] | int = 40, parts: int = 5, grid: int = 20, smallest: int = 1, largest: int | None = None, limits: Sequence[tuple] = ()):
+    def __init__(self, metals: Sequence[str] | int = 40, parts: int = 5, grid: int = 20, smallest: int = 1, largest: int | None = None, limits: Sequence[tuple] = (), proved: bool = False):
         if isinstance(metals, int) and not 1 <= metals <= 40:
             raise ValueError(f"metals = {metals}: a list of symbols, or a number from 1 to 40")
         pool = questions.pool(metals) if isinstance(metals, int) else list(metals)
@@ -116,7 +118,7 @@ class Screen:
         if not (isinstance(grid, int) and isinstance(smallest, int) and smallest >= 1 and grid >= parts * smallest) or largest is not None and largest * parts < grid:
             raise ValueError(f"no alloy of {parts} metals adds up to {grid} steps with {smallest} to {largest or grid} steps of each")
         self.metals = sorted(pool, key=lambda s: (P["vec"][0][SYM.index(s)], SYM.index(s)))
-        self.parts, self.grid, self.smallest, self.largest, self.limits = parts, grid, smallest, largest, list(limits)
+        self.parts, self.grid, self.smallest, self.largest, self.limits, self.proved = parts, grid, smallest, largest, list(limits), bool(proved)
 
     def where(self, *limits: tuple | str) -> "Screen":
         """The same library with further limits; a string names a rule of RULES or DESIGN"""
@@ -125,7 +127,7 @@ class Screen:
             if isinstance(q, str) and q not in named:
                 raise ValueError(f"unknown rule {q!r}; choose one of: {', '.join(named)}")
         more = [x for q in limits for x in (named[q] if isinstance(q, str) else [_checked(q)])]
-        return Screen(self.metals, self.parts, self.grid, self.smallest, self.largest, self.limits + more)
+        return Screen(self.metals, self.parts, self.grid, self.smallest, self.largest, self.limits + more, self.proved)
 
     def _run(self, method: str, threads: int | None, show: int, tables: tuple | None) -> Answer:
         if not self.limits:
@@ -138,7 +140,7 @@ class Screen:
         try:
             build(path, self.metals, self.parts, self.grid, self.limits, nmin=self.smallest, nmax=self.largest, order="vec", tables=tables, strict=True)
             cmd = [exe, METHODS[method], path, str(threads)] + (["0", "1"] if method == "search" and show else [])
-            r = subprocess.run(cmd, capture_output=True, text=True, env={**os.environ, **({"CJ_PRINT": str(show)} if show else {}), **({"CJ_SETPTS": "1e12"} if method == "corner test" else {})})
+            r = subprocess.run(cmd, capture_output=True, text=True, env={**os.environ, **({"CJ_PRINT": str(show)} if show else {}), **({"CJ_SETPTS": "1e12"} if method == "corner test" else {}), "CJ_PROVED": str(int(self.proved and method == "search"))})
             if r.returncode or not r.stdout.startswith("{"):
                 raise RuntimeError((r.stderr or r.stdout)[-800:] or "the search failed")
             d = json.loads(r.stdout)

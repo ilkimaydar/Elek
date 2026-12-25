@@ -13,5 +13,6 @@
 | F3 | the 17 other drawn queries on 127 billion alloys, with the paired trees | 17.8 | `` cd code; MAT_ANY_CPU=1 python3 run_job.py entropy.py F3 `` |
 | S4 | the designer's query on all 2.48 trillion alloys, counted by a program that shares no code with the search | 5.4 | `` cd code; cp ../recounts/full_recount.cpp ../recounts/full_tables.py .; python3 run_job.py full_check.py RECOUNT `` |
 | S5 | one complete scan of the main library for the same query | 6.9 | `` cd code; cp ../recounts/full_recount.cpp ../recounts/full_tables.py .; python3 run_job.py full_check.py SCAN `` |
+| P | the counts once more with margins against rounding that a proof covers, and every count of the main library by a second method | 51.9 | `` cd code; python3 run_job.py proved.py P `` |
 | 47 | two rules under a change of the table of radii, ten sizes of the error | 28.4 | `` cd code; python3 run_job.py two_tables.py FULL `` |
 | F1 | first trial of the test on the entropy, before F2: six queries on 14 metals, one thread of another machine (Intel Xeon, 2.1 GHz) | 1.0 | `` cd code; python3 -B prefix_entropy.py ../entropy_test `` |

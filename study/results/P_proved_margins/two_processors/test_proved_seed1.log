@@ -1,0 +1,5 @@
+{"seed": 1, "cases": 33, "digits": {"largest_difference_of_the_pair_sum": 0.0, "largest_error_over_margin_omega": 0.0004006041172452775, "largest_error_over_margin_entropy_over_mismatch": 0.0002970591597767509, "pair_n": 40829824, "omega_n": 3046096, "lambda_n": 5281058}, "border": {"cases": 33, "counts": 124, "wrong_counts": 0, "boxes": 50676, "alloys": 1498272880, "wrong_boxes": 0, "kinds": {"omega": 15, "hmix": 8, "lambda": 10}, "ties": 8}, "mutant": {"cases": 1, "found": 0}}
+
+real	2m16.180s
+user	1m0.081s
+sys	0m0.140s

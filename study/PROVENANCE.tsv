@@ -1,35 +1,44 @@
 file	sha256 of the file as it was used	difference
 DATA_SOURCES.md	ae07c4fc4e99b19b3fad69c26de39d0a5d9c444e9f41d954d77b15828f605fab	words replaced in comments and texts, the program is the same
-README.md	4732507d3b9c73cb48cb3ba81e6abcd0bbe7ba575bbf47253627856bcb5f6d7d	front page of the experiments, written for the public repository
+README.md	9e329ea692715e48e4b543f8793d8037a3b79da081c8d8724d12a1c53add34a0	front page of the experiments, written for the public repository
 analysis/final_keys.py	3fff358c5de004ec5a37ee946b6c2c7c34e3fa162cbac97ff1fd8d8ee1705138	changed: name of a file
 analysis/final_questions.py	9c0cfa09fec5876e0bc4984351a59ec9a13050cb97eb184532dcf6d93bcf2107	words replaced in comments and texts, the program is the same
 analysis/final_tables.py	44e42bc5fe7aba7ca0619fc26df8af21eba852b1775cc2e1d6616f22b3039556	words replaced in comments and texts, the program is the same
 analysis/later_numbers.py	69baf3dfffd5b309dece97002c68c5982ea2c925826f6476b81a9857dd2889ab	paths of this repository
-analysis/make_tables_2.py	6675f80fea2af487842f9184c7289c49dbfa03d882a39c6ec3ca486578fd0970	paths of this repository
+analysis/make_tables_2.py	13db519d2450e953284c74f5640adc96dacd0fc5cccfde8ffdcba5c73926e1ae	paths of this repository
 analysis/merge_runs.py	f0c09b4035eb710986e7d03745bb39703987b6ee0d5e2bc5087827d1dcf3f77b	paths of this repository
+analysis/proved_results.py	caee75ad33a267d6c690801a2e3bfc20b66885876109632f65cac1be62853072	paths of this repository
 code/PLAN_MAT_R4.md	49a5e5ee6cd5e6a5f0480fdb3454921cc74d6aecdd2cc3d3a82340b5c65f190c	words replaced in comments and texts, the program is the same
 code/PLAN_MAT_S.md	e802c893584eb65b6b9f3978d4a8632c9347bc620ccd045dcbc56a8e94b10c21	words replaced in comments and texts, the program is the same
-code/cj.hpp	5bb14b0c995c8115e8acca397a1c2a9cc3d9ee36d085d77b2cf6bc50a3693281	words replaced in comments and texts, the program is the same
+code/certain_recount.cpp	e9974d57dfc8c3be4c95de810fbb516a03900a697d29cf79d7954d4d7430bdaf	words replaced in comments and texts, the program is the same
+code/cj.hpp	1a57d38269d703164e2de291e21158393143a7318f6c79262e657dcc39e4114f	words replaced in comments and texts, the program is the same
 code/entropy_test.patch	d40463a028efcc9a08fd9e18f8d92a8c2f6fe15c67c26e5f3a7850a4ec9d4ee5	names of working steps in the first two lines and in one comment left out
+code/huang_check.py	f897f9caeeb279f2d2401d8eb60a4b0d99d3c64b2676dcfa169a5407ef4d000b	changed: paths of this repository; paths of this repository; paths of this repository
+code/huang_recount.cpp	7840b5f1b39ae698e7372ca97e2b2a09395f67dc00d4babc0e712d556ab19767	words replaced in comments and texts, the program is the same
 code/kit/kit_main.cpp	8d8031fbab6c578a27cc8f7c1f18a389c48ddaece2292e367b87e86de308b03a	words replaced in comments and texts, the program is the same
 code/mkquery.py	9c3a31ec7a2f3e5be63db5e66e38550c5ce6bd90a5169f2ccbb7c13c19723e75	words replaced in comments and texts, the program is the same
 code/prefix_entropy.py	c26b5465be81c08bc427c8ab086668a7172164d738179328ea09b67412575083	paths of this repository, and the lines that make the program with the patch
+code/proved.py	d899e4e573439e1deb2015090434169e3181ca5c3f75c58d9f90bee53045267f	words replaced in comments and texts, the program is the same
 code/questions.py	20348ab08d6d132051fc64e11610b276dc981a0ebdf04f3b6ada00dd98d7cf49	words replaced in comments and texts, the program is the same
 code/range.py	f64dec4511cca0c91982be2ac2716f928fd94fecc0016f3f7bca1d985c6ed644	words replaced in comments and texts, the program is the same
 code/short.py	98143cb5c3e05422b7ab79fa1cdb5ae9285a1a73b9e84287597e82cbc8c8c797	changed: name of a file
 code/test_agree.py	9b3c5faab45682126de3bf0034bec90b8d5360531011b64fd735e670bd59d29e	changed: scratch file in the folder of the system
 code/test_entropy.py	e4cca5f5ce14e9529de729e3ca79df107d14b2c98d9a437e2c4ea3e9b1f9890e	changed: scratch file in the folder of the system
 code/test_logs.py	3f1e899e3d61b35b98be4e279a77491cc165e3f9085136363793263f3780802c	changed: scratch file in the folder of the system
+code/test_proved.py	7fa107db238df28e3326261be82330930a582b745fc9db458a407b8872ab14ce	words replaced in comments and texts, the program is the same
 code/test_rival.py	711be4bfbba944839a1036bc69196e5dff0bc14c597cc8e61b8b95243b6582f8	changed: scratch file in the folder of the system
 code/test_tables.py	1ddf30cecd267f83a60ba00a316befdf64e50decb589861a3d3cebc74566c5cd	changed: scratch file in the folder of the system
 code/test_wide.py	571dc7bf18c2bca164d42de4b71d17f0f73b89a6ce35915f4571f061fc504e8c	changed: scratch file in the folder of the system
 code/ties.py	b42a974673addc3aca80547e564928f762a718e4a8548fcae12744a631adc968	changed: scratch file in the folder of the system
+code/timed/cj.hpp	5bb14b0c995c8115e8acca397a1c2a9cc3d9ee36d085d77b2cf6bc50a3693281	words replaced in comments and texts, the program is the same
 data/make_element_table.py	8b14ef4bcdde7ce7f197b135d18864dc2349c0e77512cc4ca2a389a7999bbfcc	words replaced in comments and texts, the program is the same
+plans/HASHES_P.txt	3448b00c386cd008cfe10e725568a7ae0f2737a3ca0f9ffae3507ec3d05cb268	words replaced in comments and texts, the program is the same
 plans/PLAN_F2.md	9a6bc4f72569d8faf79ba700cd740c87416419298f0e563e6f569605ea0e9003	changed: names of working steps and remarks on our text; names of working steps and remarks on our text; names of working steps and remarks on our text; names of working steps and remarks on our text; names of working steps and remarks on our text
 plans/PLAN_MAT-48.md	692346b3adabb2360edb5cc042a21d1816989ad0bf42e35c9aa319d2649b9c7d	words replaced in comments and texts, the program is the same
 plans/PLAN_MAT_R4.md	49a5e5ee6cd5e6a5f0480fdb3454921cc74d6aecdd2cc3d3a82340b5c65f190c	words replaced in comments and texts, the program is the same
 plans/PLAN_MAT_S.md	e802c893584eb65b6b9f3978d4a8632c9347bc620ccd045dcbc56a8e94b10c21	words replaced in comments and texts, the program is the same
 plans/PLAN_MAT_S4.md	6532b50b87a00da3adb1bdebcb52b39c5308a784e37e3a7c2b9beec7fbf62159	words replaced in comments and texts, the program is the same
+plans/PLAN_P.md	f1a3c62b7285923b1d7a620f96e25cb7baa0b20905094f9911671f45f7d9461d	words replaced in comments and texts, the program is the same
 plans/PLAN_R1.md	4bafc0ca6125a3d0c9dc5ff343fcaaab86f02362d7adf999e4ea40c2b9cf7740	words replaced in comments and texts, the program is the same
 plans/PLAN_R2.md	706a2ab02995109ed63fc6f2df44fe761c93707bf92dc0f82964a36e6932228d	words replaced in comments and texts, the program is the same
 plans/PLAN_pilot.md	62e9aa50cda04721c16e59b90b0ab087645e78f08dc561a3d98d8fcb8da51272	words replaced in comments and texts, the program is the same

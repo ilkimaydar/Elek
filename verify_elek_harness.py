@@ -67,6 +67,17 @@ def main():
         subprocess.run("g++ -O3 -march=native -std=c++17 -fopenmp -ffp-contract=off -w -o cj main.cpp".split(), cwd=d, check=True)
         r = subprocess.run([sys.executable, "-B", "test_entropy.py", "7", "40"], cwd=os.path.join(ROOT, "study", "code"), capture_output=True, text=True, env=dict(os.environ, CJ=os.path.join(d, "cj"), MAT_TABLES=os.path.join(ROOT, "elek", "tables")))
         check("prefix search, corner test, boxes and scan with and without the test on the entropy, against a plain listing", r.returncode == 0 and " bad 0 " in r.stdout, (r.stdout.strip().split("\n") or [""])[-1][:120] + r.stderr[-400:])
+        for f in ("mkquery.py", "questions.py", "eltab.py", "test_proved.py"):      # Screen(..., proved=True): bounds again with 33 digits, limits planted on an alloy, and an error in a bound that the test has to find
+            shutil.copy(os.path.join(ROOT, "study", "code", f), d)
+        flags = "-O3 -march=native -std=c++17 -fopenmp -ffp-contract=off -w".split()
+        built = [subprocess.Popen(["g++", *flags, *more, "-o", name, "main.cpp", *last], cwd=d) for name, more, last in (("cj_err", ["-std=gnu++17", "-DCJ_ERR"], ["-lquadmath"]), ("cj_audit", ["-DCJ_AUDIT"], []), ("cj_mutant", ["-DCJ_MUTANT"], []))]
+        x = {}
+        if not any([p.wait() for p in built]):
+            r = subprocess.run([sys.executable, "-B", "test_proved.py", "2", "12"], cwd=d, capture_output=True, text=True, env=dict(os.environ, MAT_TABLES=os.path.join(ROOT, "elek", "tables")))
+            x = json.loads(r.stdout) if r.returncode == 0 else {}
+        check("margins against rounding that a proof covers, with limits planted on alloys", bool(x) and x["border"]["counts"] >= 30 and x["border"]["wrong_counts"] == x["border"]["wrong_boxes"] == 0 and x["digits"]["largest_difference_of_the_pair_sum"] == 0
+              and max(x["digits"]["largest_error_over_margin_omega"], x["digits"]["largest_error_over_margin_entropy_over_mismatch"]) < 0.1 and x["mutant"]["found"] >= 1,
+              f"{x['border']['counts']} counts, {x['border']['boxes']:,} boxes, planted error found {x['mutant']['found']} times" if x else r.stderr[-400:])
     with tempfile.TemporaryDirectory() as d:                              # the final files: cells that a later session measured again replace the older ones
         r = run("study/analysis/merge_runs.py", f"OUT={d}")
         names = sorted(f for f in os.listdir(d) if f.startswith("final_") and f.endswith((".csv", ".json")))
@@ -74,6 +85,7 @@ def main():
         check("final files made again from the raw results of all sessions", r.returncode == 0 and len(names) == len(same) >= 14, f"{len(same)} of {len(names)} files equal the stored ones" + ("" if len(same) == len(names) else " " + str([f for f in names if f not in same])) + (r.stderr[-600:] if r.returncode else ""))
     with tempfile.TemporaryDirectory() as d:
         r = run("study/analysis/make_tables.py", f"OUT={d}")
+        r = run("study/analysis/proved_results.py", f"OUT={d}") if r.returncode == 0 else r
         r = run("study/analysis/make_tables_2.py", f"OUT={d}") if r.returncode == 0 else r
         r = run("study/analysis/later_numbers.py", f"OUT={d}") if r.returncode == 0 else r
         r = run("study/analysis/radii_tables.py", f"OUT={d}") if r.returncode == 0 else r

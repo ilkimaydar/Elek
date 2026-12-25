@@ -470,5 +470,157 @@
   "source": "results_elek/tables/radius_shift.json",
   "note": "",
   "status": "final"
+ },
+ "solver.weeks": {
+  "value": 2.2227859202453066,
+  "round": "word",
+  "unit": "weeks",
+  "source": "results_elek/tables/solver_check.json",
+  "note": "seconds of CP-SAT for one set of metals in steps of two percent times 658,008 sets of five; a calculation, not a run",
+  "status": "final"
+ },
+ "known.out.single.n": {
+  "value": 25,
+  "round": "d",
+  "unit": "alloys",
+  "source": "results_elek/tables/known_range.csv",
+  "note": "known alloys of five metals, listed with a single phase, outside 5 to 35 percent",
+  "status": "final"
+ },
+ "known.out.single.k": {
+  "value": 24,
+  "round": "d",
+  "unit": "alloys",
+  "source": "results_elek/tables/known_range.csv",
+  "note": "of these, accepted by the rule on Omega and size",
+  "status": "final"
+ },
+ "known.out.single.rej": {
+  "value": 1,
+  "round": "word",
+  "unit": "alloys",
+  "source": "results_elek/tables/known_range.csv",
+  "note": "of these, rejected",
+  "status": "final"
+ },
+ "known.in.single.n": {
+  "value": 66,
+  "round": "d",
+  "unit": "alloys",
+  "source": "results_elek/tables/known_range.csv",
+  "note": "known alloys of five metals, listed with a single phase, inside 5 to 35 percent",
+  "status": "final"
+ },
+ "known.in.single.k": {
+  "value": 65,
+  "round": "d",
+  "unit": "alloys",
+  "source": "results_elek/tables/known_range.csv",
+  "note": "of these, accepted by the rule on Omega and size",
+  "status": "final"
+ },
+ "known.in.single.rej": {
+  "value": 1,
+  "round": "word",
+  "unit": "alloys",
+  "source": "results_elek/tables/known_range.csv",
+  "note": "of these, rejected",
+  "status": "final"
+ },
+ "known.out.multi.n": {
+  "value": 40,
+  "round": "d",
+  "unit": "alloys",
+  "source": "results_elek/tables/known_range.csv",
+  "note": "known alloys of five metals, others with a reported phase, outside 5 to 35 percent",
+  "status": "final"
+ },
+ "known.out.multi.k": {
+  "value": 39,
+  "round": "d",
+  "unit": "alloys",
+  "source": "results_elek/tables/known_range.csv",
+  "note": "of these, accepted by the rule on Omega and size",
+  "status": "final"
+ },
+ "known.out.multi.rej": {
+  "value": 1,
+  "round": "word",
+  "unit": "alloys",
+  "source": "results_elek/tables/known_range.csv",
+  "note": "of these, rejected",
+  "status": "final"
+ },
+ "known.in.multi.n": {
+  "value": 108,
+  "round": "d",
+  "unit": "alloys",
+  "source": "results_elek/tables/known_range.csv",
+  "note": "known alloys of five metals, others with a reported phase, inside 5 to 35 percent",
+  "status": "final"
+ },
+ "known.in.multi.k": {
+  "value": 98,
+  "round": "d",
+  "unit": "alloys",
+  "source": "results_elek/tables/known_range.csv",
+  "note": "of these, accepted by the rule on Omega and size",
+  "status": "final"
+ },
+ "known.in.multi.rej": {
+  "value": 10,
+  "round": "word",
+  "unit": "alloys",
+  "source": "results_elek/tables/known_range.csv",
+  "note": "of these, rejected",
+  "status": "final"
+ },
+ "possible.ratio.far": {
+  "value": 1.801449890558637,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results_elek/tables/certain_times.json",
+  "note": "time for the possible alloys over the nominal query, largest over three errors: 6 pm and 5 kJ/mol",
+  "status": "final"
+ },
+ "proved.queries": {
+  "value": 21,
+  "round": "d",
+  "unit": "queries",
+  "source": "results_elek/tables/proved.json",
+  "note": "queries on the main library, also in the usual range, that the switch with proved margins answered as the timed program did",
+  "status": "final"
+ },
+ "proved.err": {
+  "value": 0.0005,
+  "round": ".4f",
+  "unit": "fraction",
+  "source": "results_elek/tables/proved.json",
+  "note": "largest difference between the bounds in doubles and with 33 digits, as a share of the margin, rounded up",
+  "status": "final"
+ },
+ "proved.boxes": {
+  "value": 381769,
+  "round": ",d",
+  "unit": "boxes",
+  "source": "results_elek/tables/proved.json",
+  "note": "boxes with a limit planted on an alloy, all alloys listed",
+  "status": "final"
+ },
+ "proved.computed": {
+  "value": 829.63385468,
+  "round": ".0f",
+  "unit": "billion",
+  "source": "results_elek/tables/proved.json",
+  "note": "alloys that the second independent program computed one by one for the certain alloys",
+  "status": "final"
+ },
+ "huang.counts": {
+  "value": 156,
+  "round": "d",
+  "unit": "counts",
+  "source": "results_elek/tables/proved.json",
+  "note": "counts on the library of Huang et al. found again by huang_recount.cpp",
+  "status": "final"
  }
 }

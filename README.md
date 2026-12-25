@@ -16,7 +16,7 @@ Maintained by Ilkim Aydar, University of the District of Columbia. A manuscript 
 
 <p align="center"><img src="results_elek/figures/slice.png" width="520" alt="A triangle of alloys of titanium, zirconium and niobium with fixed molybdenum and vanadium. Large boxes inside the allowed region are counted whole, boxes outside are dropped whole, and only small boxes along the three borders are tested alloy by alloy."></p>
 
-1. **An exact search over boxes** (`Screen.count`, `Screen.list`). Similar compositions form a box, every rule is bounded on the whole box, and a box that the bounds decide is counted or dropped as a whole. Only the others are divided. The answer equals that of a complete listing as long as rounding stays inside the safety margins of the program. For the entropy and the measures of spread this is proved for the libraries of our study; for limits on the enthalpy, on Omega and on entropy over squared mismatch it was checked on 2.9 million random boxes.
+1. **An exact search over boxes** (`Screen.count`, `Screen.list`). Similar compositions form a box, every rule is bounded on the whole box, and a box that the bounds decide is counted or dropped as a whole. Only the others are divided. The answer equals that of a complete listing as long as rounding stays inside the safety margins of the program. For the entropy and the measures of spread these margins are proved for the libraries of our study. For limits on the enthalpy, on Omega and on entropy over squared mismatch the quick version was checked on 2.9 million random boxes; with `Screen(..., proved=True)` the margins of these limits have a proof as well. Both versions gave the same answer to every query of the study that we asked twice.
 2. **Alloys that pass for sure** (`Screen.certain`, `Screen.possible`). Tables of atomic radii and mixing enthalpies differ from source to source. The same search counts the alloys that pass for every table within stated errors, and those that pass for at least one.
 
 **Older work.** One test for a whole group of candidates is old. Kifer, Gehrke, Bucila and White did it in 2003 for sets of items and a limit on their variance ([doi 10.1145/773153.773180](https://doi.org/10.1145/773153.773180)), and Xiang, Ceberio and Kreinovich gave the exact range of the entropy of a mixture in 2007 ([doi 10.1007/s11155-007-9045-6](https://doi.org/10.1007/s11155-007-9045-6)). New in Elek are the tests for the size mismatch and for Omega, several rules in one query, and answers that hold for a whole range of element tables.
@@ -108,10 +108,10 @@ The main library holds every alloy of five out of 40 metals in steps of one perc
 | Best 100, melting | 5 to 35 percent | **0.071** | 0.23 | 0.50 | – |
 | Best 100, low mass | 5 to 35 percent | **0.11** | 0.14 | 0.50 | – |
 
-* **Selective queries take seconds.** With all amounts Elek is 11 to 110 times as fast as the faster of the prefix search and the paired trees. The boxes alone give a factor of 7.4 to 65 over a prefix search that already uses one of our bounds. On 28 queries that we had drawn at random, on 127 billion alloys, it is 1.5 to 23 times as fast. A published rule on its own takes one to three minutes. The search needs 37 MB of memory.
+* **Selective queries take seconds.** With all amounts Elek is 11 to 110 times as fast as the faster of the prefix search and the paired trees. The boxes alone give a factor of 7.4 to 65 over a prefix search that already uses one of our bounds. On 28 queries that we had drawn at random, on 127 billion alloys, it is 1.5 to 23 times as fast. A published rule on its own takes one to three minutes. Counting takes less than 37 MB of memory; a list of alloys takes more, as much as it is long.
 * **Without small amounts the gain is small.** Many high-entropy alloys hold 5 to 35 percent of each metal. With such amounts the same queries run 1.9 to 15 times as fast as the faster of these two. Most of this comes from the one bound, and the prefix search with this bound beat our search in 22 of the 28 drawn queries. With seven metals per alloy the first query takes 22 seconds, the prefix search with this bound 34 and without it 43.
 
-Every method gave the same counts. A second program that shares no code with the search confirmed the 2,740,276,679 answers of the first query on the whole main library, and one complete scan, which tests every alloy, took 5 minutes. All tables: [`results_elek/tables/tables.md`](results_elek/tables/tables.md).
+Every method gave the same counts, and none of our numbers of answers for the main library rests on our bounds alone. A second program that shares no code with the search counted the four selective queries again, 2,740,276,679 answers for the first of them; for each of the others a complete scan, a rival or an exact summation gave the same number. One complete scan, which tests every alloy, took 5 minutes. All tables: [`results_elek/tables/tables.md`](results_elek/tables/tables.md).
 
 ## Where it does not help
 
@@ -133,7 +133,7 @@ Every method gave the same counts. A second program that shares no code with the
 | part | machine | time |
 |---|---|---|
 | package, verification, tables, figures | any Linux computer with two processors, AVX2 and g++ | minutes |
-| all runs | Google Colab, high-memory runtime without a graphics processor: 8 virtual processors (AMD EPYC 7B12), 51 GB of memory, Python 3.13, g++ 13.3 | 195 minutes together |
+| all runs | Google Colab, high-memory runtime without a graphics processor: 8 virtual processors (AMD EPYC 7B12), 51 GB of memory, Python 3.13, g++ 13.3 | 247 minutes together |
 
 No graphics processor was used. The times that we measured depend on the vector unit of the processor (AVX2 or AVX-512); the counts do not.
 
@@ -150,7 +150,7 @@ python verify_elek_harness.py
 
 ### 2. The runs
 
-[`results_elek/runs.md`](results_elek/runs.md) is the table of the 12 runs with their commands and minutes. `python run_elek_benchmarks.py --run NAME` starts one inside [`study/`](study), the complete archive of the experiments.
+[`results_elek/runs.md`](results_elek/runs.md) is the table of the 13 runs with their commands and minutes. `python run_elek_benchmarks.py --run NAME` starts one inside [`study/`](study), the complete archive of the experiments.
 
 ### 3. Tables and figures from the stored results
 

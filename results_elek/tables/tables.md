@@ -8,19 +8,23 @@ Written by `export_elek_tables.py` from the files in this folder.
 | All methods against a complete listing | 549 | random queries | – | 0 |
 | A limit close to an alloy, against 50 digits | 275 | queries | – | 0 |
 | A limit that needs more than 32 bits, against whole numbers | 332 | queries | – | 0 |
-| Boxes dropped or counted, opened and listed | 248,201 | boxes | 869,567,960 | 0 |
+| Boxes dropped or counted, every alloy listed | 248,201 | boxes | 869,567,960 | 0 |
 | Recount by an independent program | 5 | queries | 12,324,670,512 | 0 |
 | Recount of the designer's query on the main library | 1 | query | 234,645,349,025 | 0 |
 | Closed form of Theorem 1 against random tables | 10,996,050 | tables | 219,921 | 0 |
+| Queries on the main library with proved margins, against the timed program | 21 | queries | – | 0 |
+| Boxes with proved margins, a limit planted on an alloy | 381,769 | boxes | 7,050,946,432 | 0 |
+| Certain alloys of the main library, by a second independent program | 9 | counts | 829,633,854,680 | 0 |
+| Counts behind the figure on two tables of radii, by a third independent program | 156 | counts | 53,867,048,235 | 0 |
 
 **our queries and their limits** (`table_questions.csv`)
 
 | Query | Limits |
 |---|---|
-| Six limits of the designer | Ω at least 1.1; size mismatch at most 6.6 %; electron count below 6.87; density below 9 g/cm³; melting temperature at least 2,273 K; supply index at most 4,500 |
+| Designer's six limits | Ω at least 1.1; size mismatch at most 6.6 %; electron count below 6.87; density below 9 g/cm³; melting temperature at least 2,273 K; supply index at most 4,500 |
 | Light fcc alloys | Ω at least 1.1; size mismatch at most 6.6 %; electron count at least 8; density at most 7 g/cm³; entropy at least 1.35 R; enthalpy from −15 to 5 kJ/mol |
 | Light bcc alloys | Entropy at least 1.35 R; size mismatch below 6.6 %; relative spread of the electronegativity below 10 %; enthalpy from −15 to 5 kJ/mol; Ω at least 1.1; density at most 6.5 g/cm³; electron count below 6.87; melting temperature at least 1,800 K |
-| Narrow refractory window | Electron count from 4.3 to 4.6; melting temperature at least 2,300 K; density at most 8 g/cm³; size mismatch at most 5 %; enthalpy from −5 to 5 kJ/mol; spread of the electronegativity at most 0.2; entropy at least 1.35 R |
+| Narrow window | Electron count from 4.3 to 4.6; melting temperature at least 2,300 K; density at most 8 g/cm³; size mismatch at most 5 %; enthalpy from −5 to 5 kJ/mol; spread of the electronegativity at most 0.2; entropy at least 1.35 R |
 | Four solid-solution rules | Ω at least 1.1; size mismatch at most 6.6 %; enthalpy between −11.6 and 3.2 kJ/mol; entropy over squared mismatch above 0.96; packing parameter below 1.175 |
 | Best 100, melting | Ω at least 1.1; size mismatch at most 6.6 %; electron count below 6.87; density below 9 g/cm³; the 100 alloys with the highest melting temperature |
 | Best 100, low mass | Ω at least 1.1; size mismatch at most 6.6 %; electron count below 6.87; melting temperature at least 2,273 K; the 100 alloys with the lowest mean molar mass |
@@ -42,7 +46,7 @@ Written by `export_elek_tables.py` from the files in this folder.
 
 | Query | Share (%) | Ours | Corner | Prefix | Scan | Trees | Speedup |
 |---|---|---|---|---|---|---|---|
-| Six limits of the designer | 0.040 | 0.015 | 0.095 | 0.19 | 0.89 | 0.65 | 13 |
+| Designer's six limits | 0.040 | 0.015 | 0.095 | 0.19 | 0.89 | 0.65 | 13 |
 | Light fcc alloys | 0.00084 | 0.010 | 0.076 | 0.17 | 0.57 | 0.64 | 17 |
 | Light bcc alloys | 0.0027 | 0.018 | 0.087 | 0.28 | 0.84 | 0.70 | 16 |
 | Narrow window | 0 | 0.004 | 0.024 | 0.07 | 0.56 | 0.61 | 20 |
@@ -67,10 +71,10 @@ Written by `export_elek_tables.py` from the files in this folder.
 
 | question | 10/5/5 | 15/5/5 | 23/5/5 | 33/5/5 | 40/5/5 | 14/5/5 | 14/5/2 | 14/5/1 | 40/4/1 | 23/5/1 | 40/5/1 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Six limits of the designer | 0.00070 | 0.00087 | 0.0031 | 0.023 | 0.092 | 0.0052 | 0.0060 | 0.015 | 0.17 | 0.11 | 4.1 |
+| Designer's six limits | 0.00070 | 0.00087 | 0.0031 | 0.023 | 0.092 | 0.0052 | 0.0060 | 0.015 | 0.17 | 0.11 | 4.1 |
 | Light fcc alloys | 0.00062 | 0.0010 | 0.0083 | 0.012 | 0.043 | 0.00085 | 0.0069 | 0.0100 | 0.027 | 0.063 | 1.9 |
 | Light bcc alloys | 0.00070 | 0.0010 | 0.0047 | 0.018 | 0.055 | 0.00082 | 0.020 | 0.018 | 0.048 | 0.076 | 2.5 |
-| Narrow refractory window | 0.00058 | 0.00065 | 0.0060 | 0.010 | 0.026 | 0.00065 | 0.0032 | 0.0036 | 0.020 | 0.014 | 0.26 |
+| Narrow window | 0.00058 | 0.00065 | 0.0060 | 0.010 | 0.026 | 0.00065 | 0.0032 | 0.0036 | 0.020 | 0.014 | 0.26 |
 | Four solid-solution rules | 0.00073 | 0.0018 | 0.0076 | 0.067 | 0.24 | 0.0016 | 0.029 | 0.094 | 1.3 | – | – |
 | Best 100, melting | 0.00073 | 0.0013 | 0.0085 | 0.011 | 0.030 | 0.0013 | 0.0053 | 0.0076 | 0.029 | 0.022 | 0.21 |
 | Best 100, low mass | 0.00065 | 0.0012 | 0.0080 | 0.011 | 0.021 | 0.00098 | 0.0042 | 0.0051 | 0.033 | 0.017 | 0.38 |
@@ -88,10 +92,10 @@ Written by `export_elek_tables.py` from the files in this folder.
 
 | question | 10/5/5 | 15/5/5 | 23/5/5 | 33/5/5 | 40/5/5 | 14/5/5 | 14/5/2 | 14/5/1 | 40/4/1 | 23/5/1 | 40/5/1 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Six limits of the designer | 0.80 | 1.3 | 1.5 | 2.0 | 1.8 | 1.0 | 2.2 | 13 | 3.2 | 14 | 11 |
+| Designer's six limits | 0.80 | 1.3 | 1.5 | 2.0 | 1.8 | 1.0 | 2.2 | 13 | 3.2 | 14 | 11 |
 | Light fcc alloys | 0.98 | 1.5 | 1.3 | 1.6 | 1.6 | 1.2 | 1.8 | 17 | 2.1 | 25 | 15 |
 | Light bcc alloys | 1.1 | 2.0 | 3.5 | 4.1 | 3.8 | 2.1 | 1.2 | 16 | 3.1 | 41 | 21 |
-| Narrow refractory window | 1.2 | 1.2 | 1.1 | 2.1 | 2.1 | 1.2 | 1.9 | 20 | 2.5 | 33 | 75 |
+| Narrow window | 1.2 | 1.2 | 1.1 | 2.1 | 2.1 | 1.2 | 1.9 | 20 | 2.5 | 33 | 75 |
 | Four solid-solution rules | 1.1 | 1.2 | 1.4 | 1.3 | 1.4 | 1.1 | 1.00 | 4.7 | 2.0 | – | – |
 | Best 100, melting | 1.7 | 1.0 | 0.73 | 1.6 | 1.4 | 1.6 | 1.6 | 14 | 3.9 | 28 | 110 |
 | Best 100, low mass | 0.98 | 1.2 | 0.80 | 1.6 | 1.5 | 1.2 | 1.9 | 19 | 3.0 | 30 | 49 |
@@ -109,10 +113,10 @@ Written by `export_elek_tables.py` from the files in this folder.
 
 | Query | Share (%) | Ours | Corner | Prefix | Speedup |
 |---|---|---|---|---|---|
-| Six limits of the designer | 0.0057 | 0.004 | 0.006 | 0.015 | 3.3 |
+| Designer's six limits | 0.0057 | 0.004 | 0.006 | 0.015 | 3.3 |
 | Light fcc alloys | 0.00095 | 0.005 | 0.004 | 0.014 | 2.7 |
 | Light bcc alloys | 0.0027 | 0.006 | 0.004 | 0.034 | 5.9 |
-| Narrow refractory window | 0 | 0.002 | 0.001 | 0.003 | 1.7 |
+| Narrow window | 0 | 0.002 | 0.001 | 0.003 | 1.7 |
 | Four solid-solution rules | 0.17 | 0.036 | 0.060 | 0.068 | 1.9 |
 | Best 100, melting | – | 0.006 | 0.004 | 0.009 | 1.6 |
 | Best 100, low mass | – | 0.003 | 0.004 | 0.007 | 2.8 |
@@ -200,10 +204,10 @@ Written by `export_elek_tables.py` from the files in this folder.
 
 | Query | Wall-clock (s): Trees | Wall-clock (s): Ours | Wall-clock (s): Prefix | Processor (s): Trees | Processor (s): Ours | Processor (s): Prefix |
 |---|---|---|---|---|---|---|
-| Six limits of the designer | 0.65 | 0.015 | 0.19 | 1.2 | 0.09 | 1.4 |
+| Designer's six limits | 0.65 | 0.015 | 0.19 | 1.2 | 0.09 | 1.4 |
 | Light fcc alloys | 0.64 | 0.010 | 0.17 | 1.6 | 0.07 | 1.2 |
 | Light bcc alloys | 0.70 | 0.018 | 0.28 | 1.5 | 0.10 | 2.2 |
-| Narrow refractory window | 0.61 | 0.004 | 0.07 | 1.0 | 0.02 | 0.6 |
+| Narrow window | 0.61 | 0.004 | 0.07 | 1.0 | 0.02 | 0.6 |
 | Ω, size | 3.24 | 0.473 | 1.92 | 21.6 | 2.77 | 13.8 |
 | Ω, size, fcc | 1.42 | 0.172 | 0.71 | 7.8 | 0.88 | 4.4 |
 | Metallic glasses | 4.53 | 0.857 | 2.10 | 31.0 | 5.58 | 15.6 |
@@ -261,10 +265,10 @@ Written by `export_elek_tables.py` from the files in this folder.
 
 | Query | All amounts: Billion | All amounts: Percent | Usual range: Billion | Usual range: Percent |
 |---|---|---|---|---|
-| Six limits of the designer | 2.74 | 0.11 | 0.129 | 0.035 |
+| Designer's six limits | 2.74 | 0.11 | 0.129 | 0.035 |
 | Light fcc alloys | 0.226 | 0.0091 | 0.0434 | 0.012 |
 | Light bcc alloys | 0.193 | 0.0078 | 0.0346 | 0.0095 |
-| Narrow refractory window | 0.000931 | 0.000038 | 0.0000866 | 0.000024 |
+| Narrow window | 0.000931 | 0.000038 | 0.0000866 | 0.000024 |
 | Ω, size | 404 | 16 | 44.2 | 12 |
 | Ω, size, fcc | 136 | 5.5 | 13.2 | 3.6 |
 | Ω, size, bcc | 173 | 7.0 | 17.6 | 4.8 |

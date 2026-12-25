@@ -1,6 +1,7 @@
 """python -m pytest tests: counts and lists against a plain loop in Python over every alloy, for small libraries and limits that hypothesis draws."""
 import itertools
 import math
+import subprocess
 from fractions import Fraction
 
 import numpy as np
@@ -72,6 +73,25 @@ def test_count_and_list_equal_brute_force(case):
 def test_every_method_gives_the_count_of_brute_force(case):
     expected = len(brute_force(*case))
     assert {m: screen(*case).count(m).count for m in METHODS} == dict.fromkeys(METHODS, expected)
+
+
+@settings(max_examples=25, deadline=None)
+@given(questions())
+def test_the_proved_margins_give_the_count_of_brute_force(case):
+    s = screen(*case)
+    assert Screen(s.metals, s.parts, s.grid, limits=s.limits, proved=True).count().count == len(brute_force(*case))
+
+
+def test_the_proved_margins_decide_boxes_and_change_no_answer(monkeypatch):
+    """five of 8 metals in steps of 2.5 percent: large enough for boxes. The switch has to reach the search, also through where()"""
+    seen, real = [], subprocess.run
+    monkeypatch.setattr(subprocess, "run", lambda *a, **k: (seen.append(k.get("env", {}).get("CJ_PROVED")), real(*a, **k))[1])
+    timed, proved = (Screen(8, parts=5, grid=40, proved=p) for p in (False, True))
+    for rule, count in (("omega rule", 1263586), ("enthalpy window", 1032371), ("Lambda rule", 61911), ("Omega and bcc", 290745)):
+        assert timed.where(rule).count().count == proved.where(rule).count().count == count
+    for rule in ("omega rule", "enthalpy window"):                       # the same margins for tables that are not exact
+        assert timed.where(rule).certain().count == proved.where(rule).certain().count and timed.where(rule).possible().count == proved.where(rule).possible().count
+    assert seen == ["0", "1"] * 8
 
 
 @pytest.mark.parametrize("rule", ["omega rule", "enthalpy window"])
