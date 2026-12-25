@@ -18,7 +18,7 @@ def part(f,*a):
     collect()
 def skip(what): put('skipped',dict(what=what,left_s=round(left())));say('time limit, skipped:',what)
 W='g++ -O3 -march=native -std=c++17 -fopenmp -ffp-contract=off -w';K='g++ -std=c++17 -march=native -w '
-KITC=[K+'-O2 -ffp-contract=off -c kit/canon.cpp -o canon.o',K+'-O3 -c kit/space.cpp -o space.o',K+'-O3 -c kit/engine.cpp -o engine.o',K+'-O3 -c kit/kit_main.cpp -o kit_main.o'] # programs of the other team, unchanged
+KITC=[K+'-O2 -ffp-contract=off -c kit/canon.cpp -o canon.o',K+'-O3 -c kit/space.cpp -o space.o',K+'-O3 -c kit/engine.cpp -o engine.o',K+'-O3 -c kit/kit_main.cpp -o kit_main.o'] # programs of the separate baseline session, unchanged
 CM=[W+' -o cj main.cpp']+([W+' -DCJ_COUNT -o cj_count main.cpp',W+' -DCJ_AUDIT -o cj_audit main.cpp'] if MODE=='S3' else [])+(KITC if MODE=='S2' else []);ps=[]
 for c in CM:
     if os.environ.get('MAT_BIN'): # test on the small machine: programs that are compiled already

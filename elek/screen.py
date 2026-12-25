@@ -22,7 +22,7 @@ from dataclasses import dataclass
 from typing import Sequence
 
 from . import questions
-from .mkquery import P, SYM, build
+from .mkquery import P, SYM, build, lim
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 FLAGS = ["-O3", "-march=native", "-std=c++17", "-fopenmp", "-ffp-contract=off", "-w"]
@@ -31,6 +31,33 @@ DESIGN = {k: list(v) for k, v in questions.DESIGN.items()}                      
 METHODS = {"search": "ours", "scan": "kscan", "prefix search": "kprefix", "corner test": "sets", "paired trees": "kdjoin", "metric tree": "moore", "listing": "oracle"}
 """search: the method of our experiments. The others are its rivals: scan (every composition, with the vector kernel of the search), prefix search (a depth-first listing that gives up
 partial alloys by bounds), corner test (the prefix search with one of our bounds, no boxes), paired trees (two halves of the alloy in two trees), metric tree (bounds from published ideas on such trees), listing (the plain loop, for small libraries)."""
+
+
+FORMS = {"omega": 1, "entropy": 1, "hhi": 1, "delta": 2, "hmix": 2, "lambda": 2, "gamma": 2, "density": 2, "mean": 3, "std": 3, "rstd": 3, "range": 3}      # how many entries follow the name of a limit
+
+
+def _checked(q) -> tuple:
+    """a limit in the form of the help text above; a slip comes back in words and never as an empty answer"""
+    if not isinstance(q, (tuple, list)) or not q or q[0] not in FORMS:
+        raise ValueError(f"unknown limit {q!r}; a limit is a tuple that begins with one of: {', '.join(FORMS)} (help(elek.screen) shows each)")
+    q, n = tuple(q), FORMS[q[0]]
+    if n == 3 and (len(q) < 2 or q[1] not in P):
+        raise ValueError(f"{q!r}: name a property after {q[0]!r}, one of: {', '.join(P)}")
+    q = q + (None,) * (n + 1 - len(q)) if n > 1 else q                   # ("density", ">5") has no upper end
+    while len(q) > n + 1 and q[-1] is None:                              # ("entropy", ">=1.5", None) has one end only
+        q = q[:-1]
+    if len(q) != n + 1:
+        raise ValueError(f"{q!r}: {q[0]!r} takes {n} entries, for example {('mean', 'vec', None, '<6.87') if n == 3 else ('density', None, '<8') if n == 2 else ('omega', '>=1.1') if q[0] != 'hhi' else ('hhi', '<=4500')}")
+    ends = {1: ((None, q[1]) if q[0] == "hhi" else (q[1], None)), 2: q[1:], 3: q[2:]}[n]
+    try:
+        lo, hi = lim(ends[0], "lo"), lim(ends[1], "hi")
+    except (ValueError, ZeroDivisionError):
+        raise ValueError(f"{q!r}: a lower end is a number or a text like '>=1.1', an upper end a number or a text like '<6.6', None for no end") from None
+    if lo is None and hi is None:
+        raise ValueError(f"{q!r} limits nothing")
+    if lo is not None and hi is not None and lo[0] > hi[0]:
+        raise ValueError(f"{q!r}: the lower end lies above the upper one, no alloy can pass")
+    return q
 
 
 def engine() -> str:
@@ -75,21 +102,36 @@ class Answer:
 
 class Screen:
     """All alloys of `parts` metals out of `metals` (symbols, or a number: the first n of the manuscript), with amounts in steps of one `grid`-th;
-    every metal takes at least `smallest` and at most `largest` steps."""
+    every metal takes at least `smallest` and at most `largest` steps. parts: 3 to 8."""
 
     def __init__(self, metals: Sequence[str] | int = 40, parts: int = 5, grid: int = 20, smallest: int = 1, largest: int | None = None, limits: Sequence[tuple] = ()):
+        if isinstance(metals, int) and not 1 <= metals <= 40:
+            raise ValueError(f"metals = {metals}: a list of symbols, or a number from 1 to 40")
         pool = questions.pool(metals) if isinstance(metals, int) else list(metals)
+        bad = [x for x in pool if x not in SYM]
+        if bad or len(set(pool)) < len(pool):
+            raise ValueError(f"no data for {', '.join(map(repr, bad))}; symbols are written like 'Ti'" if bad else "every metal once, please")
+        if not 3 <= parts <= 8 or parts > len(pool):
+            raise ValueError(f"parts = {parts}: an alloy has 3 to 8 metals, and not more than the library names ({len(pool)})")
+        if not (isinstance(grid, int) and isinstance(smallest, int) and smallest >= 1 and grid >= parts * smallest) or largest is not None and largest * parts < grid:
+            raise ValueError(f"no alloy of {parts} metals adds up to {grid} steps with {smallest} to {largest or grid} steps of each")
         self.metals = sorted(pool, key=lambda s: (P["vec"][0][SYM.index(s)], SYM.index(s)))
         self.parts, self.grid, self.smallest, self.largest, self.limits = parts, grid, smallest, largest, list(limits)
 
     def where(self, *limits: tuple | str) -> "Screen":
         """The same library with further limits; a string names a rule of RULES or DESIGN"""
-        more = [x for q in limits for x in ((RULES | DESIGN)[q] if isinstance(q, str) else [q])]
+        named = RULES | DESIGN
+        for q in limits:
+            if isinstance(q, str) and q not in named:
+                raise ValueError(f"unknown rule {q!r}; choose one of: {', '.join(named)}")
+        more = [x for q in limits for x in (named[q] if isinstance(q, str) else [_checked(q)])]
         return Screen(self.metals, self.parts, self.grid, self.smallest, self.largest, self.limits + more)
 
     def _run(self, method: str, threads: int | None, show: int, tables: tuple | None) -> Answer:
         if not self.limits:
             raise ValueError("give at least one limit, for example where('omega rule')")
+        if method not in METHODS:
+            raise ValueError(f"unknown method {method!r}; choose one of: {', '.join(METHODS)}")
         exe, threads = engine(), threads or os.cpu_count() or 1
         fd, path = tempfile.mkstemp(suffix=".txt", prefix="elek_")
         os.close(fd)
@@ -110,8 +152,8 @@ class Screen:
         return self._run(method, threads, 0, None)
 
     def list(self, n: int = 10, threads: int | None = None) -> Answer:
-        """The same with the first n answers and a fingerprint of the whole set"""
-        return self._run("search", threads, max(1, n), None)
+        """The same with n of the answers, always the same ones, and a fingerprint of the whole set. More threads are faster, but which answers are listed then changes from run to run"""
+        return self._run("search", threads or 1, max(1, n), None)
 
     def certain(self, radii: float = 1.0, enthalpies: float = 2.0, threads: int | None = None) -> Answer:
         """Alloys that meet every limit for each table whose radii are off by at most `radii` pm (root mean square over the atoms) and whose pair enthalpies are off by

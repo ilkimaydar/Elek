@@ -42,6 +42,15 @@ def main():
     check(f"certain {lo} <= pass {mid} <= possible {hi}", lo <= mid <= hi and lo < hi)
     r = s.list(5)
     check("listed alloys add up to 100 percent", len(r.alloys) == 5 and all(abs(sum(x.values()) - 100) < 1e-9 for x in r.alloys))
+    check("the same alloys are listed again", r.alloys == s.list(5).alloys)
+    said, w = 0, lambda *q: s.where(q)      # noqa: E731
+    for bad in (lambda: s.where("omega rules"), lambda: s.count("prefix"), lambda: Screen(["Ti", "Xx", "Fe"], parts=3), lambda: Screen(12, parts=9), lambda: Screen(12, grid=0), lambda: w("density", "light"), lambda: w("hardness", ">=300"),
+                lambda: w("density", ">9", "<5"), lambda: w("mean", "weight", None, "<6"), lambda: w("delta", None, None), lambda: Screen(12, grid=20, largest=3)):
+        try:
+            bad()
+        except ValueError as e:
+            said += len(str(e)) > 20
+    check(f"a wrong rule, method, metal, size or limit is refused in words, {said} of 11", said == 11)
     check("published rules are at hand: " + ", ".join(list(RULES)[:5]), len(RULES) >= 10)
     print(f"elek {__version__}: {sum(ok)} of {len(ok)} checks passed")
     return 0 if all(ok) else 1

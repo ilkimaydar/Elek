@@ -50,10 +50,10 @@ if ONLY != 'figs':
     write('table_times.csv', [dict(kind='selective' if q in SEL else 'control' if q in CTRL else 'broad', question=LAB[q], share_percent='–' if q in TOP else 100 * f(r['share']), ours_s=num(r, 'ours_s'), prefix_s=num(r, 'prefix_s'), scan_s=num(r, 'scan_s'), trees_s='–' if r['paired_trees_s'] == '' else f(r['paired_trees_s']), ratio=num(r, 'ratio')) for q in SEL + BROAD + CTRL for r in [BEST.get(('G100', q))] if r])
     write('table_all.csv', [dict(kind='selective' if q in SEL else 'broad', question=LAB[q], library=LIB[l], code=l, ours_s=r['ours_s'], best_rival=r['best_rival'], best_rival_s=r['best_rival_s'], ratio=r['ratio']) for q in SEL + BROAD for l in LIB for r in [BEST.get((l, q))] if r and r['ours_s'] != ''])  # without a baseline the speedup stays empty
     O = []; Y_ = {(r['question'], r['method']): r for r in TIMES if r['library'] == 'G100' and r['finished'] == '1'}
-    for q in ('running question', 'light bcc', 'omega rule', 'Omega and fcc') + tuple(CTRL):
+    for q in ('running question', 'light fcc', 'light bcc', 'narrow refractory', 'omega rule', 'Omega and fcc', 'glass region') + tuple(CTRL):  # three more since MAT-F2
         z = [Y_.get((q, m)) for m in ('paired trees', 'ours', 'prefix search')]
         if None in z: print('no complete row for the paired trees:', q); continue
-        O.append(dict(kind='control' if q in CTRL else 'with a limit on Omega', question=LAB[q], trees_s=f(z[0]['wall_s']), ours_s=f(z[1]['wall_s']), prefix_s=f(z[2]['wall_s']), trees_cpu_s=f(z[0]['cpu_s']), ours_cpu_s=f(z[1]['cpu_s']), prefix_cpu_s=f(z[2]['cpu_s'])))
+        O.append(dict(kind='control' if q in CTRL else 'with a limit on Omega or the enthalpy', question=LAB[q], trees_s=f(z[0]['wall_s']), ours_s=f(z[1]['wall_s']), prefix_s=f(z[2]['wall_s']), trees_cpu_s=f(z[0]['cpu_s']), ours_cpu_s=f(z[1]['cpu_s']), prefix_cpu_s=f(z[2]['cpu_s'])))
     write('table_others.csv', O)
     # the queries that a program drew, in the order of the drawing
     W_ = rd('final_drawn_words.csv'); write('table_drawn.csv', [dict(number=int(r['number']), text=r['text'], share_percent=('0' if f(r['answers']) == 0 else 100 * f(r['share'])), ours_s=f(r['ours_s']), prefix_s=f(r['prefix_s']), ratio=f(r['ratio'])) for r in W_]); assert len(W_) == 28 and all(r['prefix_finished'] == '1' for r in W_)

@@ -2,17 +2,18 @@
 
 **Counts and lists the alloys that meet your design rules, in libraries that are too large to go through one by one, and gives the exact number.**
 
-Kept by Ilkim Aydar, University of the District of Columbia. A manuscript that describes the method is in preparation.
+Maintained by Ilkim Aydar, University of the District of Columbia. A manuscript that describes the method is in preparation.
 
 <!-- project: badges -->
 [![Code: MIT](https://img.shields.io/badge/Code-MIT-blue.svg)](LICENSE)
 [![verification](https://github.com/ilkimaydar/Elek/actions/workflows/ci.yml/badge.svg)](https://github.com/ilkimaydar/Elek/actions/workflows/ci.yml)
 [![Quickstart in Colab](https://img.shields.io/badge/Colab-Quickstart-F9AB00)](https://colab.research.google.com/github/ilkimaydar/Elek/blob/main/Elek_Quickstart.ipynb)
 [![Benchmarks in Colab](https://img.shields.io/badge/Colab-Benchmarks-F9AB00)](https://colab.research.google.com/github/ilkimaydar/Elek/blob/main/Elek_Benchmarks.ipynb)
-[![Demo](https://img.shields.io/badge/Hugging_Face-Demo-FFD21E)](https://huggingface.co/spaces/ilkimaydar/Elek-demo)
 <!-- end -->
 
 **Elek** (Turkish for "sieve") counts and lists the alloys that meet published design rules in libraries of up to trillions of compositions, exactly and without listing the library. A library holds every alloy of, for example, five out of forty metals with amounts in steps of one percent. Many rules compare every atom with the average of the alloy, so they cannot be added up from two halves, and a plain search has to touch every composition.
+
+<p align="center"><img src="results_elek/figures/slice.png" width="520" alt="A triangle of alloys of titanium, zirconium and niobium with fixed molybdenum and vanadium. Large boxes inside the allowed region are counted whole, boxes outside are dropped whole, and only small boxes along the three borders are tested alloy by alloy."></p>
 
 1. **An exact search over boxes** (`Screen.count`, `Screen.list`). Similar compositions form a box, every rule is bounded on the whole box, and a box that the bounds decide is counted or dropped as a whole. Only the others are divided. The answer is the same as that of a complete listing, whatever the limits are.
 2. **Alloys that pass for sure** (`Screen.certain`, `Screen.possible`). Tables of atomic radii and mixing enthalpies differ from source to source. The same search counts the alloys that pass for every table within stated errors, and those that pass for at least one.
@@ -25,10 +26,13 @@ python -m elek.selftest  # builds the search at the first use (half a minute), t
 ```
 
 ```python
-from elek import Screen, metals
+from elek import Screen
 
-library = Screen(metals(14), parts=5, grid=50)                           # five of 14 metals, steps of 2 percent
-light_bcc = library.where("omega rule", ("mean", "vec", None, "<6.87"), ("density", None, "<8"))
+metals = ["Al", "Ti", "V", "Cr", "Mn", "Fe", "Co", "Ni", "Cu", "Zr", "Nb", "Mo", "Hf", "Ta", "W"]      # name your own
+library = Screen(metals, parts=5, grid=50, smallest=3, largest=17)       # five of them, 6 to 34 percent of each, steps of 2 percent
+light_bcc = library.where("omega rule",                                  # a published rule for solid solutions
+                          ("mean", "vec", None, "<6.87"),                # valence electrons per atom, a rule for bcc
+                          ("density", None, "<8"))                       # g/cm3
 
 a = light_bcc.count()
 print(f"{a.count:,} of {a.library:,} alloys meet all limits ({a.seconds:.2f} s)")
@@ -37,23 +41,75 @@ for alloy in light_bcc.list(3).alloys:
     print(" ".join(f"{m}{p:g}" for m, p in alloy.items()))
 ```
 
+prints
+
+```text
+9,489,344 of 91,234,143 alloys meet all limits (0.09 s)
+7,238,484 of them for every table within 1 pm and 2 kJ/mol
+Al20 Ti14 V20 Nb12 Zr34
+Al18 Ti16 V20 Nb12 Zr34
+Al20 Ti16 V20 Nb10 Zr34
+```
+
+An alloy may have three to eight metals. The search is exact for the rule and the tables that you name; whether an alloy that passes is a good one is a question for the laboratory.
+
 ### In place of a loop over all compositions
 
 `RULES` holds the published rules with their signs as printed, `DESIGN` the longer queries of our experiments; your own limits are tuples (`help(elek.screen)` lists all of them). The methods that we compared with are part of the package, so you can run them on your own question:
 
 ```python
-from elek import METHODS, Screen, metals
+from elek import Screen, metals
 
-query = Screen(metals(12), parts=5, grid=40).where("omega rule", "bcc rule")
-for method in METHODS:
-    if method != "listing":                                              # the plain loop is for small libraries
-        a = query.count(method)
-        print(f"{method:14s} {a.count:,} alloys in {a.seconds:.2f} s")
+query = Screen(metals(14), parts=5, grid=100).where("light bcc")         # five of 14 metals in steps of 1 percent, eight limits
+for method in ("search", "corner test", "prefix search"):                # elek.METHODS has four more
+    a = query.count(method)
+    print(f"{method:14s} {a.count:,} of {a.library:,} alloys in {a.seconds:.2f} s")
 ```
+
+prints, on two processors,
+
+```text
+search         207,093 of 7,536,280,752 alloys in 0.03 s
+corner test    207,093 of 7,536,280,752 alloys in 0.28 s
+prefix search  207,093 of 7,536,280,752 alloys in 0.50 s
+```
+
+"Prefix search" is a depth-first listing that gives up partial alloys by bounds, and "corner test" the same with one of our bounds. On coarse grids and with broad rules all methods are level, see [Where it does not help](#where-it-does-not-help).
+
+## What we measured
+
+The main library holds every alloy of five out of 40 metals in steps of one percent, 2.48 trillion in all. Seconds on eight virtual processors, for queries that few alloys meet:
+
+| query | amounts of each metal | Elek | prefix search with one of our bounds | prefix search | join of two halves (paired trees) |
+|---|---|---|---|---|---|
+| Six limits of the designer | 1 to 96 percent | **4.1** | 44 | 83 | 46 |
+| Light fcc alloys | 1 to 96 percent | **1.9** | 14 | 28 | 31 |
+| Light bcc alloys | 1 to 96 percent | **2.5** | 20 | 86 | 53 |
+| Narrow refractory window | 1 to 96 percent | **0.26** | 4.4 | 20 | 22 |
+| Best 100, melting | 1 to 96 percent | **0.21** | 14 | 23 | – |
+| Best 100, low mass | 1 to 96 percent | **0.38** | 8.7 | 19 | – |
+| Six limits of the designer | 5 to 35 percent | **0.82** | 2.0 | 5.9 | 6.3 |
+| Light fcc alloys | 5 to 35 percent | 0.61 | **0.38** | 1.1 | 4.4 |
+| Light bcc alloys | 5 to 35 percent | 0.77 | **0.70** | 11 | 6.8 |
+| Narrow refractory window | 5 to 35 percent | **0.071** | 0.13 | 1.1 | 3.6 |
+| Best 100, melting | 5 to 35 percent | **0.071** | 0.23 | 0.50 | – |
+| Best 100, low mass | 5 to 35 percent | **0.11** | 0.14 | 0.50 | – |
+
+* **Selective queries take seconds.** With all amounts Elek is 11 to 111 times as fast as the faster of the prefix search and the paired trees. The boxes alone give a factor of 7.4 to 65 over a prefix search that already uses one of our bounds. On 28 queries that we had drawn at random, on 127 billion alloys, it is 1.5 to 23 times as fast. A published rule on its own takes one to three minutes. The search needs 37 MB of memory.
+* **Without small amounts the gain is small.** Many high-entropy alloys hold 5 to 35 percent of each metal. With such amounts the same queries run 1.9 to 15 times as fast as the faster of these two. Most of this comes from the one bound, and the prefix search with this bound beat our search in 22 of the 28 drawn queries.
+
+Every method gave the same counts. A second program that shares no code with the search confirmed the 2,740,276,679 answers of the first query on the whole main library, and one complete scan, which tests every alloy, took 5 minutes. All tables: [`results_elek/tables/tables.md`](results_elek/tables/tables.md).
+
+## Where it does not help
+
+* **Libraries in which every metal holds at least five percent.** There the boxes often cost more than they save. Try `count("corner test")` first, the prefix search with one of our bounds; even the plain prefix search was faster than our boxes in 12 of the 28 drawn queries.
+* **Coarse grids and queries that many alloys meet.** In steps of five percent there is little to gain: every set of metals is then tested whole, and the search differs from a plain prefix search by one added bound only.
+* **Limits on sums alone**, such as the entropy or the number of valence electrons. A join of two halves needs less processor time there in three of our four queries of this kind, and at full size the gap is wide: for the rule of high entropy on the main library it takes 21 seconds, the prefix search 88 and our search 114.
+* A query whose numbers would leave the exact range of the program is refused, never answered wrongly. Another table of the atomic radii gives other answers.
 
 ## Notebooks for Google Colab
 
-`Elek_Quickstart.ipynb` screens a library of a hundred million alloys in half a minute. `Elek_Benchmarks.ipynb` repeats our measurements: it counts the alloys of its main queries again, among them one on a library of trillions, and compares each count, one line each, PASS or FAIL. A processor is enough for both, and no sign-in to any service is needed.
+[`Elek_Quickstart.ipynb`](Elek_Quickstart.ipynb) screens a library of a hundred million alloys in half a minute. [`Elek_Benchmarks.ipynb`](Elek_Benchmarks.ipynb) repeats our measurements: it counts the alloys of its main queries again, among them one on a library of trillions, and compares each count, one line each, PASS or FAIL. A processor is enough for both, and no sign-in to any service is needed.
 
 ## Reproducing the experiments
 
@@ -62,7 +118,7 @@ for method in METHODS:
 | part | machine | time |
 |---|---|---|
 | package, verification, tables, figures | any Linux computer with two processors, AVX2 and g++ | minutes |
-| all runs | Google Colab, high-memory runtime without a graphics processor: 8 virtual processors (AMD EPYC 7B12), 51 GB of memory, Python 3.13, g++ 13.3 | see the table below |
+| all runs | Google Colab, high-memory runtime without a graphics processor: 8 virtual processors (AMD EPYC 7B12), 51 GB of memory, Python 3.13, g++ 13.3 | 195 minutes together |
 
 No graphics processor was used. The times that we measured depend on the vector unit of the processor (AVX2 or AVX-512); the counts do not.
 
@@ -77,17 +133,7 @@ python verify_elek_harness.py      # sources, counts that other programs confirm
 
 ### 2. The runs
 
-`python run_elek_benchmarks.py --list` names every run with its command, `--run NAME` starts one inside `study/`, the complete archive of the experiments.
-
-| run | what | minutes |
-|---|---|---|
-| S0 | random tests of every method before the runs | 4.7 |
-| S1 | main library of 2.48 trillion alloys | 26.8 |
-| S2 | drawn questions, all methods, coarse grids, published library | 24.3 |
-| S3 | counts for uncertain tables, rules in pairs, tests | 26.5 |
-| R1 | amounts of 5 to 35 percent of a metal, the prefix search with the corner test, paired trees, memory, a written list | 21.8 |
-| R2 | paired trees on the selective counts, all amounts and the usual range | 5.7 |
-| F1 | a test on the entropy added to the prefix search: six queries on 14 metals, one thread of another machine (Intel Xeon, 2.1 GHz) | 1.0 |
+[`results_elek/runs.md`](results_elek/runs.md) is the table of the 12 runs with their commands and minutes. `python run_elek_benchmarks.py --run NAME` starts one inside [`study/`](study), the complete archive of the experiments.
 
 ### 3. Tables and figures from the stored results
 
@@ -98,33 +144,21 @@ python plot_elek_figures.py        # results_elek/figures/*.pdf and *.png
 
 ## Results in this repository
 
-* `results_elek/tables/`: the numbers behind our tables and figures as CSV and JSON, `tables.json` (how each table is printed), `tables.md`.
-* `results_elek/figures/`: our figures.
-* `study/results/`: what every run wrote, with one row per query, method and repetition (not only means).
-* `study/recounts/`: programs that count by other means and share no code with the search.
-
-## What we measured
-
-The main library holds every alloy of five out of 40 metals in steps of one percent, 2.48 trillion in all. The machine has eight virtual processors.
-
-* **Selective queries take seconds.** Six queries that few alloys meet need 0.2 to 4.3 seconds, 10 to 129 times less than the faster of a prefix search and a join of two halves (paired trees). The boxes alone give a factor of 8.5 to 70 over a prefix search that already uses one of our bounds. A published rule on its own takes minutes. The search needs 37 MB of memory.
-* **Without small amounts the gain is small.** Many high-entropy alloys hold 5 to 35 percent of each metal. In this range the same six queries run 1.9 to 16 times as fast as the faster of these two, and most of this comes from the one bound. Of 28 queries that we had drawn at random, the prefix search with this bound was the fastest in more than half: it beat our search in 22 of them.
+* [`results_elek/tables/`](results_elek/tables): the numbers behind our tables and figures as CSV and JSON, `tables.json` (how each table is printed), `tables.md`.
+* [`results_elek/figures/`](results_elek/figures): our figures.
+* [`study/results/`](study/results): what every run wrote, with one row per query, method and repetition (not only means).
+* [`study/recounts/`](study/recounts): programs that count by other means and share no code with the search.
 
 ## Structure
 
-* `elek/`: the package. `screen.py` (libraries, limits, answers), `engine/` (the search `cj.hpp` and its rivals, C++17), `mkquery.py` (limits into whole numbers), `eltab.py` and `tables/` (properties of the elements), `questions.py` (all queries and libraries of the experiments), `selftest.py`.
-* `study/`: programs, plans, tests and results of the experiments; start with `study/README.md` and `study/DATA_SOURCES.md` (addresses, versions, checksums and licences of all public data).
-* `project.json` with name, author, version and addresses; `sync_metadata.py` writes them into all other files.
-* `verify_elek_theory.py`, `verify_elek_harness.py`, `run_elek_benchmarks.py`, `export_elek_tables.py`, `plot_elek_figures.py`, `figures/` (one program per figure), `tests/` (counts and lists against a plain loop, for small libraries and limits that hypothesis draws, `python -m pytest tests`).
+* [`elek/`](elek): the package. `screen.py` (libraries, limits, answers), `engine/` (the search `cj.hpp` and its rivals, C++17), `mkquery.py` (limits into whole numbers), `eltab.py` and `tables/` (properties of the elements), `questions.py` (all queries and libraries of the experiments), `selftest.py`.
+* [`study/`](study): programs, plans, tests and results of the experiments; start with [`study/README.md`](study/README.md) and [`study/DATA_SOURCES.md`](study/DATA_SOURCES.md) (addresses, versions, checksums and licences of all public data).
+* [`project.json`](project.json) with name, author, version and addresses; [`sync_metadata.py`](sync_metadata.py) writes them into all other files.
+* [`verify_elek_theory.py`](verify_elek_theory.py), [`verify_elek_harness.py`](verify_elek_harness.py), [`run_elek_benchmarks.py`](run_elek_benchmarks.py), [`export_elek_tables.py`](export_elek_tables.py), [`plot_elek_figures.py`](plot_elek_figures.py), [`figures/`](figures) (one program per figure), [`tests/`](tests) (counts and lists against a plain loop, for small libraries and limits that hypothesis draws, `python -m pytest tests`).
 
-## Where it does not help
+## Questions and faults
 
-* **Libraries in which every metal holds at least five percent.** There the boxes often cost more than they save. Try `count("corner test")` first, the prefix search with one of our bounds; even the plain prefix search was faster than our boxes in 12 of the 28 drawn queries.
-* **Coarse grids and queries that many alloys meet.** The search gains most where few alloys pass. In steps of five percent there is little to gain: every set of metals is then tested whole, and the search differs from a plain prefix search by one added bound only.
-* **Limits on the entropy, against a better prefix search.** Our prefix search checks such a limit on complete alloys only. With a test on parts of alloys (`study/code/entropy_test.patch`, tried after the other runs, once, on 14 metals) it is 2.1 times as fast on our query *high entropy*, where our search then takes 1.2 times as long as the prefix search. On the drawn query with the largest speedup our lead falls from 44 to 19. The package and all tables hold the form without this test.
-* **Limits on sums alone.** Older joins of two halves answer them as well or better.
-* **The rules themselves.** The search is exact for the rule and the table of the elements that you name. Whether an alloy that passes is a good one is a question for the laboratory, and another table of radii gives other answers.
-* A query whose numbers would leave the exact range of the program is refused, never answered wrongly.
+Open an issue at https://github.com/ilkimaydar/Elek/issues with the query, the output and the versions of Python, numpy and g++, or write to ilkim.aydar@udc.edu.
 
 ## Citation
 
@@ -143,7 +177,7 @@ The main library holds every alloy of five out of 40 metals in steps of one perc
 
 ## Licence
 
-Programs: [MIT](LICENSE). Texts, plans, figures and results: [CC BY 4.0](LICENSE-TEXTS.md). The tables of the elements in `elek/tables/` come from matminer 0.10.1 and keep its licence, which lies beside them. `THIRD_PARTY.md` lists all parts that follow the work of others.
+Programs: [MIT](LICENSE). Texts, plans, figures and results: [CC BY 4.0](LICENSE-TEXTS.md). The tables of the elements in [`elek/tables/`](elek/tables) come from matminer 0.10.1 and keep its licence, which lies beside them. [`THIRD_PARTY.md`](THIRD_PARTY.md) lists all parts that follow the work of others.
 
 ## How it was made
 

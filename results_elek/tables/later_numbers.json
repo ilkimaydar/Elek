@@ -87,30 +87,6 @@
   "note": "Omega and bcc, counted in whole boxes",
   "status": "final"
  },
- "trees.range.cpu.floor": {
-  "value": 3,
-  "round": "word",
-  "unit": "ratio",
-  "source": "results_elek/tables/later_rows.csv",
-  "note": "smallest of four queries, rounded down",
-  "status": "final"
- },
- "trees.build.min": {
-  "value": 0.3040624653613718,
-  "round": "pct0",
-  "unit": "fraction",
-  "source": "results_elek/tables/later_rows.csv",
-  "note": "four selective counts, smallest",
-  "status": "final"
- },
- "trees.build.max": {
-  "value": 0.7511972673276252,
-  "round": "pct0",
-  "unit": "fraction",
-  "source": "results_elek/tables/later_rows.csv",
-  "note": "largest",
-  "status": "final"
- },
  "range.window.ours": {
   "value": 30.03359,
   "round": ".0f",
@@ -159,84 +135,12 @@
   "note": "Lambda rule",
   "status": "final"
  },
- "boxes.cells.min": {
-  "value": 7.703978130720414,
-  "round": ".1f",
-  "unit": "ratio",
-  "source": "results_elek/tables/table_main.csv",
-  "note": "our time from the first session, corner test from a later one, smallest",
-  "status": "final"
- },
- "boxes.cells.max": {
-  "value": 66.04162052417867,
-  "round": ".0f",
-  "unit": "ratio",
-  "source": "results_elek/tables/table_main.csv",
-  "note": "largest",
-  "status": "final"
- },
  "drawn.ent.n": {
   "value": 11,
   "round": "d",
   "unit": "queries",
   "source": "results_elek/tables/table_drawn.csv",
   "note": "drawn queries with a limit on the entropy",
-  "status": "final"
- },
- "enttest.control": {
-  "value": 2.1261729596076284,
-  "round": ".1f",
-  "unit": "ratio",
-  "source": "results_elek/tables/prefix_entropy.json",
-  "note": "control High entropy",
-  "status": "final"
- },
- "enttest.drawn": {
-  "value": 2.3448655637225557,
-  "round": ".1f",
-  "unit": "ratio",
-  "source": "results_elek/tables/prefix_entropy.json",
-  "note": "drawn query 10",
-  "status": "final"
- },
- "enttest.other.min": {
-  "value": 0.9722201726555005,
-  "round": ".1f",
-  "unit": "ratio",
-  "source": "results_elek/tables/prefix_entropy.json",
-  "note": "the four other queries with a limit on the entropy, smallest",
-  "status": "final"
- },
- "enttest.other.max": {
-  "value": 1.428440029433407,
-  "round": ".1f",
-  "unit": "ratio",
-  "source": "results_elek/tables/prefix_entropy.json",
-  "note": "largest",
-  "status": "final"
- },
- "enttest.control.ours": {
-  "value": 1.2323929389351655,
-  "round": ".1f",
-  "unit": "ratio",
-  "source": "results_elek/tables/prefix_entropy.json",
-  "note": "control High entropy, our search over the prefix search with the test",
-  "status": "final"
- },
- "enttest.drawn.ours": {
-  "value": 18.60114010866661,
-  "round": ".0f",
-  "unit": "ratio",
-  "source": "results_elek/tables/prefix_entropy.json",
-  "note": "drawn query 10, prefix search with the test over ours",
-  "status": "final"
- },
- "enttest.drawn.before": {
-  "value": 43.61717288679077,
-  "round": ".0f",
-  "unit": "ratio",
-  "source": "results_elek/tables/prefix_entropy.json",
-  "note": "drawn query 10, prefix search without the test over ours",
   "status": "final"
  }
 }

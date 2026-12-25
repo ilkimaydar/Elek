@@ -1,0 +1,6 @@
+5bb14b0c995c8115e8acca397a1c2a9cc3d9ee36d085d77b2cf6bc50a3693281  cj.hpp
+0ecac292ebf7e79055e724306e45eb54e5e3b78bb6286f5872d3a0dc51b0dd09  main.cpp
+seed 1 cases 150 with answers 113 checks 2100 bad 0 | alloys tested by the prefix search with the entropy test 27625149 without 35197800
+seed 2 cases 150 with answers 112 checks 2100 bad 0 | alloys tested by the prefix search with the entropy test 22120094 without 39403320
+seed 3 cases 150 with answers 101 checks 2100 bad 0 | alloys tested by the prefix search with the entropy test 24106984 without 31978366
+seed 20261225 cases 60 nonempty 42 with table tolerance 9 refused 0 checks 1290 bad 0 limits 133 {'lambda': 19, 'std': 14, 'gamma': 12, 'entropy': 10, 'rstd': 7, 'omega': 10, 'hmix': 10, 'mean': 16, 'delta': 10, 'density': 7, 'hhi': 9, 'range': 9}

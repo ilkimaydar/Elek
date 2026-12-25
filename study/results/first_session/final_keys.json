@@ -1,0 +1,1431 @@
+{
+ "law.tenth": {
+  "value": 4.3094818207857095,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "law.tenth.lo": {
+  "value": 2.984411868349319,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "law.tenth.hi": {
+  "value": 5.768328278123193,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "law.hundredth": {
+  "value": 5.444244985335174,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "law.hundredth.lo": {
+  "value": 4.268882697210254,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "law.hundredth.hi": {
+  "value": 7.1852911514067666,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "law.thousandth": {
+  "value": 6.877811461551363,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "law.thousandth.lo": {
+  "value": 5.3200446415502745,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "law.thousandth.hi": {
+  "value": 11.62655434284647,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "law.tenthousandth": {
+  "value": 8.688861472631734,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "law.tenthousandth.lo": {
+  "value": 6.485693564923286,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "law.tenthousandth.hi": {
+  "value": 20.540117326977963,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "law.slope": {
+  "value": -0.10151260675490864,
+  "round": ".2f",
+  "unit": "exponent",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "law.r": {
+  "value": -0.5738016679203245,
+  "round": ".2f",
+  "unit": "correlation",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "random.n": {
+  "value": 28,
+  "round": "d",
+  "unit": "queries",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "random.broad": {
+  "value": 14,
+  "round": "d",
+  "unit": "queries",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "random.median": {
+  "value": 5.170772315128646,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "random.min": {
+  "value": 1.8801444102834632,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "random.max": {
+  "value": 40.70893202935577,
+  "round": ".0f",
+  "unit": "ratio",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "random.empty.n": {
+  "value": 2,
+  "round": "d",
+  "unit": "queries",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "random.empty": {
+  "value": 24.43256681168428,
+  "round": ".0f",
+  "unit": "ratio",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "lib.m100": {
+  "value": 126.667488024,
+  "round": ".0f",
+  "unit": "billion",
+  "source": "results/final_drawn.csv",
+  "status": "final"
+ },
+ "random.wins": {
+  "value": 28,
+  "round": "d",
+  "unit": "queries",
+  "source": "results/final_drawn.csv",
+  "status": "final"
+ },
+ "random.narrow": {
+  "value": 14,
+  "round": "d",
+  "unit": "queries",
+  "source": "results/final_drawn.csv",
+  "status": "final"
+ },
+ "random.narrow.median": {
+  "value": 14.114633562887033,
+  "round": ".0f",
+  "unit": "ratio",
+  "source": "results/final_drawn.csv",
+  "status": "final",
+  "note": "drawn queries that keep at most one percent of the library"
+ },
+ "random.broad.median": {
+  "value": 3.3773082277401887,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/final_drawn.csv",
+  "status": "final",
+  "note": "drawn queries that keep more than one percent"
+ },
+ "random.spread.n": {
+  "value": 8,
+  "round": "d",
+  "unit": "queries",
+  "source": "results/final_drawn.csv",
+  "status": "final",
+  "note": "drawn queries with a limit on the spread of the electronegativity"
+ },
+ "random.spread.median": {
+  "value": 15.305009812728443,
+  "round": ".0f",
+  "unit": "ratio",
+  "source": "results/final_drawn.csv",
+  "status": "final"
+ },
+ "random.rest.median": {
+  "value": 4.217191536154412,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/final_drawn.csv",
+  "status": "final"
+ },
+ "law.thousandth.without": {
+  "value": 8.907004078344391,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/final_drawn.csv",
+  "status": "final",
+  "note": "after the fact: the line without the query that has two answers"
+ },
+ "random.two": {
+  "value": 1,
+  "round": "d",
+  "unit": "queries",
+  "source": "results/final_drawn.csv",
+  "status": "final"
+ },
+ "final.run.answers": {
+  "value": 2740276679,
+  "round": ",d",
+  "unit": "alloys",
+  "source": "results/final_best.csv",
+  "status": "final"
+ },
+ "run.seconds": {
+  "value": 4.29748,
+  "round": ".1f",
+  "unit": "s",
+  "source": "results/final_best.csv",
+  "status": "final"
+ },
+ "final.run.prefix": {
+  "value": 86.15626,
+  "round": ".0f",
+  "unit": "s",
+  "source": "results/final_best.csv",
+  "status": "final"
+ },
+ "final.rules.max": {
+  "value": 179.22358,
+  "round": ".0f",
+  "unit": "s",
+  "source": "results/final_best.csv",
+  "status": "final"
+ },
+ "final.selective.max": {
+  "value": 4.29748,
+  "round": ".1f",
+  "unit": "s",
+  "source": "results/final_best.csv",
+  "status": "final"
+ },
+ "final.selective.min": {
+  "value": 0.21672,
+  "round": ".1f",
+  "unit": "s",
+  "source": "results/final_best.csv",
+  "status": "final"
+ },
+ "final.selective.prefix.min": {
+  "value": 22.39451,
+  "round": ".0f",
+  "unit": "s",
+  "source": "results/final_best.csv",
+  "status": "final"
+ },
+ "final.selective.prefix.max": {
+  "value": 111.96439,
+  "round": ".0f",
+  "unit": "s",
+  "source": "results/final_best.csv",
+  "status": "final"
+ },
+ "final.speedup.running_question": {
+  "value": 20.04808864730028,
+  "round": ".0f",
+  "unit": "ratio",
+  "source": "results/final_best.csv",
+  "status": "final"
+ },
+ "final.speedup.light_bcc": {
+  "value": 45.12964388641448,
+  "round": ".0f",
+  "unit": "ratio",
+  "source": "results/final_best.csv",
+  "status": "final"
+ },
+ "final.speedup.light_fcc": {
+  "value": 15.634913158955285,
+  "round": ".0f",
+  "unit": "ratio",
+  "source": "results/final_best.csv",
+  "status": "final"
+ },
+ "final.speedup.narrow_refractory": {
+  "value": 78.35740353722824,
+  "round": ".0f",
+  "unit": "ratio",
+  "source": "results/final_best.csv",
+  "status": "final"
+ },
+ "final.speedup.hottest_100": {
+  "value": 129.12084717607974,
+  "round": ".0f",
+  "unit": "ratio",
+  "source": "results/final_best.csv",
+  "status": "final"
+ },
+ "final.speedup.lightest_100": {
+  "value": 51.59074364172503,
+  "round": ".0f",
+  "unit": "ratio",
+  "source": "results/final_best.csv",
+  "status": "final"
+ },
+ "final.speedup.Omega_and_fcc": {
+  "value": 3.31319084769838,
+  "round": ".0f",
+  "unit": "ratio",
+  "source": "results/final_best.csv",
+  "status": "final"
+ },
+ "six.g100": {
+  "value": 14.367552562914467,
+  "round": ".0f",
+  "unit": "ratio",
+  "source": "results/final_best.csv",
+  "status": "final",
+  "note": "geometric mean over the same six selective queries, steps of one percent"
+ },
+ "six.m100": {
+  "value": 29.628882615880517,
+  "round": ".0f",
+  "unit": "ratio",
+  "source": "results/final_best.csv",
+  "status": "final",
+  "note": "geometric mean over the same six selective queries, steps of one percent"
+ },
+ "six.b100": {
+  "value": 44.12788278557291,
+  "round": ".0f",
+  "unit": "ratio",
+  "source": "results/final_best.csv",
+  "status": "final",
+  "note": "geometric mean over the same six selective queries, steps of one percent"
+ },
+ "six.b100.min": {
+  "value": 15.634913158955285,
+  "round": ".0f",
+  "unit": "ratio",
+  "source": "results/final_best.csv",
+  "status": "final"
+ },
+ "six.b100.max": {
+  "value": 129.12084717607974,
+  "round": ".0f",
+  "unit": "ratio",
+  "source": "results/final_best.csv",
+  "status": "final"
+ },
+ "broad.b100.n": {
+  "value": 3,
+  "round": "d",
+  "unit": "queries",
+  "source": "results/final_best.csv",
+  "status": "final"
+ },
+ "broad.b100.min_s": {
+  "value": 70.65414,
+  "round": ".0f",
+  "unit": "s",
+  "source": "results/final_best.csv",
+  "status": "final"
+ },
+ "broad.b100.bcc": {
+  "value": 6.111867089168989,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/final_best.csv",
+  "status": "final"
+ },
+ "broad.b100.fcc": {
+  "value": 3.31319084769838,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/final_best.csv",
+  "status": "final"
+ },
+ "final.selective.speedup": {
+  "value": 44.12788278557291,
+  "round": ".0f",
+  "unit": "ratio",
+  "source": "results/final_best.csv",
+  "status": "final",
+  "note": "geometric mean over the six selective queries on the main library"
+ },
+ "rules.omega.library": {
+  "value": 0.16293539033014978,
+  "round": "pct0",
+  "unit": "fraction",
+  "source": "results/final_best.csv",
+  "status": "final"
+ },
+ "rules.omega.seconds": {
+  "value": 179.22358,
+  "round": ".0f",
+  "unit": "s",
+  "source": "results/final_best.csv",
+  "status": "final"
+ },
+ "coarse.n": {
+  "value": 16,
+  "round": "d",
+  "unit": "queries",
+  "source": "results/final_best.csv",
+  "status": "final"
+ },
+ "coarse.lost": {
+  "value": 1,
+  "round": "d",
+  "unit": "queries",
+  "source": "results/final_best.csv",
+  "status": "final"
+ },
+ "final.coarse.ratio": {
+  "value": 1.8287299826588475,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/final_best.csv",
+  "status": "final",
+  "note": "best baseline over ours, geometric mean, 40 metals in steps of five percent"
+ },
+ "coarse.min": {
+  "value": 0.9936114011917194,
+  "round": ".2f",
+  "unit": "ratio",
+  "source": "results/final_best.csv",
+  "status": "final"
+ },
+ "coarse.max.ratio": {
+  "value": 7.207485255642765,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/final_best.csv",
+  "status": "final"
+ },
+ "coarse.factor": {
+  "value": 0.546827584981173,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/final_best.csv",
+  "status": "final",
+  "note": "ours over best baseline; only meaningful above one"
+ },
+ "coarse.close": {
+  "value": 3,
+  "round": "d",
+  "unit": "queries",
+  "source": "results/final_best.csv",
+  "status": "final",
+  "note": "within two percent of the best baseline"
+ },
+ "fastest.g100": {
+  "value": 16,
+  "round": "d",
+  "unit": "queries",
+  "source": "results/final_best.csv",
+  "status": "final"
+ },
+ "fastest.g100.n": {
+  "value": 16,
+  "round": "d",
+  "unit": "queries",
+  "source": "results/final_best.csv",
+  "status": "final"
+ },
+ "selective.max": {
+  "value": 0.025928903147723396,
+  "round": "pct1",
+  "unit": "fraction",
+  "source": "results/final_best.csv",
+  "status": "final"
+ },
+ "growth.library": {
+  "value": 971.2012383900928,
+  "round": ".0f",
+  "unit": "ratio",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "growth.queries": {
+  "value": 16,
+  "round": "d",
+  "unit": "queries",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "growth.grows": {
+  "value": 16,
+  "round": "d",
+  "unit": "queries",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "ratio.g100.sel": {
+  "value": 12.241062244263231,
+  "round": ".0f",
+  "unit": "ratio",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "ratio.g100.sel.median": {
+  "value": 14.434210526315791,
+  "round": ".0f",
+  "unit": "ratio",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "ratio.g100.broad": {
+  "value": 3.5092793323788403,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "ratio.g100.broad.median": {
+  "value": 4.023106845376517,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "ratio.g20.sel": {
+  "value": 0.9633250194042252,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "ratio.g20.sel.median": {
+  "value": 1.0287907869481765,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "ratio.g20.broad": {
+  "value": 1.3056379928277058,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "ratio.g20.broad.median": {
+  "value": 1.283132530120482,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "ratio.p40.sel": {
+  "value": 1.8640944064215388,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "ratio.p40.sel.median": {
+  "value": 1.7369348209042865,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "ratio.p40.broad": {
+  "value": 1.801688815455428,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "ratio.p40.broad.median": {
+  "value": 1.8928113733062215,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "ratio.f4.sel": {
+  "value": 4.953822302484322,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "ratio.f4.sel.median": {
+  "value": 3.869370917841182,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "ratio.f4.broad": {
+  "value": 1.6061815614182127,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "ratio.f4.broad.median": {
+  "value": 1.53540335136021,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "ratio.b100.sel": {
+  "value": 44.12788278557291,
+  "round": ".0f",
+  "unit": "ratio",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "ratio.b100.sel.median": {
+  "value": 48.36019376406975,
+  "round": ".0f",
+  "unit": "ratio",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "ratio.b100.broad": {
+  "value": 4.499975789066385,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "ratio.b100.broad.median": {
+  "value": 4.712528968433684,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "ratio.m100.sel": {
+  "value": 29.628882615880517,
+  "round": ".0f",
+  "unit": "ratio",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "ratio.m100.sel.median": {
+  "value": 29.076792320033697,
+  "round": ".0f",
+  "unit": "ratio",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "limits.ours": {
+  "value": 32.487637362637365,
+  "round": ".0f",
+  "unit": "ratio",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "limits.prefix": {
+  "value": 9.909846217359894,
+  "round": ".0f",
+  "unit": "ratio",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "limits.scan": {
+  "value": 2.1379492422284887,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "gain.plain.g100": {
+  "value": 1.9592380413935249,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "gain.sets.g100": {
+  "value": 1.0218774889858697,
+  "round": ".2f",
+  "unit": "ratio",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "work.step": {
+  "value": 2327.3652297826993,
+  "round": "sig1",
+  "unit": "alloys",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "all.cells": {
+  "value": 166,
+  "round": "d",
+  "unit": "pairs",
+  "source": "results/final_best.csv",
+  "status": "final"
+ },
+ "all.prefix": {
+  "value": 132,
+  "round": "d",
+  "unit": "pairs",
+  "source": "results/final_best.csv",
+  "status": "final"
+ },
+ "all.scan": {
+  "value": 31,
+  "round": "d",
+  "unit": "pairs",
+  "source": "results/final_best.csv",
+  "status": "final"
+ },
+ "all.trees": {
+  "value": 3,
+  "round": "d",
+  "unit": "pairs",
+  "source": "results/final_best.csv",
+  "status": "final"
+ },
+ "all.range": {
+  "value": 0,
+  "round": "d",
+  "unit": "pairs",
+  "source": "results/final_best.csv",
+  "status": "final"
+ },
+ "trees.n": {
+  "value": 4,
+  "round": "d",
+  "unit": "queries",
+  "source": "results/final_best.csv",
+  "status": "final"
+ },
+ "trees.min": {
+  "value": 1.7023242126946256,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/final_best.csv",
+  "status": "final",
+  "note": "paired trees over the better of prefix search and scan, queries with Omega, 14 metals, steps of one percent"
+ },
+ "trees.max": {
+  "value": 3.345649705851997,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/final_best.csv",
+  "status": "final"
+ },
+ "trees.designer": {
+  "value": 0.64832,
+  "round": ".2f",
+  "unit": "s",
+  "source": "results/final_best.csv",
+  "status": "final"
+ },
+ "trees.controls.factor": {
+  "value": 1.5195215225898258,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/final_best.csv",
+  "status": "final",
+  "note": "largest factor between paired trees and our search on the four controls, either way"
+ },
+ "trees.controls.wins": {
+  "value": 1,
+  "round": "d",
+  "unit": "queries",
+  "source": "results/final_best.csv",
+  "status": "final",
+  "note": "controls on which the paired trees are the faster ones"
+ },
+ "spread.median": {
+  "value": 7.394575867482267,
+  "round": ".0f",
+  "unit": "percent",
+  "source": "results/final_times.csv",
+  "status": "final",
+  "note": "slowest over fastest of three runs, median over the cells on 14 metals and on the main library"
+ },
+ "controls.max": {
+  "value": 1.08417227743935,
+  "round": ".0f",
+  "unit": "ratio",
+  "source": "results/final_best.csv",
+  "status": "final"
+ },
+ "scan.estimate.minutes": {
+  "value": 4.875953220779221,
+  "round": ".0f",
+  "unit": "minutes",
+  "source": "results/final_best.csv",
+  "status": "final",
+  "note": "estimate: the main library at the rate of the scan on 14 metals, six limits of the designer"
+ },
+ "sample.max": {
+  "value": 0.01468936706805001,
+  "round": "pct1",
+  "unit": "fraction",
+  "source": "results/final_best.csv",
+  "status": "final",
+  "note": "alloys per second of the scan on 14 metals times our seconds on the main library, over the size of the library"
+ },
+ "path.rows": {
+  "value": 16380,
+  "round": ",d",
+  "unit": "rows",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "path.pairs": {
+  "value": 7.315446,
+  "round": ".1f",
+  "unit": "million",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "path.pairs_all": {
+  "value": 82.909008,
+  "round": ".1f",
+  "unit": "million",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "path.counted": {
+  "value": 593138944,
+  "round": ",.0f",
+  "unit": "alloys",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "path.counted_share": {
+  "value": 0.21645221029887107,
+  "round": "pct0",
+  "unit": "fraction",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "path.alone_share": {
+  "value": 0.004006925640907503,
+  "round": "pct2",
+  "unit": "fraction",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "store.answers": {
+  "value": 17734391460,
+  "round": ",d",
+  "unit": "alloys",
+  "source": "results/final_best.csv",
+  "status": "final"
+ },
+ "store.share": {
+  "value": 0.3292252321425163,
+  "round": "pct0",
+  "unit": "fraction",
+  "source": "results/final_best.csv",
+  "status": "final"
+ },
+ "final.store.scan": {
+  "value": 17.05292,
+  "round": ".0f",
+  "unit": "s",
+  "source": "results/final_best.csv",
+  "status": "final"
+ },
+ "final.store.seconds": {
+  "value": 9.34222,
+  "round": ".0f",
+  "unit": "s",
+  "source": "results/final_best.csv",
+  "status": "final"
+ },
+ "final.store.prefix": {
+  "value": 16.80647,
+  "round": ".0f",
+  "unit": "s",
+  "source": "results/final_best.csv",
+  "status": "final"
+ },
+ "final.store.designer": {
+  "value": 1.43255,
+  "round": ".1f",
+  "unit": "s",
+  "source": "results/final_best.csv",
+  "status": "final"
+ },
+ "final.store.designer.scan": {
+  "value": 7.98277,
+  "round": ".0f",
+  "unit": "s",
+  "source": "results/final_best.csv",
+  "status": "final"
+ },
+ "final.store.designer.answers": {
+  "value": 761281624,
+  "round": ",d",
+  "unit": "alloys",
+  "source": "results/final_best.csv",
+  "status": "final"
+ },
+ "final.store.seven": {
+  "value": 22.23144,
+  "round": ".0f",
+  "unit": "s",
+  "source": "results/final_best.csv",
+  "status": "final",
+  "note": "the designer's query on seven metals"
+ },
+ "final.store.eight": {
+  "value": 185.02046,
+  "round": ".0f",
+  "unit": "s",
+  "source": "results/final_best.csv",
+  "status": "final",
+  "note": "the designer's query on eight metals"
+ },
+ "final.second.loops": {
+  "value": 2.321461214660838,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/final_second_team.csv",
+  "status": "final",
+  "note": "seconds over those of our best baseline, geometric mean over the cells"
+ },
+ "final.second.enumeration": {
+  "value": 1.9766184556162503,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/final_second_team.csv",
+  "status": "final"
+ },
+ "final.second.cells": {
+  "value": 4,
+  "round": "d",
+  "unit": "cells",
+  "source": "results/final_second_team.csv",
+  "status": "final"
+ },
+ "final.second.best": {
+  "value": 0,
+  "round": "d",
+  "unit": "cells",
+  "source": "results/final_second_team.csv",
+  "status": "final",
+  "note": "cells in which one of their two programs beats our best baseline"
+ },
+ "final.certain.ratio": {
+  "value": 0.8450733710544047,
+  "round": ".2f",
+  "unit": "ratio",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "final.log.closest": {
+  "value": 1.138199831694081e-12,
+  "round": ".1e",
+  "unit": "relative distance",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "tables.certain0_5": {
+  "value": 0.8846823225233879,
+  "round": "pct0",
+  "unit": "fraction",
+  "source": "results/final_two_tables.csv",
+  "status": "final"
+ },
+ "tables.possible0_5": {
+  "value": 1.1174341968741492,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/final_two_tables.csv",
+  "status": "final"
+ },
+ "tables.fail0_5": {
+  "value": 0.10848508687235425,
+  "round": "pct1",
+  "unit": "fraction",
+  "source": "results/final_two_tables.csv",
+  "status": "final"
+ },
+ "tables.certain1": {
+  "value": 0.7628040527774382,
+  "round": "pct0",
+  "unit": "fraction",
+  "source": "results/final_two_tables.csv",
+  "status": "final"
+ },
+ "tables.possible1": {
+  "value": 1.2425489479391905,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/final_two_tables.csv",
+  "status": "final"
+ },
+ "tables.fail1": {
+  "value": 0.06491272466475007,
+  "round": "pct1",
+  "unit": "fraction",
+  "source": "results/final_two_tables.csv",
+  "status": "final"
+ },
+ "tables.missed1": {
+  "value": 0.0353646843611759,
+  "round": "pct1",
+  "unit": "fraction",
+  "source": "results/final_two_tables.csv",
+  "status": "final"
+ },
+ "tables.certain1_5": {
+  "value": 0.6277037367967171,
+  "round": "pct0",
+  "unit": "fraction",
+  "source": "results/final_two_tables.csv",
+  "status": "final"
+ },
+ "tables.possible1_5": {
+  "value": 1.372521000144054,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/final_two_tables.csv",
+  "status": "final"
+ },
+ "tables.fail1_5": {
+  "value": 0.0351415148872134,
+  "round": "pct1",
+  "unit": "fraction",
+  "source": "results/final_two_tables.csv",
+  "status": "final"
+ },
+ "tables.certain2": {
+  "value": 0.48393558376175444,
+  "round": "pct0",
+  "unit": "fraction",
+  "source": "results/final_two_tables.csv",
+  "status": "final"
+ },
+ "tables.possible2": {
+  "value": 1.5003577384777178,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/final_two_tables.csv",
+  "status": "final"
+ },
+ "tables.fail2": {
+  "value": 0.015607615065801661,
+  "round": "pct1",
+  "unit": "fraction",
+  "source": "results/final_two_tables.csv",
+  "status": "final"
+ },
+ "tables.missed2": {
+  "value": 0.0031534219167301814,
+  "round": "pct1",
+  "unit": "fraction",
+  "source": "results/final_two_tables.csv",
+  "status": "final"
+ },
+ "tables.certain3": {
+  "value": 0.22702609793601047,
+  "round": "pct0",
+  "unit": "fraction",
+  "source": "results/final_two_tables.csv",
+  "status": "final"
+ },
+ "tables.possible3": {
+  "value": 1.7271968496900507,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/final_two_tables.csv",
+  "status": "final"
+ },
+ "tables.fail3": {
+  "value": 0.0009333323638379687,
+  "round": "pct1",
+  "unit": "fraction",
+  "source": "results/final_two_tables.csv",
+  "status": "final"
+ },
+ "tables.missed3": {
+  "value": 3.752328835870955e-06,
+  "round": "pct1",
+  "unit": "fraction",
+  "source": "results/final_two_tables.csv",
+  "status": "final"
+ },
+ "tables.certain4": {
+  "value": 0.07388981594577312,
+  "round": "pct1",
+  "unit": "fraction",
+  "source": "results/final_two_tables.csv",
+  "status": "final"
+ },
+ "tables.possible4": {
+  "value": 1.8862013518168372,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/final_two_tables.csv",
+  "status": "final"
+ },
+ "tables.fail4": {
+  "value": 0.0,
+  "round": "pct1",
+  "unit": "fraction",
+  "source": "results/final_two_tables.csv",
+  "status": "final"
+ },
+ "tables.certain5": {
+  "value": 0.01425454129455845,
+  "round": "pct1",
+  "unit": "fraction",
+  "source": "results/final_two_tables.csv",
+  "status": "final"
+ },
+ "tables.possible5": {
+  "value": 1.963865365411413,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/final_two_tables.csv",
+  "status": "final"
+ },
+ "tables.fail5": {
+  "value": 0.0,
+  "round": "pct1",
+  "unit": "fraction",
+  "source": "results/final_two_tables.csv",
+  "status": "final"
+ },
+ "tables.certain6": {
+  "value": 0.0009580331315759998,
+  "round": "pct1",
+  "unit": "fraction",
+  "source": "results/final_two_tables.csv",
+  "status": "final"
+ },
+ "tables.possible6": {
+  "value": 1.9847753054961992,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results/final_two_tables.csv",
+  "status": "final"
+ },
+ "tables.fail6": {
+  "value": 0.0,
+  "round": "pct1",
+  "unit": "fraction",
+  "source": "results/final_two_tables.csv",
+  "status": "final"
+ },
+ "tables.missed6": {
+  "value": 0.0,
+  "round": "pct1",
+  "unit": "fraction",
+  "source": "results/final_two_tables.csv",
+  "status": "final"
+ },
+ "tables.fail": {
+  "value": 0.17039018259883343,
+  "round": "pct0",
+  "unit": "fraction",
+  "source": "results/final_two_tables.csv",
+  "status": "final"
+ },
+ "tables.missed": {
+  "value": 0.17039018259883343,
+  "round": "pct0",
+  "unit": "fraction",
+  "source": "results/final_two_tables.csv",
+  "status": "final"
+ },
+ "tables.accepted": {
+  "value": 24672944203,
+  "round": ",d",
+  "unit": "alloys",
+  "source": "results/final_two_tables.csv",
+  "status": "final"
+ },
+ "tables.rms": {
+  "value": 2.4329680091060215,
+  "round": ".1f",
+  "unit": "pm",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "designer.all1": {
+  "value": 0.7147612410856123,
+  "round": "pct0",
+  "unit": "fraction",
+  "source": "results/final_certain.csv",
+  "status": "final"
+ },
+ "designer.all2": {
+  "value": 0.4834442978522316,
+  "round": "pct0",
+  "unit": "fraction",
+  "source": "results/final_certain.csv",
+  "status": "final"
+ },
+ "designer.all6": {
+  "value": 0.04828745652365565,
+  "round": "pct0",
+  "unit": "fraction",
+  "source": "results/final_certain.csv",
+  "status": "final"
+ },
+ "designer.some1": {
+  "value": 1.3463477824240535,
+  "round": ".2f",
+  "unit": "ratio",
+  "source": "results/final_certain.csv",
+  "status": "final"
+ },
+ "designer.some2": {
+  "value": 1.7479283215109243,
+  "round": ".2f",
+  "unit": "ratio",
+  "source": "results/final_certain.csv",
+  "status": "final"
+ },
+ "designer.some6": {
+  "value": 2.71176255374029,
+  "round": ".2f",
+  "unit": "ratio",
+  "source": "results/final_certain.csv",
+  "status": "final"
+ },
+ "pairs.lambda_rejects_omega": {
+  "value": 0.8416711386781573,
+  "round": "pct0",
+  "unit": "fraction",
+  "source": "results/final_pairs.csv",
+  "status": "final"
+ },
+ "pairs.omega_rejects_lambda": {
+  "value": 0.30846156812956127,
+  "round": "pct0",
+  "unit": "fraction",
+  "source": "results/final_pairs.csv",
+  "status": "final"
+ },
+ "pairs.five.n": {
+  "value": 20,
+  "round": "d",
+  "unit": "pairs",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "pairs.five.over_half": {
+  "value": 10,
+  "round": "d",
+  "unit": "pairs",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "lib.p40": {
+  "value": 2.550439008,
+  "round": ".2f",
+  "unit": "billion",
+  "source": "results/final_pairs.csv",
+  "status": "final"
+ },
+ "agree.queries": {
+  "value": 549,
+  "round": ",d",
+  "unit": "queries",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "agree.checks": {
+  "value": 7585,
+  "round": ",d",
+  "unit": "comparisons",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "logtest.queries": {
+  "value": 275,
+  "round": "d",
+  "unit": "queries",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "logtest.rounded": {
+  "value": 122,
+  "round": "d",
+  "unit": "queries",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "digits.queries": {
+  "value": 332,
+  "round": "d",
+  "unit": "queries",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "digits.rounded": {
+  "value": 78,
+  "round": "d",
+  "unit": "queries",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "audit.boxes": {
+  "value": 248201,
+  "round": ",d",
+  "unit": "boxes",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "audit.alloys": {
+  "value": 869567960,
+  "round": ",d",
+  "unit": "alloys",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "tabtest.alloys": {
+  "value": 219921,
+  "round": ",.0f",
+  "unit": "alloys",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "tabtest.tables": {
+  "value": 10.99605,
+  "round": ".0f",
+  "unit": "million",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "tabtest.corners": {
+  "value": 3.96108,
+  "round": ".0f",
+  "unit": "million",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "tabtest.counts": {
+  "value": 432,
+  "round": ",.0f",
+  "unit": "counts",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "recount.n": {
+  "value": 5,
+  "round": "word",
+  "unit": "queries",
+  "source": "results/recounts_engine10.json",
+  "status": "final"
+ },
+ "recount.largest": {
+  "value": 7.536280752,
+  "round": ".1f",
+  "unit": "billion",
+  "source": "results/recounts_engine10.json",
+  "status": "final"
+ },
+ "final.fcc": {
+  "value": 392984768041,
+  "round": ",d",
+  "unit": "alloys",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "final.bcc": {
+  "value": 1646240427169,
+  "round": ",d",
+  "unit": "alloys",
+  "source": "results/final_numbers.json",
+  "status": "final"
+ },
+ "kd.alloys": {
+  "value": 102.070584,
+  "round": ".0f",
+  "unit": "million",
+  "source": "cloud/the baseline step/BENCH_REPORT.md",
+  "status": "final"
+ },
+ "kd.ms": {
+  "value": 3.7,
+  "round": ".1f",
+  "unit": "ms",
+  "source": "cloud/the baseline step/BENCH_REPORT.md",
+  "status": "final"
+ },
+ "kd.rival_ms": {
+  "value": 37,
+  "round": "d",
+  "unit": "ms",
+  "source": "cloud/the baseline step/BENCH_REPORT.md",
+  "status": "final"
+ },
+ "kd.bytes": {
+  "value": 16,
+  "round": "d",
+  "unit": "bytes",
+  "source": "cloud/the baseline step/BENCH_REPORT.md",
+  "status": "final"
+ },
+ "kd.main_tb": {
+  "value": 39.631832368128,
+  "round": ".0f",
+  "unit": "TB",
+  "source": "cloud/the baseline step/BENCH_REPORT.md",
+  "status": "final"
+ },
+ "run.hours": {
+  "value": 1.75325,
+  "round": ".1f",
+  "unit": "hours",
+  "source": "results/final_numbers.json",
+  "status": "final",
+  "note": "MAT-S0 to MAT-S3 and MAT-33"
+ }
+}

@@ -1,12 +1,15 @@
 file	sha256 of the file as it was used	difference
 DATA_SOURCES.md	ae07c4fc4e99b19b3fad69c26de39d0a5d9c444e9f41d954d77b15828f605fab	words replaced in comments and texts, the program is the same
-README.md	3f1f7d256d8db616032b8e07b12c8cae488b63400e78c4ac1f99f472dcb3925f	front page of the experiments, written for the public repository
+README.md	4732507d3b9c73cb48cb3ba81e6abcd0bbe7ba575bbf47253627856bcb5f6d7d	front page of the experiments, written for the public repository
 analysis/final_keys.py	3fff358c5de004ec5a37ee946b6c2c7c34e3fa162cbac97ff1fd8d8ee1705138	changed: name of a file
 analysis/final_questions.py	9c0cfa09fec5876e0bc4984351a59ec9a13050cb97eb184532dcf6d93bcf2107	words replaced in comments and texts, the program is the same
 analysis/final_tables.py	44e42bc5fe7aba7ca0619fc26df8af21eba852b1775cc2e1d6616f22b3039556	words replaced in comments and texts, the program is the same
-analysis/later_numbers.py	96ff77e2a4fbf16bad1942737bc5085f95445f9d836640139d179e4ec054e94f	paths of this repository
+analysis/later_numbers.py	69baf3dfffd5b309dece97002c68c5982ea2c925826f6476b81a9857dd2889ab	paths of this repository
+analysis/make_tables_2.py	e187c78abe76a677cd4f9654e3f7a659a9e58978d14c5f887cf29914c43caf96	paths of this repository
+analysis/merge_runs.py	f0c09b4035eb710986e7d03745bb39703987b6ee0d5e2bc5087827d1dcf3f77b	paths of this repository
 code/PLAN_MAT_R4.md	49a5e5ee6cd5e6a5f0480fdb3454921cc74d6aecdd2cc3d3a82340b5c65f190c	words replaced in comments and texts, the program is the same
 code/PLAN_MAT_S.md	e802c893584eb65b6b9f3978d4a8632c9347bc620ccd045dcbc56a8e94b10c21	words replaced in comments and texts, the program is the same
+code/cj.hpp	5bb14b0c995c8115e8acca397a1c2a9cc3d9ee36d085d77b2cf6bc50a3693281	words replaced in comments and texts, the program is the same
 code/entropy_test.patch	d40463a028efcc9a08fd9e18f8d92a8c2f6fe15c67c26e5f3a7850a4ec9d4ee5	names of working steps in the first two lines and in one comment left out
 code/kit/kit_main.cpp	8d8031fbab6c578a27cc8f7c1f18a389c48ddaece2292e367b87e86de308b03a	words replaced in comments and texts, the program is the same
 code/mkquery.py	9c3a31ec7a2f3e5be63db5e66e38550c5ce6bd90a5169f2ccbb7c13c19723e75	words replaced in comments and texts, the program is the same
@@ -15,12 +18,14 @@ code/questions.py	20348ab08d6d132051fc64e11610b276dc981a0ebdf04f3b6ada00dd98d7cf
 code/range.py	f64dec4511cca0c91982be2ac2716f928fd94fecc0016f3f7bca1d985c6ed644	words replaced in comments and texts, the program is the same
 code/short.py	98143cb5c3e05422b7ab79fa1cdb5ae9285a1a73b9e84287597e82cbc8c8c797	changed: name of a file
 code/test_agree.py	9b3c5faab45682126de3bf0034bec90b8d5360531011b64fd735e670bd59d29e	changed: scratch file in the folder of the system
+code/test_entropy.py	e4cca5f5ce14e9529de729e3ca79df107d14b2c98d9a437e2c4ea3e9b1f9890e	changed: scratch file in the folder of the system
 code/test_logs.py	3f1e899e3d61b35b98be4e279a77491cc165e3f9085136363793263f3780802c	changed: scratch file in the folder of the system
 code/test_rival.py	711be4bfbba944839a1036bc69196e5dff0bc14c597cc8e61b8b95243b6582f8	changed: scratch file in the folder of the system
 code/test_tables.py	1ddf30cecd267f83a60ba00a316befdf64e50decb589861a3d3cebc74566c5cd	changed: scratch file in the folder of the system
 code/test_wide.py	571dc7bf18c2bca164d42de4b71d17f0f73b89a6ce35915f4571f061fc504e8c	changed: scratch file in the folder of the system
 code/ties.py	b42a974673addc3aca80547e564928f762a718e4a8548fcae12744a631adc968	changed: scratch file in the folder of the system
 data/make_element_table.py	8b14ef4bcdde7ce7f197b135d18864dc2349c0e77512cc4ca2a389a7999bbfcc	words replaced in comments and texts, the program is the same
+plans/PLAN_F2.md	9a6bc4f72569d8faf79ba700cd740c87416419298f0e563e6f569605ea0e9003	changed: names of working steps and remarks on our text; names of working steps and remarks on our text; names of working steps and remarks on our text; names of working steps and remarks on our text; names of working steps and remarks on our text
 plans/PLAN_MAT-48.md	692346b3adabb2360edb5cc042a21d1816989ad0bf42e35c9aa319d2649b9c7d	words replaced in comments and texts, the program is the same
 plans/PLAN_MAT_R4.md	49a5e5ee6cd5e6a5f0480fdb3454921cc74d6aecdd2cc3d3a82340b5c65f190c	words replaced in comments and texts, the program is the same
 plans/PLAN_MAT_S.md	e802c893584eb65b6b9f3978d4a8632c9347bc620ccd045dcbc56a8e94b10c21	words replaced in comments and texts, the program is the same
@@ -28,17 +33,18 @@ plans/PLAN_MAT_S4.md	6532b50b87a00da3adb1bdebcb52b39c5308a784e37e3a7c2b9beec7fbf
 plans/PLAN_R1.md	4bafc0ca6125a3d0c9dc5ff343fcaaab86f02362d7adf999e4ea40c2b9cf7740	words replaced in comments and texts, the program is the same
 plans/PLAN_R2.md	706a2ab02995109ed63fc6f2df44fe761c93707bf92dc0f82964a36e6932228d	words replaced in comments and texts, the program is the same
 plans/PLAN_pilot.md	62e9aa50cda04721c16e59b90b0ab087645e78f08dc561a3d98d8fcb8da51272	words replaced in comments and texts, the program is the same
-plans/README.md	cfbe2dc282822b6e1634d073231ba5e7ccd96728674256d9b2d938bdd20ed5b7	words replaced in comments and texts, the program is the same
+plans/README.md	cfbe2dc282822b6e1634d073231ba5e7ccd96728674256d9b2d938bdd20ed5b7	changed: row for the last two runs
 recounts/gabski.py	c30e05884539581b8548ce911eab9493082e5f1cbf59134623e72a54c2aa1304	changed: scratch file in the folder of the system
 recounts/mat3_recount.cpp	895597e4e20c0da9b230dd09f303570fc337ab0b307ed6773ee0d52f82e38418	words replaced in comments and texts, the program is the same
 recounts/mat4_kelvin.cpp	a89c6cf60b25d795a4b09103cebb2373a49eb0f14a01450ab1d1bc8c8d19ad19	words replaced in comments and texts, the program is the same
 recounts/mat5_masses.cpp	67b6600749f4b7d8086478f04fa86cf261f1903494b9c702035fed6fd5cb6e19	words replaced in comments and texts, the program is the same
 recounts/rounding_count_test.py	988fdd4531fb8551be655443b9259f23a53ab1540e9cb230206d46585692d6d7	paths of this repository
+recounts/rounding_other_tests.py	8d4c1b74f97aba3e2705f03fc8761456d816179a42df56680d4203356335df18	changed: paths of this repository; names of working steps
 recounts/run_recounts.py	b903d2c68a66bb2ad523d9b8d25be4af578c67ce34fae6f5d5651ba73301f824	words replaced in comments and texts, the program is the same
 recounts/without_boxes/line2.cpp	521086080e09ca9d1a648b7c96042ff27505bbb1a267065570aeb2348b2832a5	words replaced in comments and texts, the program is the same
 results/F1_entropy_test/result.json	03bf9c8e7c9669147393b8f76afc8e154e53d7d0be2b1903c86fe2414d990307	name of the run
 results/S2_drawn_and_all_methods/result.json	2a7b28a7077813ed98ad05dc4c7a406629b33d592a90df2da4c7646b45392fbd	words replaced in comments and texts, the program is the same
 results/S2_drawn_and_all_methods/stdout_all.txt	9f9867106d9e8069927a892bed9c54162661798dacb24473269083cfe37eafad	words replaced in comments and texts, the program is the same
-results/final_keys.json	fd111d294054e6710fcd309d48d00363e9f35e3f26fcec7eabad7e97cc3ec5c9	words replaced in comments and texts, the program is the same
+results/first_session/final_keys.json	fd111d294054e6710fcd309d48d00363e9f35e3f26fcec7eabad7e97cc3ec5c9	words replaced in comments and texts, the program is the same
 results/line_counts.json	1e1350a7c76e50fa01b0d057c15bb8f1155325c6f102f511b3bc95d7584739ab	words replaced in comments and texts, the program is the same
 results/solver_check.json	9f162e2f78f18b4521e29a9c64b3135da2203b25894973ca7c3c218c7f313de1	words replaced in comments and texts, the program is the same

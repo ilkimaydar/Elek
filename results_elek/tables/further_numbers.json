@@ -32,15 +32,23 @@
   "status": "final"
  },
  "trees.cpu.min": {
-  "value": 7.7965212938219235,
+  "value": 5.56042526892796,
   "round": ".0f",
   "unit": "ratio",
   "source": "results_elek/tables/final_times.csv",
-  "note": "processor time of the paired trees over ours, four queries with Omega",
+  "note": "processor time of the paired trees over ours, all queries with a limit on Omega or the enthalpy that they ran on the small library",
+  "status": "final"
+ },
+ "trees.small.n": {
+  "value": 7,
+  "round": "word",
+  "unit": "queries",
+  "source": "results_elek/tables/final_times.csv",
+  "note": "queries with a limit on Omega or the enthalpy that the paired trees ran on the small library",
   "status": "final"
  },
  "trees.cpu.max": {
-  "value": 15.399438540204534,
+  "value": 50.71798859512701,
   "round": ".0f",
   "unit": "ratio",
   "source": "results_elek/tables/final_times.csv",
@@ -56,7 +64,7 @@
   "status": "final"
  },
  "trees.cpu.prefix.max": {
-  "value": 1.7288826386447387,
+  "value": 1.4546917175262941,
   "round": ".1f",
   "unit": "ratio",
   "source": "results_elek/tables/final_times.csv",
@@ -88,7 +96,7 @@
   "status": "final"
  },
  "join.min": {
-  "value": 10.00896860986547,
+  "value": 7.6055321707757075,
   "round": ".0f",
   "unit": "ratio",
   "source": "results_elek/tables/final_times.csv",
@@ -112,7 +120,7 @@
   "status": "final"
  },
  "coarse.five.lost": {
-  "value": 21,
+  "value": 19,
   "round": "d",
   "unit": "pairs",
   "source": "results_elek/tables/final_best.csv",
@@ -120,7 +128,7 @@
   "status": "final"
  },
  "coarse.five.worst": {
-  "value": 12.533396946564878,
+  "value": 5.153461812990723,
   "round": ".0f",
   "unit": "percent",
   "source": "results_elek/tables/final_best.csv",
@@ -128,7 +136,7 @@
   "status": "final"
  },
  "coarse.five.gm": {
-  "value": 1.5113203568396025,
+  "value": 1.5389003934290482,
   "round": ".1f",
   "unit": "ratio",
   "source": "results_elek/tables/final_best.csv",
@@ -152,7 +160,7 @@
   "status": "final"
  },
  "coarse.two.worst": {
-  "value": 18.63758389261747,
+  "value": 18.49636216653192,
   "round": ".0f",
   "unit": "percent",
   "source": "results_elek/tables/final_best.csv",
@@ -160,7 +168,7 @@
   "status": "final"
  },
  "coarse.none.n": {
-  "value": 3,
+  "value": 2,
   "round": "word",
   "unit": "queries",
   "source": "results_elek/tables/final_best.csv",
@@ -168,7 +176,7 @@
   "status": "final"
  },
  "coarse.upper.n": {
-  "value": 13,
+  "value": 14,
   "round": "d",
   "unit": "queries",
   "source": "results_elek/tables/final_best.csv",
@@ -176,7 +184,7 @@
   "status": "final"
  },
  "coarse.upper.gm": {
-  "value": 2.1002580188597144,
+  "value": 1.9614913437579728,
   "round": ".1f",
   "unit": "ratio",
   "source": "results_elek/tables/final_best.csv",
@@ -184,7 +192,7 @@
   "status": "final"
  },
  "plain.min": {
-  "value": 0.8021270068514162,
+  "value": 0.9782270606531882,
   "round": ".1f",
   "unit": "ratio",
   "source": "results_elek/tables/final_times.csv",
@@ -200,7 +208,7 @@
   "status": "final"
  },
  "plain.speedup": {
-  "value": 3.202292899890332,
+  "value": 3.41549288937479,
   "round": ".1f",
   "unit": "ratio",
   "source": "results_elek/tables/final_times.csv",
@@ -208,7 +216,7 @@
   "status": "final"
  },
  "plain.speedup.ours": {
-  "value": 5.831264084762957,
+  "value": 6.193852500198892,
   "round": ".1f",
   "unit": "ratio",
   "source": "results_elek/tables/final_times.csv",
@@ -224,7 +232,7 @@
   "status": "final"
  },
  "table.sel": {
-  "value": 0.5576498897132545,
+  "value": 0.6167907180385289,
   "round": "pct0",
   "unit": "fraction",
   "source": "results_elek/tables/final_times.csv",
@@ -263,8 +271,16 @@
   "note": "drawn queries whose limits are all separable",
   "status": "final"
  },
+ "drawn.smallest.sep": {
+  "value": 0,
+  "round": "d",
+  "unit": "flag",
+  "source": "results_elek/tables/final_drawn.csv",
+  "note": "one if the smallest speedup of the drawn queries belongs to a query with separable limits alone",
+  "status": "final"
+ },
  "random.empty.low": {
-  "value": 22.077302631578945,
+  "value": 19.61550387596899,
   "round": ".0f",
   "unit": "ratio",
   "source": "results_elek/tables/final_drawn.csv",
@@ -272,7 +288,7 @@
   "status": "final"
  },
  "random.two.ratio": {
-  "value": 17.897618052653574,
+  "value": 15.387793783169068,
   "round": ".0f",
   "unit": "ratio",
   "source": "results_elek/tables/final_drawn.csv",
@@ -280,7 +296,7 @@
   "status": "final"
  },
  "drawn.gm": {
-  "value": 6.5336761757967325,
+  "value": 5.400243764355875,
   "round": ".1f",
   "unit": "ratio",
   "source": "results_elek/tables/final_drawn.csv",
@@ -288,7 +304,7 @@
   "status": "final"
  },
  "drawn.gm.lo": {
-  "value": 4.79074244429284,
+  "value": 4.079412022996802,
   "round": ".1f",
   "unit": "ratio",
   "source": "results_elek/tables/final_drawn.csv",
@@ -296,7 +312,7 @@
   "status": "final"
  },
  "drawn.gm.hi": {
-  "value": 9.066950804675063,
+  "value": 7.235778472856092,
   "round": ".1f",
   "unit": "ratio",
   "source": "results_elek/tables/final_drawn.csv",
@@ -368,7 +384,7 @@
   "status": "final"
  },
  "six.b100.floor": {
-  "value": 15,
+  "value": 14,
   "round": "d",
   "unit": "ratio",
   "source": "results_elek/tables/final_best.csv",
@@ -376,7 +392,7 @@
   "status": "final"
  },
  "trees.cpu.floor": {
-  "value": 7,
+  "value": 5,
   "round": "word",
   "unit": "ratio",
   "source": "results_elek/tables/final_times.csv",

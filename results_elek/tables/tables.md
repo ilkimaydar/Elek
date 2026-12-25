@@ -1,30 +1,7 @@
 # Our tables
-Written by `export_elek_tables.py` from the files in this folder. "open": this run was not finished when the version was made.
+Written by `export_elek_tables.py` from the files in this folder.
 
-**table main** (`table_main.csv`)
-
-| Range | Query | Ours | Corner | Prefix | Trees | Speedup |
-|---|---|---|---|---|---|---|
-| All | Designer's six limits | 4.3 | 43 | 86 | 46 | 10.7 |
-|  | Light fcc alloys | 2.1 | 16 | 32 | 31 | 15.1 |
-|  | Light bcc alloys | 2.5 | 26 | 110 | 53 | 21.4 |
-|  | Narrow window | 0.32 | 5.5 | 25 | 23 | 70.6 |
-|  | Best 100, melting | 0.22 | 14 | 28 | – | 129.1 |
-|  | Best 100, low mass | 0.43 | 9.1 | 22 | – | 51.6 |
-|  | $\Omega$, size | 180 | – | – | – | – |
-|  | $\Omega$, size, fcc | 71 | – | 230 | – | 3.3 |
-|  | $\Omega$, size, bcc | 100 | – | 620 | – | 6.1 |
-| Usual | Designer's six limits | 0.79 | 1.9 | 6.0 | 6.3 | 7.6 |
-|  | Light fcc alloys | 0.60 | 0.39 | 1.1 | 4.5 | 1.9 |
-|  | Light bcc alloys | 0.76 | 0.69 | 11 | 6.9 | 9.1 |
-|  | Narrow window | 0.069 | 0.11 | 1.1 | 3.9 | 15.9 |
-|  | Best 100, melting | 0.076 | 0.24 | 0.56 | – | 7.3 |
-|  | Best 100, low mass | 0.095 | 0.13 | 0.47 | – | 5.0 |
-|  | $\Omega$, size | 48 | 41 | 88 | – | 1.8 |
-|  | $\Omega$, size, fcc | 16 | 13 | 18 | – | 1.1 |
-|  | $\Omega$, size, bcc | 26 | 28 | – | – | – |
-
-**table exact** (`table_exact.csv`)
+**our counts against other programs** (`table_exact.csv`)
 
 | Test | Number | Unit | Alloys listed | Wrong |
 |---|---|---|---|---|
@@ -33,9 +10,10 @@ Written by `export_elek_tables.py` from the files in this folder. "open": this r
 | A limit that needs more than 32 bits, against whole numbers | 332 | queries | – | 0 |
 | Boxes dropped or counted, opened and listed | 248,201 | boxes | 869,567,960 | 0 |
 | Recount by an independent program | 5 | queries | 12,324,670,512 | 0 |
+| Recount of the designer's query on the main library | 1 | query | 234,645,349,025 | 0 |
 | Closed form of Theorem 1 against random tables | 10,996,050 | tables | 219,921 | 0 |
 
-**table questions** (`table_questions.csv`)
+**our queries and their limits** (`table_questions.csv`)
 
 | Query | Limits |
 |---|---|
@@ -46,9 +24,9 @@ Written by `export_elek_tables.py` from the files in this folder. "open": this r
 | Four solid-solution rules | Ω at least 1.1; size mismatch at most 6.6 %; enthalpy between −11.6 and 3.2 kJ/mol; entropy over squared mismatch above 0.96; packing parameter below 1.175 |
 | Best 100, melting | Ω at least 1.1; size mismatch at most 6.6 %; electron count below 6.87; density below 9 g/cm³; the 100 alloys with the highest melting temperature |
 | Best 100, low mass | Ω at least 1.1; size mismatch at most 6.6 %; electron count below 6.87; melting temperature at least 2,273 K; the 100 alloys with the lowest mean molar mass |
-| $\Omega$, size | Ω at least 1.1; size mismatch at most 6.6 % |
-| $\Omega$, size, fcc | Ω at least 1.1; size mismatch at most 6.6 %; electron count at least 8 |
-| $\Omega$, size, bcc | Ω at least 1.1; size mismatch at most 6.6 %; electron count below 6.87 |
+| Ω, size | Ω at least 1.1; size mismatch at most 6.6 % |
+| Ω, size, fcc | Ω at least 1.1; size mismatch at most 6.6 %; electron count at least 8 |
+| Ω, size, bcc | Ω at least 1.1; size mismatch at most 6.6 %; electron count below 6.87 |
 | Enthalpy, size | Enthalpy between −11.6 and 3.2 kJ/mol; size mismatch below 6.6 % |
 | Entropy over size | Entropy over squared mismatch above 0.96 |
 | Packing | Packing parameter below 1.175 |
@@ -60,180 +38,183 @@ Written by `export_elek_tables.py` from the files in this folder. "open": this r
 | High entropy | Entropy above 1.5 R |
 | Density 6.5 | Density at most 6.5 g/cm³ |
 
-**table times** (`table_times.csv`)
+**seconds per query on 14 metals in steps of one percent, every method** (`table_times.csv`)
 
 | Query | Share (%) | Ours | Corner | Prefix | Scan | Trees | Speedup |
 |---|---|---|---|---|---|---|---|
-| Six limits of the designer | 0.040 | 0.015 | 0.095 | 0.19 | 0.89 | 0.65 | 13.3 |
-| Light fcc alloys | 0.00084 | 0.010 | 0.084 | 0.18 | 0.59 | – | 18.8 |
-| Light bcc alloys | 0.0027 | 0.017 | 0.111 | 0.34 | 0.83 | 0.70 | 20.3 |
-| Narrow refractory window | 0 | 0.015 | 0.028 | 0.09 | 0.64 | – | 6.3 |
+| Six limits of the designer | 0.040 | 0.015 | 0.095 | 0.19 | 0.89 | 0.65 | 13 |
+| Light fcc alloys | 0.00084 | 0.010 | 0.076 | 0.17 | 0.57 | 0.64 | 17 |
+| Light bcc alloys | 0.0027 | 0.018 | 0.087 | 0.28 | 0.84 | 0.70 | 16 |
+| Narrow window | 0 | 0.004 | 0.024 | 0.07 | 0.56 | 0.61 | 20 |
 | Four solid-solution rules | 0.33 | 0.094 | 0.421 | 0.44 | 0.90 | – | 4.7 |
-| Best 100, melting | – | 0.008 | 0.062 | 0.11 | 0.89 | – | 14.4 |
-| Best 100, low mass | – | 0.005 | 0.053 | 0.10 | 0.68 | – | 19.0 |
-| $\Omega$, size | 7.6 | 0.473 | 1.238 | 1.92 | 1.90 | 3.24 | 4.0 |
-| $\Omega$, size, fcc | 2.2 | 0.172 | 0.513 | 0.71 | 0.96 | 1.42 | 4.1 |
-| $\Omega$, size, bcc | 4.4 | 0.320 | 0.888 | 1.59 | 1.68 | – | 5.0 |
+| Best 100, melting | – | 0.008 | 0.062 | 0.11 | 0.89 | – | 14 |
+| Best 100, low mass | – | 0.005 | 0.053 | 0.10 | 0.68 | – | 19 |
+| Ω, size | 7.6 | 0.473 | 1.238 | 1.92 | 1.90 | 3.24 | 4.0 |
+| Ω, size, fcc | 2.2 | 0.172 | 0.513 | 0.71 | 0.96 | 1.42 | 4.1 |
+| Ω, size, bcc | 4.4 | 0.320 | 0.888 | 1.59 | 1.68 | – | 5.0 |
 | Enthalpy, size | 6.2 | 0.315 | 0.937 | 1.62 | 1.64 | – | 5.2 |
 | Entropy over size | 2.0 | 0.351 | 0.798 | 3.31 | 3.35 | – | 9.4 |
 | Packing | 7.1 | 0.075 | 0.102 | 0.10 | 0.59 | – | 1.3 |
 | Size alone | 19 | 0.429 | 0.831 | 1.55 | 1.53 | – | 3.6 |
 | Enthalpy alone | 21 | 0.547 | 0.935 | 0.92 | 0.94 | – | 1.7 |
-| Metallic glasses | 46 | 0.846 | 2.111 | 2.09 | 2.08 | – | 2.5 |
+| Metallic glasses | 46 | 0.857 | 2.060 | 2.10 | 2.09 | 4.53 | 2.4 |
 | Electrons, fcc | 19 | 0.225 | 0.414 | 0.39 | 0.63 | 0.34 | 1.5 |
-| Electrons, bcc | 65 | 0.507 | 0.833 | 0.83 | 0.90 | 0.47 | 0.9 |
-| High entropy | 10.0 | 0.382 | 0.607 | 0.61 | 0.60 | 0.48 | 1.2 |
+| Electrons, bcc | 65 | 0.507 | 0.833 | 0.83 | 0.90 | 0.47 | 0.92 |
+| High entropy | 10.0 | 0.404 | 0.283 | 0.27 | 0.59 | 0.45 | 0.68 |
 | Density 6.5 | 37 | 0.446 | 0.572 | 0.57 | 0.76 | 0.60 | 1.3 |
 
-**table all** (`table_all.csv`)
+**our seconds per query, library by library (metals / metals per alloy / step in percent)** (`table_all.csv`)
 
 | question | 10/5/5 | 15/5/5 | 23/5/5 | 33/5/5 | 40/5/5 | 14/5/5 | 14/5/2 | 14/5/1 | 40/4/1 | 23/5/1 | 40/5/1 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| Six limits of the designer | 0.00070 | 0.00087 | 0.0031 | 0.023 | 0.092 | 0.0052 | 0.0060 | 0.015 | 0.17 | 0.11 | 4.3 |
-| Light fcc alloys | 0.00055 | 0.00078 | 0.0029 | 0.011 | 0.034 | 0.0085 | 0.0067 | 0.0095 | 0.028 | 0.063 | 2.1 |
-| Light bcc alloys | 0.00062 | 0.00089 | 0.0034 | 0.020 | 0.062 | 0.012 | 0.0097 | 0.017 | 0.048 | 0.076 | 2.5 |
-| Narrow refractory window | 0.00071 | 0.00071 | 0.0018 | 0.012 | 0.026 | 0.00077 | 0.0029 | 0.015 | 0.020 | 0.013 | 0.32 |
+| Six limits of the designer | 0.00070 | 0.00087 | 0.0031 | 0.023 | 0.092 | 0.0052 | 0.0060 | 0.015 | 0.17 | 0.11 | 4.1 |
+| Light fcc alloys | 0.00062 | 0.0010 | 0.0083 | 0.012 | 0.043 | 0.00085 | 0.0069 | 0.0100 | 0.027 | 0.063 | 1.9 |
+| Light bcc alloys | 0.00070 | 0.0010 | 0.0047 | 0.018 | 0.055 | 0.00082 | 0.020 | 0.018 | 0.048 | 0.076 | 2.5 |
+| Narrow refractory window | 0.00058 | 0.00065 | 0.0060 | 0.010 | 0.026 | 0.00065 | 0.0032 | 0.0036 | 0.020 | 0.014 | 0.26 |
 | Four solid-solution rules | 0.00073 | 0.0018 | 0.0076 | 0.067 | 0.24 | 0.0016 | 0.029 | 0.094 | 1.3 | – | – |
-| Best 100, melting | 0.00073 | 0.0013 | 0.0085 | 0.011 | 0.030 | 0.0013 | 0.0053 | 0.0076 | 0.029 | 0.022 | 0.22 |
-| Best 100, low mass | 0.00065 | 0.0012 | 0.0080 | 0.011 | 0.021 | 0.00098 | 0.0042 | 0.0051 | 0.033 | 0.017 | 0.43 |
-| $\Omega$, size | 0.0011 | 0.0036 | 0.029 | 0.18 | 0.59 | 0.0067 | 0.076 | 0.47 | 3.9 | – | 180 |
-| $\Omega$, size, fcc | 0.00085 | 0.0020 | 0.017 | 0.082 | 0.23 | 0.0057 | 0.035 | 0.17 | 1.3 | – | 71 |
-| $\Omega$, size, bcc | 0.00080 | 0.0028 | 0.020 | 0.14 | 0.48 | 0.0055 | 0.071 | 0.32 | 2.6 | – | 100 |
+| Best 100, melting | 0.00073 | 0.0013 | 0.0085 | 0.011 | 0.030 | 0.0013 | 0.0053 | 0.0076 | 0.029 | 0.022 | 0.21 |
+| Best 100, low mass | 0.00065 | 0.0012 | 0.0080 | 0.011 | 0.021 | 0.00098 | 0.0042 | 0.0051 | 0.033 | 0.017 | 0.38 |
+| Ω, size | 0.0011 | 0.0036 | 0.029 | 0.18 | 0.59 | 0.0067 | 0.076 | 0.47 | 3.9 | – | 180 |
+| Ω, size, fcc | 0.00085 | 0.0020 | 0.017 | 0.082 | 0.23 | 0.0057 | 0.035 | 0.17 | 1.3 | – | 71 |
+| Ω, size, bcc | 0.00080 | 0.0028 | 0.020 | 0.14 | 0.48 | 0.0055 | 0.071 | 0.32 | 2.6 | – | 100 |
 | Enthalpy, size | 0.00086 | 0.0028 | 0.023 | 0.14 | 0.45 | 0.0050 | 0.055 | 0.31 | 2.6 | – | – |
 | Entropy over size | 0.00066 | 0.0017 | 0.0090 | 0.065 | 0.23 | 0.0058 | 0.086 | 0.35 | 2.4 | – | – |
 | Packing | 0.00069 | 0.0012 | 0.0043 | 0.024 | 0.084 | 0.0036 | 0.015 | 0.075 | 0.75 | – | – |
 | Size alone | 0.00074 | 0.0024 | 0.020 | 0.12 | 0.39 | 0.0029 | 0.067 | 0.43 | 3.2 | – | – |
 | Enthalpy alone | 0.00097 | 0.0036 | 0.035 | 0.22 | 0.61 | 0.0031 | 0.073 | 0.55 | 3.2 | – | – |
-| Metallic glasses | 0.0012 | 0.0066 | 0.060 | 0.47 | 1.1 | 0.0066 | 0.18 | 0.85 | 3.3 | – | – |
+| Metallic glasses | 0.0015 | 0.0066 | 0.074 | 0.43 | 1.2 | 0.0054 | 0.14 | 0.86 | 3.2 | – | – |
 
-**table all** (`table_all.csv`)
+**the best rival's time divided by ours, library by library** (`table_all.csv`)
 
 | question | 10/5/5 | 15/5/5 | 23/5/5 | 33/5/5 | 40/5/5 | 14/5/5 | 14/5/2 | 14/5/1 | 40/4/1 | 23/5/1 | 40/5/1 |
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | Six limits of the designer | 0.80 | 1.3 | 1.5 | 2.0 | 1.8 | 1.0 | 2.2 | 13 | 3.2 | 14 | 11 |
-| Light fcc alloys | 0.98 | 1.5 | 1.5 | 1.8 | 1.7 | 0.73 | 1.9 | 19 | 7.4 | 27 | 15 |
-| Light bcc alloys | 1.2 | 2.3 | 3.2 | 4.6 | 4.1 | 0.51 | 2.5 | 20 | 20 | 52 | 21 |
-| Narrow refractory window | 0.87 | 1.1 | 1.2 | 1.8 | 2.1 | 1.0 | 2.1 | 6.3 | 6.6 | 40 | 71 |
+| Light fcc alloys | 0.98 | 1.5 | 1.3 | 1.6 | 1.6 | 1.2 | 1.8 | 17 | 2.1 | 25 | 15 |
+| Light bcc alloys | 1.1 | 2.0 | 3.5 | 4.1 | 3.8 | 2.1 | 1.2 | 16 | 3.1 | 41 | 21 |
+| Narrow refractory window | 1.2 | 1.2 | 1.1 | 2.1 | 2.1 | 1.2 | 1.9 | 20 | 2.5 | 33 | 75 |
 | Four solid-solution rules | 1.1 | 1.2 | 1.4 | 1.3 | 1.4 | 1.1 | 1.00 | 4.7 | 2.0 | – | – |
-| Best 100, melting | 1.7 | 1.0 | 0.73 | 1.6 | 1.4 | 1.6 | 1.6 | 14 | 3.9 | 28 | 130 |
-| Best 100, low mass | 0.98 | 1.2 | 0.80 | 1.6 | 1.5 | 1.2 | 1.9 | 19 | 3.0 | 30 | 52 |
-| $\Omega$, size | 1.2 | 1.7 | 1.9 | 2.1 | 1.9 | 1.4 | 1.6 | 4.0 | 1.5 | – | – |
-| $\Omega$, size, fcc | 1.2 | 1.4 | 1.3 | 1.4 | 1.3 | 0.96 | 1.4 | 4.1 | 1.3 | – | 3.3 |
-| $\Omega$, size, bcc | 1.3 | 1.9 | 2.5 | 2.7 | 2.3 | 2.0 | 1.6 | 5.0 | 2.1 | – | 6.1 |
+| Best 100, melting | 1.7 | 1.0 | 0.73 | 1.6 | 1.4 | 1.6 | 1.6 | 14 | 3.9 | 28 | 110 |
+| Best 100, low mass | 0.98 | 1.2 | 0.80 | 1.6 | 1.5 | 1.2 | 1.9 | 19 | 3.0 | 30 | 49 |
+| Ω, size | 1.2 | 1.7 | 1.9 | 2.1 | 1.9 | 1.4 | 1.6 | 4.0 | 1.5 | – | – |
+| Ω, size, fcc | 1.2 | 1.4 | 1.3 | 1.4 | 1.3 | 0.96 | 1.4 | 4.1 | 1.3 | – | 3.3 |
+| Ω, size, bcc | 1.3 | 1.9 | 2.5 | 2.7 | 2.3 | 2.0 | 1.6 | 5.0 | 2.1 | – | 6.1 |
 | Enthalpy, size | 1.4 | 1.8 | 2.2 | 2.4 | 2.1 | 1.3 | 1.9 | 5.2 | 1.9 | – | – |
 | Entropy over size | 2.1 | 5.0 | 9.4 | 9.0 | 7.2 | 2.1 | 2.3 | 9.4 | 3.7 | – | – |
 | Packing | 0.87 | 1.9 | 2.0 | 0.99 | 1.0 | 0.88 | 0.68 | 1.3 | 0.99 | – | – |
 | Size alone | 1.3 | 2.0 | 2.3 | 2.6 | 2.3 | 1.4 | 1.4 | 3.6 | 1.4 | – | – |
 | Enthalpy alone | 0.98 | 0.96 | 1.1 | 0.99 | 1.0 | 0.96 | 0.84 | 1.7 | 1.0 | – | – |
-| Metallic glasses | 0.95 | 0.94 | 1.00 | 0.89 | 0.99 | 1.3 | 0.84 | 2.5 | 1.7 | – | – |
+| Metallic glasses | 0.90 | 1.00 | 0.95 | 0.97 | 0.99 | 0.88 | 0.97 | 2.4 | 1.6 | – | – |
 
-**table range** (`table_range.csv`)
+**seconds per query on 14 metals with 5 to 35 percent of each** (`table_range.csv`)
 
 | Query | Share (%) | Ours | Corner | Prefix | Speedup |
 |---|---|---|---|---|---|
 | Six limits of the designer | 0.0057 | 0.004 | 0.006 | 0.015 | 3.3 |
 | Light fcc alloys | 0.00095 | 0.005 | 0.004 | 0.014 | 2.7 |
-| Light bcc alloys | 0.0027 | 0.006 | 0.004 | 0.035 | 5.6 |
-| Narrow refractory window | 0 | 0.012 | 0.001 | 0.004 | 0.3 |
+| Light bcc alloys | 0.0027 | 0.006 | 0.004 | 0.034 | 5.9 |
+| Narrow refractory window | 0 | 0.002 | 0.001 | 0.003 | 1.7 |
 | Four solid-solution rules | 0.17 | 0.036 | 0.060 | 0.068 | 1.9 |
 | Best 100, melting | – | 0.006 | 0.004 | 0.009 | 1.6 |
 | Best 100, low mass | – | 0.003 | 0.004 | 0.007 | 2.8 |
-| $\Omega$, size | 4.6 | 0.142 | 0.120 | 0.268 | 1.9 |
-| $\Omega$, size, fcc | 0.98 | 0.058 | 0.044 | 0.072 | 1.2 |
-| $\Omega$, size, bcc | 2.7 | 0.098 | 0.085 | 0.232 | 2.4 |
+| Ω, size | 4.6 | 0.142 | 0.120 | 0.268 | 1.9 |
+| Ω, size, fcc | 0.98 | 0.058 | 0.044 | 0.072 | 1.2 |
+| Ω, size, bcc | 2.7 | 0.098 | 0.085 | 0.232 | 2.4 |
 | Enthalpy, size | 3.0 | 0.083 | 0.103 | 0.266 | 3.2 |
 | Entropy over size | 1.1 | 0.057 | 0.044 | 0.522 | 9.1 |
-| Packing | 7.1 | 0.038 | 0.017 | 0.018 | 0.5 |
-| Metallic glasses | 56 | 0.374 | 0.336 | 0.343 | 0.9 |
+| Packing | 7.1 | 0.038 | 0.017 | 0.018 | 0.48 |
+| Metallic glasses | 56 | 0.386 | 0.356 | 0.338 | 0.88 |
 | Size alone | 12 | 0.120 | 0.077 | 0.233 | 1.9 |
-| Enthalpy alone | 16 | 0.223 | 0.143 | 0.145 | 0.7 |
-| Electrons, fcc | 12 | 0.141 | 0.041 | 0.040 | 0.3 |
-| Electrons, bcc | 68 | 0.283 | 0.151 | 0.150 | 0.5 |
-| High entropy | 62 | 0.657 | 0.114 | 0.117 | 0.2 |
-| Density 6.5 | 35 | 0.205 | 0.082 | 0.083 | 0.4 |
+| Enthalpy alone | 16 | 0.223 | 0.143 | 0.145 | 0.65 |
+| Electrons, fcc | 12 | 0.141 | 0.041 | 0.040 | 0.28 |
+| Electrons, bcc | 68 | 0.283 | 0.151 | 0.150 | 0.53 |
+| High entropy | 62 | 0.665 | 0.110 | 0.108 | 0.16 |
+| Density 6.5 | 35 | 0.205 | 0.082 | 0.083 | 0.40 |
 
-**table drawn** (`table_drawn.csv`)
+**28 drawn queries on 23 metals: their limits and the seconds of every method** (`table_drawn.csv`)
 
-| No. | Limits | Share (%) | Ours (s) | Corner (s) | Prefix (s) | Speedup |
-|---|---|---|---|---|---|---|
-| 1 | Relative spread of electronegativity at most 10 %; Ω at least 1.1; electron count at least 8 | 6.0 | 4.10 | 9.01 | 14.2 | 3.5 |
-| 2 | Electron count below 6.87; melting temperature at least 2,273 K | 3.2 | 1.21 | 2.22 | 2.3 | 1.9 |
-| 3 | Enthalpy from −49 to −5.5 kJ/mol; Ω at least 1.1 | 19 | 14.70 | 28.01 | 32.4 | 2.2 |
-| 4 | Ω at least 1.1; electron count below 6.87; enthalpy above −11.6 and below 3.2 kJ/mol | 10 | 6.28 | 17.99 | 19.5 | 3.1 |
-| 5 | Enthalpy from −49 to −5.5 kJ/mol; entropy at least 1.35 R; melting temperature at least 2,273 K | 1.0 | 1.31 | 2.45 | 2.7 | 2.0 |
-| 6 | Entropy at least 7 J/(mol K); Ω at least 1.1 | 41 | 15.06 | 31.41 | 31.4 | 2.1 |
-| 7 | Relative spread of electronegativity at most 10 %; melting temperature at least 2,273 K; entropy at least 7 J/(mol K) | 0.21 | 0.36 | 1.50 | 3.1 | 8.6 |
-| 8 | Enthalpy from −22 to 7 kJ/mol; spread of electronegativity at most 0.15; electron count below 6.87; density at most 10 g/cm³ | 2.0 | 1.58 | 6.26 | 19.8 | 12.5 |
-| 9 | Relative spread of electronegativity at most 10 %; melting temperature at least 2,273 K; density at most 10 g/cm³; enthalpy from −49 to −5.5 kJ/mol | 0.0026 | 0.09 | 0.93 | 1.7 | 18.1 |
-| 10 | Density at most 10 g/cm³; enthalpy from −15 to 5 kJ/mol; entropy above 1.5 R; spread of electronegativity at most 0.15; Ω at least 1.1 | 0.17 | 0.61 | 8.87 | 25.0 | 40.7 |
-| 11 | Enthalpy from −22 to 7 kJ/mol; size mismatch at least 9 %; density at most 9 g/cm³ | 19 | 6.96 | 27.15 | 27.4 | 3.9 |
-| 12 | Ω at least 1.1; size mismatch at most 8.5 % | 19 | 9.73 | 29.15 | 43.3 | 4.4 |
-| 13 | Ω at least 1.1; density at most 10 g/cm³; enthalpy from −15 to 5 kJ/mol; electron count at least 8 | 5.3 | 5.06 | 8.95 | 14.7 | 2.9 |
-| 14 | Size mismatch at most 6.6 %; enthalpy from −15 to 5 kJ/mol | 9.3 | 8.05 | 15.98 | 32.9 | 4.1 |
-| 15 | Melting temperature at least 2,273 K; density at most 6.5 g/cm³; size mismatch at most 6.6 %; entropy at least 1.35 R; enthalpy from −49 to −5.5 kJ/mol | 0 | 0.02 | 0.17 | 0.4 | 24.4 |
-| 16 | Spread of electronegativity at most 0.15; enthalpy from −22 to 7 kJ/mol; melting temperature at least 2,273 K | 0.14 | 0.31 | 1.33 | 3.2 | 10.3 |
-| 17 | Size mismatch at most 8.5 %; electron count at least 8; Ω at least 1.1 | 10 | 4.77 | 13.69 | 15.7 | 3.3 |
-| 18 | Size mismatch at most 8.5 %; enthalpy from −15 to 5 kJ/mol; electron count below 6.87 | 5.3 | 3.36 | 13.94 | 21.1 | 6.3 |
-| 19 | Melting temperature at least 2,273 K; enthalpy from −49 to −5.5 kJ/mol; electron count below 6.87; density at most 6.5 g/cm³ | 0.0000000016 | 0.02 | 0.42 | 0.4 | 17.9 |
-| 20 | Entropy at least 1.35 R; Ω at least 1.1; spread of electronegativity at most 0.15; size mismatch at least 9 %; electron count below 6.87 | 0.24 | 0.80 | 6.78 | 19.3 | 24.0 |
-| 21 | Entropy at least 1.35 R; density at most 9 g/cm³; melting temperature at least 2,273 K | 0.089 | 0.38 | 1.42 | 1.4 | 3.8 |
-| 22 | Enthalpy from −22 to 7 kJ/mol; size mismatch at most 8.5 %; electron count below 6.87 | 7.8 | 4.07 | 13.98 | 21.3 | 5.2 |
-| 23 | Ω at least 1.1; entropy above 1.5 R; melting temperature at least 2,273 K; electron count at least 8 | 0.0046 | 0.05 | 1.19 | 1.1 | 22.5 |
-| 24 | Size mismatch at most 6.6 %; entropy at least 11 J/(mol K); electron count at least 8; melting temperature at least 2,273 K | 0.064 | 0.20 | 0.95 | 1.2 | 6.2 |
-| 25 | Electron count below 6.87; melting temperature at least 2,273 K; density at most 9 g/cm³; enthalpy from −22 to 7 kJ/mol | 0.11 | 0.33 | 1.38 | 1.4 | 4.4 |
-| 26 | Entropy above 1.5 R; melting temperature at least 2,273 K | 0.19 | 0.43 | 2.21 | 2.2 | 5.1 |
-| 27 | Electron count at least 8; spread of electronegativity at most 0.15; melting temperature at least 2,273 K; density at most 6.5 g/cm³ | 0 | 0.01 | 0.06 | 0.1 | 22.1 |
-| 28 | Size mismatch at most 8.5 %; electron count at least 8; melting temperature at least 2,273 K; entropy at least 1.35 R | 0.058 | 0.18 | 1.07 | 1.3 | 7.1 |
+| No. | Limits | Share (%) | Ours (s) | Corner (s) | Prefix (s) | Trees (s) | Speedup |
+|---|---|---|---|---|---|---|---|
+| 1 | Relative spread of electronegativity at most 10 %; Ω at least 1.1; electron count at least 8 | 6.0 | 3.55 | 9.18 | 13.00 | 20.74 | 3.7 |
+| 2 | Electron count below 6.87; melting temperature at least 2,273 K | 3.2 | 1.16 | 2.11 | 2.11 | 2.02 | 1.8 |
+| 3 | Enthalpy from −49 to −5.5 kJ/mol; Ω at least 1.1 | 19 | 13.76 | 28.03 | 28.44 | 124.82 | 2.1 |
+| 4 | Ω at least 1.1; electron count below 6.87; enthalpy above −11.6 and below 3.2 kJ/mol | 10 | 5.97 | 17.20 | 17.41 | 71.73 | 2.9 |
+| 5 | Enthalpy from −49 to −5.5 kJ/mol; entropy at least 1.35 R; melting temperature at least 2,273 K | 1.0 | 1.29 | 1.93 | 1.99 | 5.21 | 1.5 |
+| 6 | Entropy at least 7 J/(mol K); Ω at least 1.1 | 41 | 15.08 | 31.36 | 31.55 | 120.00 | 2.1 |
+| 7 | Relative spread of electronegativity at most 10 %; melting temperature at least 2,273 K; entropy at least 7 J/(mol K) | 0.21 | 0.36 | 1.55 | 3.02 | 2.43 | 6.8 |
+| 8 | Enthalpy from −22 to 7 kJ/mol; spread of electronegativity at most 0.15; electron count below 6.87; density at most 10 g/cm³ | 2.0 | 1.60 | 6.33 | 19.78 | 10.09 | 6.3 |
+| 9 | Relative spread of electronegativity at most 10 %; melting temperature at least 2,273 K; density at most 10 g/cm³; enthalpy from −49 to −5.5 kJ/mol | 0.0026 | 0.08 | 0.83 | 1.59 | 2.96 | 20 |
+| 10 | Density at most 10 g/cm³; enthalpy from −15 to 5 kJ/mol; entropy above 1.5 R; spread of electronegativity at most 0.15; Ω at least 1.1 | 0.17 | 0.63 | 3.13 | 11.30 | 9.53 | 15 |
+| 11 | Enthalpy from −22 to 7 kJ/mol; size mismatch at least 9 %; density at most 9 g/cm³ | 19 | 7.11 | 26.86 | 27.33 | 48.53 | 3.8 |
+| 12 | Ω at least 1.1; size mismatch at most 8.5 % | 19 | 10.01 | 29.04 | 36.98 | 69.85 | 3.7 |
+| 13 | Ω at least 1.1; density at most 10 g/cm³; enthalpy from −15 to 5 kJ/mol; electron count at least 8 | 5.3 | 3.16 | 9.29 | 9.39 | 27.18 | 3.0 |
+| 14 | Size mismatch at most 6.6 %; enthalpy from −15 to 5 kJ/mol | 9.3 | 4.90 | 16.48 | 27.23 | 30.67 | 5.6 |
+| 15 | Melting temperature at least 2,273 K; density at most 6.5 g/cm³; size mismatch at most 6.6 %; entropy at least 1.35 R; enthalpy from −49 to −5.5 kJ/mol | 0 | 0.02 | 0.17 | 0.36 | 2.60 | 23 |
+| 16 | Spread of electronegativity at most 0.15; enthalpy from −22 to 7 kJ/mol; melting temperature at least 2,273 K | 0.14 | 0.28 | 1.41 | 2.97 | 3.46 | 11 |
+| 17 | Size mismatch at most 8.5 %; electron count at least 8; Ω at least 1.1 | 10 | 4.92 | 14.19 | 15.70 | 30.62 | 3.2 |
+| 18 | Size mismatch at most 8.5 %; enthalpy from −15 to 5 kJ/mol; electron count below 6.87 | 5.3 | 3.05 | 13.82 | 20.81 | 22.52 | 6.8 |
+| 19 | Melting temperature at least 2,273 K; enthalpy from −49 to −5.5 kJ/mol; electron count below 6.87; density at most 6.5 g/cm³ | 0.0000000016 | 0.03 | 0.40 | 0.41 | 2.34 | 15 |
+| 20 | Entropy at least 1.35 R; Ω at least 1.1; spread of electronegativity at most 0.15; size mismatch at least 9 %; electron count below 6.87 | 0.24 | 0.81 | 4.94 | 14.91 | 11.80 | 15 |
+| 21 | Entropy at least 1.35 R; density at most 9 g/cm³; melting temperature at least 2,273 K | 0.089 | 0.38 | 1.29 | 1.26 | 1.44 | 3.3 |
+| 22 | Enthalpy from −22 to 7 kJ/mol; size mismatch at most 8.5 %; electron count below 6.87 | 7.8 | 3.77 | 14.25 | 21.11 | 22.92 | 5.6 |
+| 23 | Ω at least 1.1; entropy above 1.5 R; melting temperature at least 2,273 K; electron count at least 8 | 0.0046 | 0.05 | 0.38 | 0.38 | 2.43 | 7.7 |
+| 24 | Size mismatch at most 6.6 %; entropy at least 11 J/(mol K); electron count at least 8; melting temperature at least 2,273 K | 0.064 | 0.20 | 0.83 | 1.09 | 1.80 | 5.5 |
+| 25 | Electron count below 6.87; melting temperature at least 2,273 K; density at most 9 g/cm³; enthalpy from −22 to 7 kJ/mol | 0.11 | 0.33 | 1.36 | 1.41 | 3.01 | 4.3 |
+| 26 | Entropy above 1.5 R; melting temperature at least 2,273 K | 0.19 | 0.44 | 0.84 | 0.83 | 1.32 | 1.9 |
+| 27 | Electron count at least 8; spread of electronegativity at most 0.15; melting temperature at least 2,273 K; density at most 6.5 g/cm³ | 0 | 0.01 | 0.07 | 0.13 | 1.30 | 20 |
+| 28 | Size mismatch at most 8.5 %; electron count at least 8; melting temperature at least 2,273 K; entropy at least 1.35 R | 0.058 | 0.18 | 0.88 | 1.01 | 1.73 | 5.8 |
 
-**table drawn** (`table_drawn.csv`)
+**the same queries with 5 to 35 percent of each metal** (`table_drawn.csv`)
 
 | No. | Share (%) | Ours | Corner | Prefix | Speedup |
 |---|---|---|---|---|---|
 | 1 | 3.6 | 0.835 | 0.713 | 1.382 | 1.7 |
-| 2 | 1.4 | 0.449 | 0.195 | 0.194 | 0.4 |
-| 3 | 23 | 6.077 | 4.376 | 4.150 | 0.7 |
+| 2 | 1.4 | 0.449 | 0.195 | 0.194 | 0.43 |
+| 3 | 23 | 6.077 | 4.376 | 4.150 | 0.68 |
 | 4 | 9.5 | 2.338 | 2.694 | 2.572 | 1.1 |
-| 5 | 1.7 | 0.614 | 0.230 | 0.226 | 0.4 |
-| 6 | 42 | 6.273 | 4.705 | 4.696 | 0.7 |
-| 7 | 0.017 | 0.031 | 0.025 | 0.256 | 8.3 |
+| 5 | 1.7 | 0.631 | 0.233 | 0.235 | 0.37 |
+| 6 | 42 | 6.392 | 4.876 | 4.955 | 0.78 |
+| 7 | 0.017 | 0.031 | 0.026 | 0.252 | 8.1 |
 | 8 | 0.79 | 0.336 | 0.241 | 3.143 | 9.3 |
 | 9 | 0.000081 | 0.020 | 0.019 | 0.129 | 6.4 |
-| 10 | 1.0 | 0.741 | 0.587 | 3.825 | 5.2 |
+| 10 | 1.0 | 0.750 | 0.554 | 3.719 | 5.0 |
 | 11 | 21 | 3.277 | 4.092 | 4.107 | 1.3 |
 | 12 | 14 | 3.496 | 3.406 | 5.044 | 1.4 |
-| 13 | 3.6 | 1.245 | 0.857 | 0.851 | 0.7 |
+| 13 | 3.6 | 1.245 | 0.857 | 0.851 | 0.68 |
 | 14 | 4.6 | 1.203 | 1.468 | 3.950 | 3.3 |
-| 15 | 0 | 0.017 | 0.011 | 0.023 | 1.3 |
+| 15 | 0 | 0.007 | 0.006 | 0.019 | 2.8 |
 | 16 | 0.0090 | 0.041 | 0.028 | 0.249 | 6.1 |
 | 17 | 7.4 | 1.650 | 1.403 | 1.701 | 1.0 |
 | 18 | 2.6 | 0.841 | 1.514 | 3.190 | 3.8 |
 | 19 | 0 | 0.011 | 0.019 | 0.019 | 1.8 |
-| 20 | 0.48 | 0.410 | 0.282 | 2.771 | 6.8 |
-| 21 | 0.16 | 0.196 | 0.098 | 0.100 | 0.5 |
+| 20 | 0.48 | 0.416 | 0.291 | 2.783 | 6.7 |
+| 21 | 0.16 | 0.213 | 0.112 | 0.111 | 0.52 |
 | 22 | 4.1 | 1.036 | 1.529 | 3.297 | 3.2 |
-| 23 | 0.028 | 0.053 | 0.051 | 0.052 | 1.0 |
-| 24 | 0.098 | 0.065 | 0.045 | 0.059 | 0.9 |
-| 25 | 0.092 | 0.116 | 0.102 | 0.101 | 0.9 |
-| 26 | 1.1 | 0.752 | 0.197 | 0.201 | 0.3 |
-| 27 | 0 | 0.004 | 0.003 | 0.003 | 0.8 |
-| 28 | 0.10 | 0.079 | 0.054 | 0.058 | 0.7 |
+| 23 | 0.028 | 0.067 | 0.045 | 0.046 | 0.69 |
+| 24 | 0.098 | 0.063 | 0.046 | 0.059 | 0.93 |
+| 25 | 0.092 | 0.116 | 0.102 | 0.101 | 0.87 |
+| 26 | 1.1 | 0.758 | 0.176 | 0.174 | 0.23 |
+| 27 | 0 | 0.004 | 0.003 | 0.003 | 0.75 |
+| 28 | 0.10 | 0.080 | 0.054 | 0.058 | 0.73 |
 
-**table others** (`table_others.csv`)
+**the join of two halves (paired trees) beside our search: wall-clock and processor seconds** (`table_others.csv`)
 
 | Query | Wall-clock (s): Trees | Wall-clock (s): Ours | Wall-clock (s): Prefix | Processor (s): Trees | Processor (s): Ours | Processor (s): Prefix |
 |---|---|---|---|---|---|---|
 | Six limits of the designer | 0.65 | 0.015 | 0.19 | 1.2 | 0.09 | 1.4 |
-| Light bcc alloys | 0.70 | 0.017 | 0.34 | 1.5 | 0.10 | 2.7 |
-| $\Omega$, size | 3.24 | 0.473 | 1.92 | 21.6 | 2.77 | 13.8 |
-| $\Omega$, size, fcc | 1.42 | 0.172 | 0.71 | 7.8 | 0.88 | 4.4 |
+| Light fcc alloys | 0.64 | 0.010 | 0.17 | 1.6 | 0.07 | 1.2 |
+| Light bcc alloys | 0.70 | 0.018 | 0.28 | 1.5 | 0.10 | 2.2 |
+| Narrow refractory window | 0.61 | 0.004 | 0.07 | 1.0 | 0.02 | 0.6 |
+| Ω, size | 3.24 | 0.473 | 1.92 | 21.6 | 2.77 | 13.8 |
+| Ω, size, fcc | 1.42 | 0.172 | 0.71 | 7.8 | 0.88 | 4.4 |
+| Metallic glasses | 4.53 | 0.857 | 2.10 | 31.0 | 5.58 | 15.6 |
 | Electrons, fcc | 0.34 | 0.225 | 0.39 | 1.3 | 1.61 | 2.6 |
 | Electrons, bcc | 0.47 | 0.507 | 0.83 | 2.3 | 3.40 | 6.5 |
-| High entropy | 0.48 | 0.382 | 0.61 | 2.5 | 2.65 | 4.4 |
+| High entropy | 0.45 | 0.404 | 0.27 | 2.3 | 2.68 | 2.0 |
 | Density 6.5 | 0.60 | 0.446 | 0.57 | 3.3 | 2.77 | 4.5 |
 
-**table made** (`table_made.csv`)
+**known alloys of five metals that pass the designer's limits** (`table_made.csv`)
 
-| Alloy | Phases | Studies | $\Omega$ | Mismatch (%) | Electrons | Density (g/cm³) | Melting (K) | Supply |
+| Alloy | Phases | Studies | Ω | Mismatch (%) | Electrons | Density (g/cm³) | Melting (K) | Supply |
 |---|---|---|---|---|---|---|---|---|
 | \ce{Al0.214Nb0.714Ta0.714TiZr0.929} | bcc | 1 | 6.8 | 4.55 | 4.34 | 8.09 | 2,361 | 3,627 |
 | \ce{Al0.25MoNbTiV} | bcc | 1 | 4.8 | 2.45 | 4.88 | 7.07 | 2,354 | 4,251 |
@@ -276,7 +257,7 @@ Written by `export_elek_tables.py` from the files in this folder. "open": this r
 | \ce{MoNbTiVZr} | bcc; bcc + Laves | 3 | 11.7 | 5.61 | 4.80 | 7.12 | 2,380 | 4,093 |
 | \ce{NbTaTiVZr} | two bcc phases | 1 | 102.8 | 5.37 | 4.60 | 8.49 | 2,458 | 3,744 |
 
-**table passes** (`table_passes.csv`)
+**how many alloys of the main library pass each query** (`table_passes.csv`)
 
 | Query | All amounts: Billion | All amounts: Percent | Usual range: Billion | Usual range: Percent |
 |---|---|---|---|---|
@@ -284,6 +265,6 @@ Written by `export_elek_tables.py` from the files in this folder. "open": this r
 | Light fcc alloys | 0.226 | 0.0091 | 0.0434 | 0.012 |
 | Light bcc alloys | 0.193 | 0.0078 | 0.0346 | 0.0095 |
 | Narrow refractory window | 0.000931 | 0.000038 | 0.0000866 | 0.000024 |
-| $\Omega$, size | 404 | 16 | 44.2 | 12 |
-| $\Omega$, size, fcc | 136 | 5.5 | 13.2 | 3.6 |
-| $\Omega$, size, bcc | 173 | 7.0 | 17.6 | 4.8 |
+| Ω, size | 404 | 16 | 44.2 | 12 |
+| Ω, size, fcc | 136 | 5.5 | 13.2 | 3.6 |
+| Ω, size, bcc | 173 | 7.0 | 17.6 | 4.8 |

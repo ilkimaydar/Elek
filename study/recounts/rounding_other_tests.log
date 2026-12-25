@@ -1,0 +1,5 @@
+constants in units of u: 1+4e-6f 68.0 1-4e-6f 67.0 1+8e-7f 14.0 1-8e-7f 13.0 1+1e-6f 16.0 1-1e-6f 17.0 1.00001f 168.0
+rows | cases 8847496 | error of the right side: largest value 4.29 u, smallest value 4.48 u | left side above its exact lower end by at most 0 u | ends inside the exact range 0 | wrong decisions 0
+rows, variance itself | cases 1472489 | error of the right side: largest value 1.98 u, smallest value 1.49 u | left side above its exact lower end by at most 0 u | ends inside the exact range 0 | wrong decisions 0
+single alloys | cases 44536626 | largest error of one side 2.34 u | wrong decisions of the first test 0 | corner test: error of the right side 2.72 u, wrong decisions 0
+entropy of rows | cases 18000000 | largest error of the sum 2.72 u | ends inside the exact range 0

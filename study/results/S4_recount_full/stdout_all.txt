@@ -1,0 +1,72 @@
+##### cell 1
+{
+ "job": "MAT-S4_recount_full",
+ "archive_sha256": "7d38cf3b1ffec0543a7c40738778d7da08d767356eef2c85b622f0157e934648",
+ "started_utc": "2026-12-24T18:57:40Z",
+ "python": "3.13.18",
+ "versions": {
+  "numpy": "2.4.6",
+  "scipy": "1.16.3",
+  "pandas": "2.2.3",
+  "scikit-learn": "1.6.1",
+  "numba": "0.64.0",
+  "torch": "2.14.1+cpu",
+  "pyarrow": "23.0.1"
+ },
+ "machine": {
+  "cpu": "AMD EPYC 7B12",
+  "threads": 8,
+  "ram_GB": 51.0
+ }
+}
+
+##### cell 2
+[    0.9] whl/matminer-0.10.1-py3-none-any.whl 5252219 bytes sha256 eb66571c2a961b996855fa2a4cc90a67bdc7a12fa24e254e02681910c3f2e31f
+[    1.5] whl/smact-4.0.2-py3-none-any.whl 2028940 bytes sha256 ab38f8edf0201d3cc1f29fe5d87674b03961812388abaf6248decc669e0a4ca9
+[    1.5] plan PLAN_MAT_S4.md 6532b50b87a00da3adb1bdebcb52b39c5308a784e37e3a7c2b9beec7fbf62159
+[    3.8] 18:57:44 eight metals, with and without leaving alloys out [23600434, 23600434] expected 23,600,434
+[   17.2] 18:57:57 part 0 114,041,981 of 103,207,896,792 13.3 s
+[   30.5] 18:58:11 part 1 120,912,393 of 103,207,896,792 13.3 s
+[   43.9] 18:58:24 part 2 114,369,090 of 103,207,896,792 13.4 s
+[   57.2] 18:58:37 part 3 109,436,071 of 103,207,896,792 13.2 s
+[   70.6] 18:58:51 part 4 110,238,822 of 103,207,896,792 13.4 s
+[   84.3] 18:59:04 part 5 116,150,943 of 103,207,896,792 13.6 s
+[   97.7] 18:59:18 part 6 110,224,475 of 103,207,896,792 13.3 s
+[  110.9] 18:59:31 part 7 109,722,271 of 103,207,896,792 13.2 s
+[  124.4] 18:59:45 part 8 115,373,572 of 103,207,896,792 13.4 s
+[  137.7] 18:59:58 part 9 111,687,313 of 103,207,896,792 13.3 s
+[  151.1] 19:00:11 part 10 112,510,581 of 103,207,896,792 13.3 s
+[  164.5] 19:00:25 part 11 118,238,462 of 103,207,896,792 13.4 s
+[  177.8] 19:00:38 part 12 109,965,654 of 103,207,896,792 13.2 s
+[  191.2] 19:00:51 part 13 115,232,176 of 103,207,896,792 13.4 s
+[  204.9] 19:01:05 part 14 122,279,135 of 103,207,896,792 13.6 s
+[  218.2] 19:01:18 part 15 114,149,080 of 103,207,896,792 13.2 s
+[  231.4] 19:01:32 part 16 116,131,413 of 103,207,896,792 13.2 s
+[  245.2] 19:01:45 part 17 115,539,961 of 103,207,896,792 13.7 s
+[  258.5] 19:01:59 part 18 109,634,330 of 103,207,896,792 13.3 s
+[  271.9] 19:02:12 part 19 115,178,957 of 103,207,896,792 13.3 s
+[  285.3] 19:02:25 part 20 112,062,158 of 103,207,896,792 13.4 s
+[  298.7] 19:02:39 part 21 111,099,250 of 103,207,896,792 13.3 s
+[  311.9] 19:02:52 part 22 115,946,162 of 103,207,896,792 13.2 s
+[  325.6] 19:03:06 part 23 120,152,429 of 103,207,896,792 13.6 s
+[  325.6] 19:03:06 TOTAL 2,740,276,679 answers of 2,476,989,523,008 alloys, 234,645,349,025 computed; search 2,740,276,679 equal
+return code 0 seconds 325.6
+
+##### cell 3
+1624 bytes 64b7e8637c873221cfa7aedc65be7caf4e175edd6da206d780b7657bf11782a1
+
+##### cell 4
+===OUT_CHUNK_1_OF_1_BEGIN===
+[2168 characters, kept in the result folder as out.bin]
+===OUT_CHUNK_1_OF_1_END===
+
+##### cell 5
+
+##### cell 6
+
+##### cell 7
+
+##### cell 8
+===RESULT_JSON_BEGIN===
+{"job":"MAT-S4_recount_full","archive_sha256":"7d38cf3b1ffec0543a7c40738778d7da08d767356eef2c85b622f0157e934648","started_utc":"2026-12-24T18:57:40Z","python":"3.13.18","versions":{"numpy":"2.4.6","scipy":"1.16.3","pandas":"2.2.3","scikit-learn":"1.6.1","numba":"0.64.0","torch":"2.14.1+cpu","pyarrow":"23.0.1"},"machine":{"cpu":"AMD EPYC 7B12","threads":8,"ram_GB":51.0},"return_code":0,"seconds":325.6,"out_sha256":"64b7e8637c873221cfa7aedc65be7caf4e175edd6da206d780b7657bf11782a1","out_bytes":1624,"files":[["out/result.json",7479]],"result":{"mode":"RECOUNT","quick":false,"cpu":["AMD EPYC 7B12"],"threads":8,"load_at_start":[7.1064453125,7.97998046875,8.287109375],"sources":{"PLAN_MAT_S4.md":"6532b50b87a00da3adb1bdebcb52b39c5308a784e37e3a7c2b9beec7fbf62159","cj.hpp":"48183c0a5a4c8967a6069b04e95095186e8abf19075901549836f4d3c2c6ffd9","eltab.py":"e9149a696a3b32c7418c93cb33fc015cf2d7c6d27ec53e76c4f008ebcaedc228","enumr.hpp":"4f929fe51709423832a508309efc2888dec310d122811ae36c45e28446a52a1c","full_check.py":"7f9b8ac32543660f95ff0b5f220c22b4e7c7a02028925c5ca241fb95e7d1a91d","full_recount.cpp":"a24d953b4b9f3f7e977c6ae0a6cd2dafdd51ef20fc9298b4daf682d17f860544","full_tables.py":"766dd35192e9b9ad1b8594fbf4b2221aa65df8cc80d7d9e1a2bc06dc7489cce7","main.cpp":"0ecac292ebf7e79055e724306e45eb54e5e3b78bb6286f5872d3a0dc51b0dd09","mkquery.py":"0cc75973c6e2f58bc5827114a9ab520244bb4cda02e074e718c00fafdbfb551d","questions.py":"20348ab08d6d132051fc64e11610b276dc981a0ebdf04f3b6ada00dd98d7cf49","rival.hpp":"5e4d3bf12c5156bb5bca8be28f7b779b2b23b55927fce11f07370dbf45392bda","run_job.py":"a91f9db17aee546044ca905d5c850ea392950f5a5d8fe94791c17b0c2de94f43","simd.hpp":"11f5604a0ac60505c6776e3982a22a6a1bb2815ca0217ad2161bec5eef52d438"},"eight_metals":[{"metals":8,"N":100,"parts":1,"part":0,"sets":56,"sets_done":56,"library":210805056,"computed":118178016,"answers":23600434,"closer_than_1e-10_to_the_limit_on_omega":0,"seconds":0.2,"threads":8},{"metals":8,"N":100,"parts":1,"part":0,"sets":56,"sets_done":56,"library":210805056,"computed":210805056,"answers":23600434,"closer_than_1e-10_to_the_limit_on_omega":0,"seconds":0.3,"threads":8}],"parts":[{"metals":40,"N":100,"parts":24,"part":0,"sets":27417,"sets_done":27417,"library":103207896792,"computed":9753794053,"answers":114041981,"closer_than_1e-10_to_the_limit_on_omega":0,"seconds":13.3,"threads":8},{"metals":40,"N":100,"parts":24,"part":1,"sets":27417,"sets_done":27417,"library":103207896792,"computed":9756845036,"answers":120912393,"closer_than_1e-10_to_the_limit_on_omega":0,"seconds":13.3,"threads":8},{"metals":40,"N":100,"parts":24,"part":2,"sets":27417,"sets_done":27417,"library":103207896792,"computed":9821042492,"answers":114369090,"closer_than_1e-10_to_the_limit_on_omega":0,"seconds":13.4,"threads":8},{"metals":40,"N":100,"parts":24,"part":3,"sets":27417,"sets_done":27417,"library":103207896792,"computed":9670745687,"answers":109436071,"closer_than_1e-10_to_the_limit_on_omega":0,"seconds":13.2,"threads":8},{"metals":40,"N":100,"parts":24,"part":4,"sets":27417,"sets_done":27417,"library":103207896792,"computed":9790503450,"answers":110238822,"closer_than_1e-10_to_the_limit_on_omega":0,"seconds":13.4,"threads":8},{"metals":40,"N":100,"parts":24,"part":5,"sets":27417,"sets_done":27417,"library":103207896792,"computed":9904989478,"answers":116150943,"closer_than_1e-10_to_the_limit_on_omega":0,"seconds":13.6,"threads":8},{"metals":40,"N":100,"parts":24,"part":6,"sets":27417,"sets_done":27417,"library":103207896792,"computed":9804758398,"answers":110224475,"closer_than_1e-10_to_the_limit_on_omega":0,"seconds":13.3,"threads":8},{"metals":40,"N":100,"parts":24,"part":7,"sets":27417,"sets_done":27417,"library":103207896792,"computed":9698654780,"answers":109722271,"closer_than_1e-10_to_the_limit_on_omega":0,"seconds":13.2,"threads":8},{"metals":40,"N":100,"parts":24,"part":8,"sets":27417,"sets_done":27417,"library":103207896792,"computed":9826896144,"answers":115373572,"closer_than_1e-10_to_the_limit_on_omega":0,"seconds":13.4,"threads":8},{"metals":40,"N":100,"parts":24,"part":9,"sets":27417,"sets_done":27417,"library":103207896792,"computed":9775289397,"answers":111687313,"closer_than_1e-10_to_the_limit_on_omega":0,"seconds":13.3,"threads":8},{"metals":40,"N":100,"parts":24,"part":10,"sets":27417,"sets_done":27417,"library":103207896792,"computed":9757916365,"answers":112510581,"closer_than_1e-10_to_the_limit_on_omega":0,"seconds":13.3,"threads":8},{"metals":40,"N":100,"parts":24,"part":11,"sets":27417,"sets_done":27417,"library":103207896792,"computed":9788274551,"answers":118238462,"closer_than_1e-10_to_the_limit_on_omega":0,"seconds":13.4,"threads":8},{"metals":40,"N":100,"parts":24,"part":12,"sets":27417,"sets_done":27417,"library":103207896792,"computed":9693317524,"answers":109965654,"closer_than_1e-10_to_the_limit_on_omega":0,"seconds":13.2,"threads":8},{"metals":40,"N":100,"parts":24,"part":13,"sets":27417,"sets_done":27417,"library":103207896792,"computed":9781608553,"answers":115232176,"closer_than_1e-10_to_the_limit_on_omega":0,"seconds":13.4,"threads":8},{"metals":40,"N":100,"parts":24,"part":14,"sets":27417,"sets_done":27417,"library":103207896792,"computed":9902484758,"answers":122279135,"closer_than_1e-10_to_the_limit_on_omega":0,"seconds":13.6,"threads":8},{"metals":40,"N":100,"parts":24,"part":15,"sets":27417,"sets_done":27417,"library":103207896792,"computed":9709219943,"answers":114149080,"closer_than_1e-10_to_the_limit_on_omega":0,"seconds":13.2,"threads":8},{"metals":40,"N":100,"parts":24,"part":16,"sets":27417,"sets_done":27417,"library":103207896792,"computed":9705098109,"answers":116131413,"closer_than_1e-10_to_the_limit_on_omega":0,"seconds":13.2,"threads":8},{"metals":40,"N":100,"parts":24,"part":17,"sets":27417,"sets_done":27417,"library":103207896792,"computed":9903736953,"answers":115539961,"closer_than_1e-10_to_the_limit_on_omega":0,"seconds":13.7,"threads":8},{"metals":40,"N":100,"parts":24,"part":18,"sets":27417,"sets_done":27417,"library":103207896792,"computed":9730937839,"answers":109634330,"closer_than_1e-10_to_the_limit_on_omega":0,"seconds":13.3,"threads":8},{"metals":40,"N":100,"parts":24,"part":19,"sets":27417,"sets_done":27417,"library":103207896792,"computed":9743083562,"answers":115178957,"closer_than_1e-10_to_the_limit_on_omega":0,"seconds":13.3,"threads":8},{"metals":40,"N":100,"parts":24,"part":20,"sets":27417,"sets_done":27417,"library":103207896792,"computed":9846115847,"answers":112062158,"closer_than_1e-10_to_the_limit_on_omega":0,"seconds":13.4,"threads":8},{"metals":40,"N":100,"parts":24,"part":21,"sets":27417,"sets_done":27417,"library":103207896792,"computed":9767846859,"answers":111099250,"closer_than_1e-10_to_the_limit_on_omega":0,"seconds":13.3,"threads":8},{"metals":40,"N":100,"parts":24,"part":22,"sets":27417,"sets_done":27417,"library":103207896792,"computed":9654352869,"answers":115946162,"closer_than_1e-10_to_the_limit_on_omega":0,"seconds":13.2,"threads":8},{"metals":40,"N":100,"parts":24,"part":23,"sets":27417,"sets_done":27417,"library":103207896792,"computed":9857836378,"answers":120152429,"closer_than_1e-10_to_the_limit_on_omega":0,"seconds":13.6,"threads":8}],"seconds":324.0,"total":{"answers":2740276679,"library":2476989523008,"computed":234645349025,"parts_done":24,"parts":24,"close":0,"search":2740276679,"equal":true}}}
+===RESULT_JSON_END===

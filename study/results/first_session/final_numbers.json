@@ -1,0 +1,964 @@
+{
+ "machines": {
+  "S0": {
+   "cpu": "AMD EPYC 7B12",
+   "threads": 8,
+   "ram_GB": 51.0
+  },
+  "S1": {
+   "cpu": "AMD EPYC 7B12",
+   "threads": 8,
+   "ram_GB": 51.0
+  },
+  "S2": {
+   "cpu": "AMD EPYC 7B12",
+   "threads": 8,
+   "ram_GB": 51.0
+  },
+  "S3": {
+   "cpu": "AMD EPYC 7B12",
+   "threads": 8,
+   "ram_GB": 51.0
+  }
+ },
+ "runs": {
+  "S0": {
+   "job": "MAT-S0_engine10_test",
+   "started_utc": "2026-12-24T08:50:37Z",
+   "machine": {
+    "cpu": "AMD EPYC 7B12",
+    "threads": 8,
+    "ram_GB": 51.0
+   },
+   "return_code": 0,
+   "seconds": 282.6,
+   "out_sha256": "698fefec1d6eee3cada9255a673117fbdccf00591f06df6d23b02887827d2c14"
+  },
+  "S1": {
+   "job": "MAT-S1_title_library",
+   "started_utc": "2026-12-24T09:55:43Z",
+   "machine": {
+    "cpu": "AMD EPYC 7B12",
+    "threads": 8,
+    "ram_GB": 51.0
+   },
+   "return_code": 0,
+   "seconds": 1607.3,
+   "out_sha256": "1188be2c84cc3133eff522707e6a337cff6888c703cfeee3831b8786196a0368"
+  },
+  "S2": {
+   "job": "MAT-S2_drawn_and_all_methods",
+   "started_utc": "2026-12-24T10:30:28Z",
+   "machine": {
+    "cpu": "AMD EPYC 7B12",
+    "threads": 8,
+    "ram_GB": 51.0
+   },
+   "return_code": 0,
+   "seconds": 1459.7,
+   "out_sha256": "3acfbb5dedf5828ec63b656d5c041de0c2734af511738f20751086b19461dde9"
+  },
+  "S3": {
+   "job": "MAT-S3_counts",
+   "started_utc": "2026-12-24T11:28:16Z",
+   "machine": {
+    "cpu": "AMD EPYC 7B12",
+    "threads": 8,
+    "ram_GB": 51.0
+   },
+   "return_code": 0,
+   "seconds": 1591.3,
+   "out_sha256": "bf65ca18c5b2cd32d2fc6a276a3ef65561034bb63150469638d1f01e41c2164a"
+  }
+ },
+ "cpu": {
+  "S1": [
+   "AMD EPYC 7B12"
+  ],
+  "S2": [
+   "AMD EPYC 7B12"
+  ],
+  "S3": [
+   "AMD EPYC 7B12"
+  ]
+ },
+ "seconds": {
+  "S0": 280.0,
+  "S1": 1605.8,
+  "S2": 1458.2,
+  "S3": 1588.7
+ },
+ "by_library": {
+  "B100 selective": {
+   "n": 6,
+   "geometric_mean": 44.12788278557291,
+   "median": 48.36019376406975,
+   "smallest": 15.634913158955285,
+   "largest": 129.12084717607974,
+   "below_one": 0,
+   "best_rival": {
+    "prefix search": 6
+   }
+  },
+  "B100 broad": {
+   "n": 2,
+   "geometric_mean": 4.499975789066385,
+   "median": 4.712528968433684,
+   "smallest": 3.31319084769838,
+   "largest": 6.111867089168989,
+   "below_one": 0,
+   "best_rival": {
+    "": 1,
+    "prefix search": 2
+   }
+  },
+  "G100 selective": {
+   "n": 7,
+   "geometric_mean": 12.241062244263231,
+   "median": 14.434210526315791,
+   "smallest": 4.682060012768675,
+   "largest": 20.319226118500605,
+   "below_one": 0,
+   "best_rival": {
+    "prefix search": 7
+   }
+  },
+  "G100 broad": {
+   "n": 9,
+   "geometric_mean": 3.5092793323788403,
+   "median": 4.023106845376517,
+   "smallest": 1.3472369819341126,
+   "largest": 9.438858966686615,
+   "below_one": 0,
+   "best_rival": {
+    "scan": 3,
+    "prefix search": 7
+   }
+  },
+  "G100 control": {
+   "n": 4,
+   "geometric_mean": 1.2236614880893988,
+   "median": 1.264893697231367,
+   "smallest": 0.9223626362794,
+   "largest": 1.5195215225898258,
+   "below_one": 1,
+   "best_rival": {
+    "paired trees": 3,
+    "prefix search": 1
+   }
+  },
+  "P40 selective": {
+   "n": 7,
+   "geometric_mean": 1.8640944064215388,
+   "median": 1.7369348209042865,
+   "smallest": 1.3631901840490797,
+   "largest": 4.138466515690715,
+   "below_one": 0,
+   "best_rival": {
+    "prefix search": 7
+   }
+  },
+  "P40 broad": {
+   "n": 9,
+   "geometric_mean": 1.801688815455428,
+   "median": 1.8928113733062215,
+   "smallest": 0.9936114011917194,
+   "largest": 7.207485255642765,
+   "below_one": 1,
+   "best_rival": {
+    "scan": 4,
+    "prefix search": 5
+   }
+  },
+  "P23 selective": {
+   "n": 7,
+   "geometric_mean": 1.3089030590326658,
+   "median": 1.3875661375661374,
+   "smallest": 0.728235294117647,
+   "largest": 3.168141592920354,
+   "below_one": 2,
+   "best_rival": {
+    "prefix search": 7
+   }
+  },
+  "P23 broad": {
+   "n": 9,
+   "geometric_mean": 2.0338205384738854,
+   "median": 1.9556074766355143,
+   "smallest": 0.9995009149891866,
+   "largest": 9.3684794672586,
+   "below_one": 1,
+   "best_rival": {
+    "scan": 5,
+    "prefix search": 4
+   }
+  },
+  "P23 control": {
+   "n": 1,
+   "geometric_mean": 0.9548482605477424,
+   "median": 0.9548482605477424,
+   "smallest": 0.9548482605477424,
+   "largest": 0.9548482605477424,
+   "below_one": 1,
+   "best_rival": {
+    "prefix search": 1
+   }
+  },
+  "G20 selective": {
+   "n": 7,
+   "geometric_mean": 0.9633250194042252,
+   "median": 1.0287907869481765,
+   "smallest": 0.5112970711297071,
+   "largest": 1.5759999999999998,
+   "below_one": 2,
+   "best_rival": {
+    "prefix search": 7
+   }
+  },
+  "G20 broad": {
+   "n": 9,
+   "geometric_mean": 1.3056379928277058,
+   "median": 1.283132530120482,
+   "smallest": 0.8842975206611571,
+   "largest": 2.105354058721934,
+   "below_one": 3,
+   "best_rival": {
+    "scan": 5,
+    "prefix search": 4
+   }
+  },
+  "P33 selective": {
+   "n": 7,
+   "geometric_mean": 1.9083363871044527,
+   "median": 1.773851590106007,
+   "smallest": 1.2905052913996127,
+   "largest": 4.590373783922171,
+   "below_one": 0,
+   "best_rival": {
+    "prefix search": 7
+   }
+  },
+  "P33 broad": {
+   "n": 9,
+   "geometric_mean": 1.9405928105579475,
+   "median": 2.1307531380753137,
+   "smallest": 0.8886250900919999,
+   "largest": 8.994922295737805,
+   "below_one": 3,
+   "best_rival": {
+    "scan": 4,
+    "prefix search": 5
+   }
+  },
+  "G50 selective": {
+   "n": 7,
+   "geometric_mean": 1.8147760750204391,
+   "median": 1.9054373522458627,
+   "smallest": 0.998627316403569,
+   "largest": 2.4782608695652173,
+   "below_one": 1,
+   "best_rival": {
+    "prefix search": 7
+   }
+  },
+  "G50 broad": {
+   "n": 9,
+   "geometric_mean": 1.298729660346977,
+   "median": 1.4131887717213722,
+   "smallest": 0.6805831676607025,
+   "largest": 2.3473500291205593,
+   "below_one": 3,
+   "best_rival": {
+    "scan": 3,
+    "prefix search": 6
+   }
+  },
+  "P15 selective": {
+   "n": 7,
+   "geometric_mean": 1.3392543847124365,
+   "median": 1.2055555555555557,
+   "smallest": 1.0230769230769232,
+   "largest": 2.3483146067415728,
+   "below_one": 0,
+   "best_rival": {
+    "prefix search": 7
+   }
+  },
+  "P15 broad": {
+   "n": 9,
+   "geometric_mean": 1.7206604138749584,
+   "median": 1.8185053380782918,
+   "smallest": 0.9409984871406958,
+   "largest": 4.971098265895954,
+   "below_one": 2,
+   "best_rival": {
+    "scan": 3,
+    "prefix search": 6
+   }
+  },
+  "P10 selective": {
+   "n": 7,
+   "geometric_mean": 1.0598864075648784,
+   "median": 0.9846153846153848,
+   "smallest": 0.7999999999999999,
+   "largest": 1.6575342465753424,
+   "below_one": 4,
+   "best_rival": {
+    "prefix search": 7
+   }
+  },
+  "P10 broad": {
+   "n": 9,
+   "geometric_mean": 1.2145520578532565,
+   "median": 1.2252252252252251,
+   "smallest": 0.8695652173913043,
+   "largest": 2.106060606060606,
+   "below_one": 3,
+   "best_rival": {
+    "scan": 4,
+    "prefix search": 5
+   }
+  },
+  "H6 selective": {
+   "n": 1,
+   "geometric_mean": 2.6194199155352345,
+   "median": 2.6194199155352345,
+   "smallest": 2.6194199155352345,
+   "largest": 2.6194199155352345,
+   "below_one": 0,
+   "best_rival": {
+    "prefix search": 1
+   }
+  },
+  "H6 broad": {
+   "n": 1,
+   "geometric_mean": 1.7989803280162533,
+   "median": 1.7989803280162533,
+   "smallest": 1.7989803280162533,
+   "largest": 1.7989803280162533,
+   "below_one": 0,
+   "best_rival": {
+    "prefix search": 1
+   }
+  },
+  "M100 selective": {
+   "n": 6,
+   "geometric_mean": 29.628882615880517,
+   "median": 29.076792320033697,
+   "smallest": 14.081416864922021,
+   "largest": 52.13498948475289,
+   "below_one": 0,
+   "best_rival": {
+    "prefix search": 6
+   }
+  },
+  "F4 selective": {
+   "n": 7,
+   "geometric_mean": 4.953822302484322,
+   "median": 3.869370917841182,
+   "smallest": 1.9972590432538202,
+   "largest": 19.970996478143775,
+   "below_one": 0,
+   "best_rival": {
+    "prefix search": 7
+   }
+  },
+  "F4 broad": {
+   "n": 9,
+   "geometric_mean": 1.6061815614182127,
+   "median": 1.53540335136021,
+   "smallest": 0.9912061142268206,
+   "largest": 3.657998492491448,
+   "below_one": 1,
+   "best_rival": {
+    "prefix search": 9
+   }
+  }
+ },
+ "S-R9": {
+  "questions": 24,
+  "worst": 0.9936114011917194,
+  "slower_than_1_15": 0,
+  "verdict": "PASS",
+  "geometric_mean_all": 1.5191166757907968,
+  "at_most_20_ms": 24,
+  "list": [
+   [
+    "P40",
+    "glass region",
+    0.994
+   ],
+   [
+    "P23",
+    "glass region",
+    1.0
+   ],
+   [
+    "P40",
+    "enthalpy only",
+    1.003
+   ],
+   [
+    "P40",
+    "packing rule",
+    1.014
+   ],
+   [
+    "P23",
+    "enthalpy only",
+    1.06
+   ],
+   [
+    "P23",
+    "Omega and fcc",
+    1.313
+   ],
+   [
+    "P40",
+    "Omega and fcc",
+    1.323
+   ],
+   [
+    "P40",
+    "all four rules",
+    1.363
+   ]
+  ]
+ },
+ "S-R8": {
+  "seconds": {
+   "running question": 4.29748,
+   "light bcc": 2.48095,
+   "light fcc": 2.05951,
+   "narrow refractory": 0.32059,
+   "hottest 100": 0.21672,
+   "lightest 100": 0.43408
+  },
+  "verdict": "PASS"
+ },
+ "finer_grid": {
+  "questions": 16,
+  "grows_from_5_to_1_percent": 16,
+  "grows_in_both_steps": 11,
+  "library_factor": 971.2012383900928
+ },
+ "parts_at_one_percent": {
+  "plain_intervals_cpu_median": 1.9592380413935249,
+  "plain_n": 13,
+  "without_table_cpu_median": 1.0218774889858697,
+  "without_table_n": 16
+ },
+ "one_step_in_alloys_of_the_scan": {
+  "median": 2327.3652297826993,
+  "questions": 20
+ },
+ "more_limits": {
+  "ours_s": 32.487637362637365,
+  "prefix_s": 9.909846217359894,
+  "scan_s": 2.1379492422284887
+ },
+ "law": {
+  "lib": "M100",
+  "questions": 28,
+  "with_answers": 26,
+  "slope": -0.10151260675490864,
+  "factor": 3.411241340848505,
+  "r": -0.5738016679203245,
+  "smallest_share": 1.578937129961127e-11,
+  "fitted": {
+   "1e-1": [
+    4.3094818207857095,
+    2.984411868349319,
+    5.768328278123193
+   ],
+   "1e-2": [
+    5.444244985335174,
+    4.268882697210254,
+    7.1852911514067666
+   ],
+   "1e-3": [
+    6.877811461551363,
+    5.3200446415502745,
+    11.62655434284647
+   ],
+   "1e-4": [
+    8.688861472631734,
+    6.485693564923286,
+    20.540117326977963
+   ],
+   "1e-5": [
+    10.976793143084365,
+    7.864094815243611,
+    36.24063195411273
+   ],
+   "1e-6": [
+    13.867177890404243,
+    9.441083714257914,
+    63.71645190765732
+   ]
+  },
+  "median": 5.170772315128646,
+  "below_one": 0,
+  "narrow": 12,
+  "asked": 28,
+  "needed": 16,
+  "needed_narrow": 5
+ },
+ "S-R5a": {
+  "at_1e_3": [
+   6.877811461551363,
+   5.3200446415502745,
+   11.62655434284647
+  ],
+  "questions": 28,
+  "narrow": 12,
+  "verdict": "FAIL"
+ },
+ "drawn": {
+  "asked": 28,
+  "with_answers": 26,
+  "more_than_one_percent": 14,
+  "median_ratio": 5.170772315128646,
+  "smallest": 1.8801444102834632,
+  "largest": 40.70893202935577,
+  "empty": [
+   24.43256681168428,
+   22.077302631578945
+  ],
+  "longest_ours_s": 15.05565,
+  "longest_prefix_s": 43.2972
+ },
+ "S-R10": {
+  "median": 0.8450733710544047,
+  "cells": 8,
+  "verdict": "PASS",
+  "possible_median": 1.2819533517720352
+ },
+ "counts_compared": {
+  "questions": 295,
+  "in_two_jobs": 10,
+  "different": []
+ },
+ "disagreements": {
+  "S0": [],
+  "S1": [],
+  "S2": [],
+  "S3": []
+ },
+ "truth": [
+  {
+   "lib": "B100",
+   "question": "fcc rule",
+   "dynamic_program": 392984768041,
+   "engine": 392984768041,
+   "equal": true
+  },
+  {
+   "lib": "B100",
+   "question": "bcc rule",
+   "dynamic_program": 1646240427169,
+   "engine": 1646240427169,
+   "equal": true
+  },
+  {
+   "lib": "M100",
+   "question": "fcc rule",
+   "dynamic_program": 32800907540,
+   "engine": 32800907540,
+   "equal": true
+  },
+  {
+   "lib": "M100",
+   "question": "bcc rule",
+   "dynamic_program": 68164876218,
+   "engine": 68164876218,
+   "equal": true
+  }
+ ],
+ "skipped": {
+  "S1": [
+   {
+    "what": "B100 packing rule",
+    "left_s": 34
+   },
+   {
+    "what": "B100 enthalpy window",
+    "left_s": 34
+   },
+   {
+    "what": "B100 Lambda rule",
+    "left_s": 34
+   },
+   {
+    "what": "B100 glass region",
+    "left_s": 34
+   }
+  ],
+  "S3": [
+   {
+    "what": "certain B100 Omega and bcc None",
+    "left_s": 51
+   },
+   {
+    "what": "certain B100 Omega and bcc ('all', 1, 2)",
+    "left_s": 51
+   }
+  ]
+ },
+ "failed": {},
+ "log_closest": [
+  1.138199831694081e-12,
+  "B100",
+  "omega rule",
+  "ours"
+ ],
+ "pair_corrected": {
+  "P40": {
+   "as_run": 90246348,
+   "right": 90132099,
+   "confirmed_by_recount": true
+  },
+  "M50": {
+   "as_run": 153391881,
+   "right": 153363452,
+   "confirmed_by_recount": true
+  }
+ },
+ "pairs": {
+  "library": "P40",
+  "alloys": 2550439008,
+  "share": {
+   "Omega": 0.14728374049398166,
+   "enthalpy window": 0.08327417175388496,
+   "Lambda": 0.03372085461766902,
+   "packing": 0.09414782876470183,
+   "size 6.5": 0.2157661027273623,
+   "high entropy": 0.1563467492260062,
+   "fcc": 0.14988166107911097,
+   "bcc": 0.6717556987741932,
+   "packing and enthalpy": 0.03567858384951427
+  },
+  "five": 20,
+  "five_over_half": 10
+ },
+ "pairs_M50": {
+  "library": "M50",
+  "alloys": 7129415524,
+  "share": {
+   "Omega": 0.098368874789125,
+   "enthalpy window": 0.06762412842637955,
+   "Lambda": 0.012543563451864248,
+   "packing": 0.056201814952594145,
+   "size 6.5": 0.17971521503927423,
+   "high entropy": 0.11042307764919104,
+   "fcc": 0.2569131829718837,
+   "bcc": 0.5393635189385828,
+   "packing and enthalpy": 0.02180191482411904
+  },
+  "five": 20,
+  "five_over_half": 10
+ },
+ "two_tables": {
+  "rms_pm": 2.4329680091060215,
+  "largest_pm": 5.099999999999994,
+  "checks_equal": 4,
+  "checks": 4
+ },
+ "path": {
+  "mode": "ours",
+  "E": 40,
+  "m": 5,
+  "N": 100,
+  "g": 16,
+  "threads": 8,
+  "library": 2476989523008,
+  "count": 2740276679,
+  "hash": "0000000000000000",
+  "wall": 16.45087,
+  "wall_build": 0.01926,
+  "cpu": 125.30095,
+  "box_steps": 18515846,
+  "candidates_evaluated": 9925112832,
+  "counted_in_blocks": 593138944,
+  "dropped_side_1": 0,
+  "dropped_side_16": 0,
+  "dropped_side_2": 0,
+  "dropped_side_32": 0,
+  "dropped_side_4": 22165216268,
+  "dropped_side_64": 0,
+  "dropped_side_8": 232428127856,
+  "group_tests": 678336,
+  "kernel_boxes": 38769972,
+  "log_closest": 1.627031368574977e-09,
+  "log_settled": 11792,
+  "open_level_0": 263204606336,
+  "open_level_1": 1509226194696,
+  "open_level_2": 1789665716716,
+  "super_tests": 6064,
+  "tested_side_1": 0,
+  "tested_side_16": 0,
+  "tested_side_2": 0,
+  "tested_side_32": 0,
+  "tested_side_4": 8018123268,
+  "tested_side_64": 0,
+  "tested_side_8": 0,
+  "tile_pairs_open": 7315446,
+  "tile_tests": 85556272,
+  "tiles": 16380,
+  "wall_order": 0.004880649998085573,
+  "whole_side_1": 0,
+  "whole_side_16": 0,
+  "whole_side_2": 0,
+  "whole_side_32": 0,
+  "whole_side_4": 525567232,
+  "whole_side_64": 0,
+  "whole_side_8": 67571712,
+  "lib": "B100",
+  "question": "running question"
+ },
+ "best": [
+  {
+   "lib": "B100",
+   "by": "melting temperature",
+   "first": 2785.8,
+   "kth": 2777.79,
+   "answers": 100,
+   "alloys": [
+    "Mo64 Nb31 Ca2 Sc2 Zr1",
+    "Mo65 Nb30 Ca2 Sc2 Ti1",
+    "Mo61 Nb33 Sc3 Ca2 Re1",
+    "Mo62 Nb32 Sc3 Ca2 Ta1",
+    "Mo63 Nb32 Ca2 Sc2 V1"
+   ]
+  },
+  {
+   "lib": "B100",
+   "by": "rank of equimolar MoNbTiVZr by melting temperature",
+   "value": 2379.6,
+   "better": 1110681026
+  },
+  {
+   "lib": "one set",
+   "by": "answers inside MoNbTiVZr",
+   "answers": 1481737
+  },
+  {
+   "lib": "B100",
+   "by": "rank of equimolar HfMoNbTiZr by melting temperature",
+   "value": 2444.2,
+   "better": 574471170
+  },
+  {
+   "lib": "one set",
+   "by": "answers inside HfMoNbTiZr",
+   "answers": 1238129
+  }
+ ],
+ "tests": {
+  "checks_S0": 153677918,
+  "bad_S0": 0,
+  "runs_S0": {
+   "every digit 1": "seed 1 questions 60 {'density': 34, 'hhi': 28} limits with more than 32 bits 61 | checks 630 bad 0 | settled exactly 181 | questions that the rounded coefficients alone get wrong 11",
+   "every digit 2": "seed 2 questions 60 {'hhi': 28, 'density': 32} limits with more than 32 bits 55 | checks 551 bad 0 | settled exactly 127 | questions that the rounded coefficients alone get wrong 6",
+   "every digit 3": "seed 3 questions 60 {'hhi': 29, 'density': 29} limits with more than 32 bits 60 | checks 524 bad 0 | settled exactly 137 | questions that the rounded coefficients alone get wrong 9",
+   "every digit 4": "seed 4 questions 60 {'density': 21, 'hhi': 31} limits with more than 32 bits 53 | checks 572 bad 0 | settled exactly 142 | questions that the rounded coefficients alone get wrong 6",
+   "every digit 5": "seed 5 questions 60 {'density': 24, 'hhi': 30} limits with more than 32 bits 64 | checks 483 bad 0 | settled exactly 157 | questions that the rounded coefficients alone get wrong 10",
+   "every digit 6": "seed 6 questions 60 {'density': 33, 'hhi': 25} limits with more than 32 bits 63 | checks 546 bad 0 | settled exactly 152 | questions that the rounded coefficients alone get wrong 11",
+   "logarithms 1": "seed 1 questions 41 {'omega': 20, 'lambda': 11, 'entropy': 10} | checks 616 bad 0 | alloys within 1e-8 of the limit 12837 | settled with 19 digits 142285 closest 1.0e-13 | questions that the rounded table alone gets wrong 20",
+   "logarithms 2": "seed 2 questions 43 {'omega': 20, 'entropy': 14, 'lambda': 9} | checks 654 bad 0 | alloys within 1e-8 of the limit 7244 | settled with 19 digits 82549 closest 1.0e-13 | questions that the rounded table alone gets wrong 25",
+   "logarithms 3": "seed 3 questions 41 {'entropy': 9, 'omega': 21, 'lambda': 11} | checks 603 bad 0 | alloys within 1e-8 of the limit 5999 | settled with 19 digits 66516 closest 1.0e-13 | questions that the rounded table alone gets wrong 12",
+   "logarithms 4": "seed 4 questions 43 {'entropy': 5, 'omega': 31, 'lambda': 7} | checks 637 bad 0 | alloys within 1e-8 of the limit 1862 | settled with 19 digits 21075 closest 1.0e-13 | questions that the rounded table alone gets wrong 20",
+   "tables 5": {
+    "alloys": 149525,
+    "forms": 298798,
+    "random_tables": 7476250,
+    "corners": 2829560,
+    "engine": 216,
+    "bad": 0,
+    "certain": 17175,
+    "possible": 26160,
+    "plain": 20467,
+    "near": 0
+   },
+   "tables 6": {
+    "alloys": 70396,
+    "forms": 139276,
+    "random_tables": 3519800,
+    "corners": 1131520,
+    "engine": 216,
+    "bad": 0,
+    "certain": 20908,
+    "possible": 28081,
+    "plain": 25337,
+    "near": 0
+   },
+   "agree 901": "seed 901 cases 70 nonempty 50 with table tolerance 13 refused 4 checks 1410 bad 0 limits 144 {'std': 17, 'rstd': 8, 'mean': 33, 'hhi': 13, 'hmix': 13, 'gamma': 6, 'omega': 9, 'range': 9, 'density': 6, 'lambda': 18, 'delta': 6, 'entropy': 6}",
+   "agree 902": "seed 902 cases 70 nonempty 51 with table tolerance 12 refused 2 checks 1447 bad 0 limits 161 {'entropy': 11, 'lambda': 21, 'mean': 23, 'std': 23, 'hmix': 11, 'delta': 6, 'density': 12, 'hhi': 16, 'omega': 10, 'range': 15, 'gamma': 7, 'rstd': 6}",
+   "agree 903": "seed 903 cases 70 nonempty 48 with table tolerance 17 refused 1 checks 1385 bad 0 limits 182 {'lambda': 30, 'hhi': 10, 'delta': 14, 'density': 14, 'omega': 15, 'range': 11, 'std': 25, 'mean': 23, 'gamma': 8, 'rstd': 8, 'hmix': 13, 'entropy': 11}",
+   "agree 6 to 8 911": "seed 911 cases 25 nonempty 13 with table tolerance 5 refused 0 checks 421 bad 0 limits 61 {'lambda': 8, 'entropy': 4, 'delta': 2, 'std': 14, 'mean': 11, 'hhi': 2, 'rstd': 3, 'density': 5, 'omega': 5, 'range': 3, 'hmix': 1, 'gamma': 3}",
+   "agree 6 to 8 912": "seed 912 cases 25 nonempty 18 with table tolerance 3 refused 0 checks 495 bad 0 limits 49 {'delta': 4, 'entropy': 3, 'density': 2, 'std': 7, 'lambda': 3, 'rstd': 5, 'range': 5, 'hhi': 4, 'mean': 7, 'gamma': 3, 'hmix': 4, 'omega': 2}",
+   "published ideas 41": "seed 41 queries 60 nonempty 58 checks 180 bad 0",
+   "audit 21": "seed 21 queries 25 audited boxes 13758 candidates 98384979 errors 0 {'lambda': 1146, 'range': 565, 'mean': 485, 'std': 7392, 'hhi': 698, 'rstd': 5204, 'delta': 4471, 'gamma': 92, 'hmix': 146, 'omega': 2198, 'entropy': 2373}",
+   "audit 22": "seed 22 queries 25 audited boxes 13705 candidates 39886149 errors 0 {'std': 2729, 'lambda': 2744, 'delta': 4799, 'gamma': 246, 'omega': 502, 'range': 1304, 'mean': 3731, 'rstd': 7592, 'entropy': 54, 'density': 253, 'hhi': 19}"
+  },
+  "drivers_S0": {
+   "S1": {
+    "return_code": 0,
+    "seconds": 96.3,
+    "summary": {
+     "cells": 24,
+     "disagreements": 0,
+     "errors_in_tests": 0,
+     "truth": "0 of 0 equal",
+     "skipped": 0,
+     "failed": 0
+    },
+    "failed": [],
+    "truth": []
+   },
+   "S2": {
+    "return_code": 0,
+    "seconds": 112.6,
+    "summary": {
+     "cells": 529,
+     "disagreements": 0,
+     "errors_in_tests": 0,
+     "truth": "0 of 0 equal",
+     "skipped": 0,
+     "failed": 0
+    },
+    "failed": [],
+    "truth": []
+   },
+   "S3": {
+    "return_code": 0,
+    "seconds": 103.7,
+    "summary": {
+     "cells": 71,
+     "disagreements": 0,
+     "errors_in_tests": 0,
+     "truth": "4 of 4 equal",
+     "skipped": 0,
+     "failed": 0
+    },
+    "failed": [],
+    "truth": [
+     {
+      "lib": "B100",
+      "question": "fcc rule",
+      "dynamic_program": 1373610,
+      "engine": 1373610,
+      "equal": true
+     },
+     {
+      "lib": "B100",
+      "question": "bcc rule",
+      "dynamic_program": 5126507,
+      "engine": 5126507,
+      "equal": true
+     },
+     {
+      "lib": "M100",
+      "question": "fcc rule",
+      "dynamic_program": 1224502,
+      "engine": 1224502,
+      "equal": true
+     },
+     {
+      "lib": "M100",
+      "question": "bcc rule",
+      "dynamic_program": 2026907,
+      "engine": 2026907,
+      "equal": true
+     }
+    ]
+   }
+  },
+  "exact_S3": [
+   {
+    "job": "S3",
+    "test": "audit",
+    "seed": 11,
+    "text": "seed 11 queries 40 audited boxes 11820 candidates 172866707 errors 0 {'gamma': 1549, 'std': 3721, 'density': 1585, 'hmix': 1650, 'delta': 3643, 'range': 1485, 'lambda': 1661, 'mean': 1310, 'omega': 289, 'entropy': 1208, 'hhi': 56}",
+    "boxes": 11820,
+    "candidates": 172866707,
+    "bad": 0
+   },
+   {
+    "job": "S3",
+    "test": "audit",
+    "seed": 12,
+    "text": "seed 12 queries 40 audited boxes 82709 candidates 128270959 errors 0 {'rstd': 41353, 'std': 46190, 'mean': 9375, 'range': 1657, 'lambda': 7594, 'gamma': 11542, 'entropy': 1009, 'hhi': 701, 'density': 420, 'hmix': 967, 'delta': 1417, 'omega': 250}",
+    "boxes": 82709,
+    "candidates": 128270959,
+    "bad": 0
+   },
+   {
+    "job": "S3",
+    "test": "audit",
+    "seed": 13,
+    "text": "seed 13 queries 40 audited boxes 89300 candidates 113423803 errors 0 {'gamma': 1752, 'rstd': 7883, 'std': 93673, 'density': 19878, 'range': 12451, 'hmix': 1081, 'lambda': 2141, 'entropy': 1780, 'delta': 10288, 'omega': 161, 'mean': 8538, 'hhi': 621}",
+    "boxes": 89300,
+    "candidates": 113423803,
+    "bad": 0
+   },
+   {
+    "job": "S3",
+    "test": "audit",
+    "seed": 14,
+    "text": "seed 14 queries 40 audited boxes 36909 candidates 316735363 errors 0 {'std': 20406, 'lambda': 3943, 'mean': 4664, 'hhi': 720, 'density': 304, 'rstd': 10998, 'delta': 4051, 'gamma': 5408, 'range': 1894, 'omega': 212, 'entropy': 1052, 'hmix': 2477}",
+    "boxes": 36909,
+    "candidates": 316735363,
+    "bad": 0
+   },
+   {
+    "job": "S3",
+    "test": "limits with a logarithm",
+    "seed": 71,
+    "text": "seed 71 questions 53 {'omega': 23, 'lambda': 18, 'entropy': 12} | checks 814 bad 0 | alloys within 1e-8 of the limit 10602 | settled with 19 digits 117971 closest 1.0e-13 | questions that the rounded table alone gets wrong 27",
+    "checks": 814,
+    "bad": 0
+   },
+   {
+    "job": "S3",
+    "test": "limits with a logarithm",
+    "seed": 72,
+    "text": "seed 72 questions 54 {'omega': 24, 'entropy': 14, 'lambda': 16} | checks 787 bad 0 | alloys within 1e-8 of the limit 12238 | settled with 19 digits 136756 closest 1.0e-13 | questions that the rounded table alone gets wrong 18",
+    "checks": 787,
+    "bad": 0
+   },
+   {
+    "job": "S3",
+    "test": "agree",
+    "seed": 701,
+    "text": "seed 701 cases 60 nonempty 41 with table tolerance 11 refused 0 checks 1222 bad 0 limits 166 {'density': 14, 'gamma': 13, 'lambda': 28, 'std': 16, 'entropy': 17, 'delta': 10, 'omega': 10, 'hhi': 6, 'mean': 20, 'hmix': 12, 'range': 13, 'rstd': 7}",
+    "checks": 1222,
+    "bad": 0
+   },
+   {
+    "job": "S3",
+    "test": "agree",
+    "seed": 702,
+    "text": "seed 702 cases 60 nonempty 38 with table tolerance 14 refused 2 checks 1205 bad 0 limits 154 {'entropy': 8, 'gamma': 17, 'mean': 22, 'delta': 14, 'lambda': 23, 'range': 10, 'std': 20, 'rstd': 11, 'hmix': 9, 'omega': 6, 'density': 6, 'hhi': 8}",
+    "checks": 1205,
+    "bad": 0
+   },
+   {
+    "job": "S3",
+    "test": "limits with every digit",
+    "seed": 81,
+    "text": "seed 81 questions 80 {'hhi': 39, 'density': 33} limits with more than 32 bits 76 | checks 695 bad 0 | settled exactly 251 | questions that the rounded coefficients alone get wrong 11",
+    "checks": 695,
+    "bad": 0
+   },
+   {
+    "job": "S3",
+    "test": "limits with every digit",
+    "seed": 82,
+    "text": "seed 82 questions 80 {'density': 36, 'hhi': 38} limits with more than 32 bits 88 | checks 719 bad 0 | settled exactly 271 | questions that the rounded coefficients alone get wrong 14",
+    "checks": 719,
+    "bad": 0
+   }
+  ]
+ }
+}

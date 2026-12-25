@@ -1,0 +1,16 @@
+{
+ "source": "study/results/S5_scan_full/result.json",
+ "what": "one complete scan of the main library for the designer's query, eight threads, alone on the machine",
+ "answers": 2740276679,
+ "library": 2476989523008,
+ "wall_s": 297.64299,
+ "cpu_s": 2308.67263,
+ "ours_wall_s": [
+  4.18081,
+  4.13709,
+  4.30174
+ ],
+ "prefix_wall_s": [
+  84.81446
+ ]
+}

@@ -46,7 +46,7 @@ HUANGQ={'solid solution':SOLID,'solid solution, bcc':SOLID+BCC,'solid solution, 
 LIBS.update({'F4':(40,4,100),'H6':(15,6,100),'H7':(15,7,100),'H8':(15,8,100)}); LIMITED={'H6','H7','H8'}
 LIBS.update({'F23':(23,4,100)})
 
-# questions that nobody chose: two to five families of published limits (LIMITS_MAT.csv), one limit per family, drawn by a program (list and program proposed by the design referee the design review)
+# questions that nobody chose: two to five families of published limits (LIMITS_MAT.csv), one limit per family, drawn by a program (list and program proposed by the design review)
 _R=8.314462618
 FAMILIES={'omega':[('omega','>=1.1')],'mismatch':[('delta',None,'<=6.6'),('delta',None,'<=8.5'),('delta','>=9',None)],
  'enthalpy':[('hmix','>=-22','<=7'),('hmix','>=-15','<=5'),('hmix','>-11.6','<3.2'),('hmix','>=-49','<=-5.5')],'entropy':[('entropy',11/_R),('entropy','>=1.35'),('entropy','>1.5'),('entropy',7/_R)],

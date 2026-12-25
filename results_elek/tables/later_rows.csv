@@ -15,32 +15,9 @@ share tested one by one,Omega and bcc,0.10120537397492672,S1
 share counted in whole boxes,omega rule,0.09128935238022388,S1
 share counted in whole boxes,Omega and fcc,0.027987680934480924,S1
 share counted in whole boxes,Omega and bcc,0.03443534777023137,S1
-"processor time of the paired trees over ours, usual range, 40 metals",running question,4.32532284562476,"R1, R2"
-"processor time of the paired trees over ours, usual range, 40 metals",light fcc,3.240013134146995,"R1, R2"
-"processor time of the paired trees over ours, usual range, 40 metals",light bcc,5.225799566093961,"R1, R2"
-"processor time of the paired trees over ours, usual range, 40 metals",narrow refractory,15.269331238338408,"R1, R2"
-"share of the wall-clock time in which the paired trees are built, main library",running question,0.3278462404392582,"R1, R2"
-"share of the wall-clock time in which the paired trees are built, main library",light fcc,0.4913340365612221,"R1, R2"
-"share of the wall-clock time in which the paired trees are built, main library",light bcc,0.3040624653613718,"R1, R2"
-"share of the wall-clock time in which the paired trees are built, main library",narrow refractory,0.7511972673276252,"R1, R2"
 "seconds, 40 metals in the usual range, ours",enthalpy window,30.03359,R2
 "seconds, 40 metals in the usual range, corner",enthalpy window,32.76752,R2
 "seconds, 40 metals in the usual range, ours",mismatch only,41.82531,R2
 "seconds, 40 metals in the usual range, corner",mismatch only,26.87171,R2
 "seconds, 40 metals in the usual range, ours",Lambda rule,22.56331,R2
 "seconds, 40 metals in the usual range, corner",Lambda rule,16.63959,R2
-corner test over ours by the cells of table_main.csv,Six limits of the designer,10.084835764215306,table_main.csv
-corner test over ours by the cells of table_main.csv,Light fcc alloys,7.703978130720414,table_main.csv
-corner test over ours by the cells of table_main.csv,Light bcc alloys,10.448235554928555,table_main.csv
-corner test over ours by the cells of table_main.csv,Narrow refractory window,17.01905861068655,table_main.csv
-corner test over ours by the cells of table_main.csv,"Best 100, melting",66.04162052417867,table_main.csv
-corner test over ours by the cells of table_main.csv,"Best 100, low mass",20.996498341319572,table_main.csv
-"processor seconds of the prefix search without over with the entropy test, small library",high entropy,2.1261729596076284,F1
-"processor seconds of the prefix search without over with the entropy test, small library",light fcc,0.9722201726555005,F1
-"processor seconds of the prefix search without over with the entropy test, small library",light bcc,1.428440029433407,F1
-"processor seconds of the prefix search without over with the entropy test, small library",narrow refractory,1.0938748819298116,F1
-"processor seconds of the prefix search without over with the entropy test, small library",glass region,1.2451063358081036,F1
-"processor seconds of the prefix search without over with the entropy test, small library",drawn 10,2.3448655637225557,F1
-processor seconds of our search over the prefix search with the entropy test,high entropy,1.2323929389351655,F1
-processor seconds of the prefix search with the entropy test over ours,drawn 10,18.60114010866661,F1
-processor seconds of the prefix search without the test over ours,drawn 10,43.61717288679077,F1

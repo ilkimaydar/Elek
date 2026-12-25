@@ -1,0 +1,1 @@
+Speedup of the search against the share of the alloys that pass, 28 drawn queries on 127 billion alloys, both axes logarithmic. Left: one to 96 percent of each metal, with six queries on the main library and a fitted line. Right: five to 35 percent of each metal, our search and the prefix search with the corner test, both against the plain prefix search.

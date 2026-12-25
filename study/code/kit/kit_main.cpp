@@ -1,4 +1,4 @@
-// kit_main.cpp - command line for the engine of the independent team (the baseline step): grid spaces only, element table from a file. usage: kit query.txt <0 enum | 3 loops> threads
+// kit_main.cpp - command line for the engine of the separate baseline session: grid spaces only, element table from a file. usage: kit query.txt <0 enum | 3 loops> threads
 #include "engine.hpp"
 #include <chrono>
 #include <cmath>

@@ -1,0 +1,12 @@
+{
+ "source": "study/results/S4_recount_full/result.json",
+ "what": "the designer's query on the whole main library, counted by a program that shares no code with the search",
+ "answers": 2740276679,
+ "library": 2476989523008,
+ "computed": 234645349025,
+ "parts_done": 24,
+ "parts": 24,
+ "close": 0,
+ "search": 2740276679,
+ "equal": true
+}

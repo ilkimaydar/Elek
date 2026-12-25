@@ -46,7 +46,7 @@ def questions(draw):
     limits = []
     for name in draw(st.lists(st.sampled_from(sorted(SPAN)), min_size=1, max_size=3, unique=True)):
         a, b = SPAN[name]
-        digits = 2 if name == "delta" else 3                              # the package refuses a spread with more digits than it can compare without rounding
+        digits = {"delta": 2, "mean chi": 4, "mean tm": 4}.get(name, 3)   # a mean of values with two digits has three in steps of ten percent; the package refuses a spread with more digits than it can compare without rounding
         low, high = sorted(round(math.floor((a + (b - a) * k / 60) * 10 ** (digits - 1)) / 10 ** (digits - 1) + 7 / 10**digits, digits) for k in draw(st.tuples(st.integers(0, 59), st.integers(0, 59))))
         side = "low" if name in ("omega", "entropy") else draw(st.sampled_from(("low", "high", "both")))      # these two rules exist as lower limits only
         limits.append((name, None if side == "high" else low, None if side == "low" else high))

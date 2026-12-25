@@ -39,8 +39,38 @@
    "minutes": 5.7
   },
   {
+   "name": "F2",
+   "what": "every query with a limit on the entropy once more, all methods side by side: the prefix search now tests the entropy too",
+   "command": "cd code; MAT_ANY_CPU=1 python3 run_job.py entropy.py F2",
+   "minutes": 25.9
+  },
+  {
+   "name": "F3",
+   "what": "the 17 other drawn queries on 127 billion alloys, with the paired trees",
+   "command": "cd code; MAT_ANY_CPU=1 python3 run_job.py entropy.py F3",
+   "minutes": 17.8
+  },
+  {
+   "name": "S4",
+   "what": "the designer's query on all 2.48 trillion alloys, counted by a program that shares no code with the search",
+   "command": "cd code; cp ../recounts/full_recount.cpp ../recounts/full_tables.py .; python3 run_job.py full_check.py RECOUNT",
+   "minutes": 5.4
+  },
+  {
+   "name": "S5",
+   "what": "one complete scan of the main library for the same query",
+   "command": "cd code; cp ../recounts/full_recount.cpp ../recounts/full_tables.py .; python3 run_job.py full_check.py SCAN",
+   "minutes": 6.9
+  },
+  {
+   "name": "47",
+   "what": "two rules under a change of the table of radii, ten sizes of the error",
+   "command": "cd code; python3 run_job.py two_tables.py FULL",
+   "minutes": 28.4
+  },
+  {
    "name": "F1",
-   "what": "a test on the entropy added to the prefix search: six queries on 14 metals, one thread of another machine (Intel Xeon, 2.1 GHz)",
+   "what": "first trial of the test on the entropy, before F2: six queries on 14 metals, one thread of another machine (Intel Xeon, 2.1 GHz)",
    "command": "cd code; python3 -B prefix_entropy.py ../entropy_test",
    "minutes": 1.0
   }

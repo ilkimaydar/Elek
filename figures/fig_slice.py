@@ -39,9 +39,9 @@ T = lambda x, y, t, **k: ax.text(*P(x, y), t, fontsize=k.pop('fontsize', 8), zor
 ax.text(0, -1.4, f'60 % {bal}', ha='center', va='top', fontsize=8); ax.text(M, -1.4, f'60 % {fx}', ha='center', va='top', fontsize=8); ax.text(*(np.array(P(0, M)) + np.array([0, 1.0])), f'60 % {fy}', ha='center', va='bottom', fontsize=8)
 ax.set_aspect('equal'); ax.axis('off')
 C.annotate(ax, P, fs)
-ax.set_xlim(-12.0, M + 8.5); ax.set_ylim(-13.5, h * M + 4.8)
+ax.set_xlim(-19.0, M + 14.9); ax.set_ylim(-13.5, h * M + 4.8)
 y0 = -9.6
-for x, w, c, e, t in ((-9.5, 3.2, COL[1], '#9a9a9a', 'counted whole'), (18.0, 3.2, COL[-1], '#9a9a9a', 'dropped whole'), (46.0, 1.5, None, None, 'tested alone')):
+for x, w, c, e, t in ((-18.7, 3.2, COL[1], '#9a9a9a', 'counted whole'), (8.2, 3.2, COL[-1], '#9a9a9a', 'dropped whole'), (35.6, 1.5, None, None, 'tested alone, blue passes')):
     if c: ax.add_patch(Polygon([(x, y0 - 1.5), (x + w, y0 - 1.5), (x + w + 1.7, y0 + 1.5), (x + 1.7, y0 + 1.5)], closed=True, fc=c, ec=e, lw=0.5)); ax.text(x + w + 2.9, y0, t, fontsize=8, va='center')
     else:
         for k, r in ((0, 1), (1, -1)): ax.add_patch(Polygon([(x + k * 1.9, y0 - .8), (x + k * 1.9 + 1.5, y0 - .8), (x + k * 1.9 + 2.3, y0 + .8), (x + k * 1.9 + .8, y0 + .8)], closed=True, fc=ONE[r], ec='none'))

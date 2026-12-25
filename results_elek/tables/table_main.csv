@@ -1,19 +1,19 @@
 block,amounts,question,ours_s,corner_s,prefix_s,trees_s,ratio
-Allselective,All,Six limits of the designer,4.29748,43.33938,86.15626,45.85549,10.670320746111676
-Allselective,All,Light fcc alloys,2.05951,15.86642,32.20026,31.18003,15.139538045457414
-Allselective,All,Light bcc alloys,2.48095,25.92155,111.96439,53.13793,21.418380056026923
-Allselective,All,Narrow refractory window,0.32059,5.45614,25.1206,22.63279,70.59730496896347
-Allselective,All,"Best 100, melting",0.21672,14.31254,27.98307,–,129.12084717607974
-Allselective,All,"Best 100, low mass",0.43408,9.11416,22.39451,–,51.59074364172503
+Allselective,All,Six limits of the designer,4.11505,43.90779,82.92843,45.72151,11.110803027909746
+Allselective,All,Light fcc alloys,1.88538,13.88781,28.15798,30.51391,14.934909673381492
+Allselective,All,Light bcc alloys,2.49754,20.25931,86.3166,52.92307,21.19007903777317
+Allselective,All,Narrow refractory window,0.26029,4.4285,19.62245,21.5603,75.38687617657229
+Allselective,All,"Best 100, melting",0.21001,13.66074,23.4061,–,111.45231179467643
+Allselective,All,"Best 100, low mass",0.37566,8.72119,18.53588,–,49.342171112175905
 Allbroad,All,"Omega, size",179.22358,–,–,–,–
 Allbroad,All,"Omega, size, fcc",70.65414,–,234.09065,–,3.31319084769838
 Allbroad,All,"Omega, size, bcc",101.46532,–,620.14255,–,6.111867089168989
-Usualselective,Usual,Six limits of the designer,0.78861,1.92849,6.02595,6.2644,7.641229505078556
-Usualselective,Usual,Light fcc alloys,0.60062,0.38697,1.14766,4.51589,1.9107921814125401
-Usualselective,Usual,Light bcc alloys,0.76284,0.68728,11.18117,6.92179,9.073711394263542
-Usualselective,Usual,Narrow refractory window,0.06875,0.11334,1.09395,3.91036,15.911999999999999
-Usualselective,Usual,"Best 100, melting",0.07607,0.23597,0.55591,–,7.307874326278428
-Usualselective,Usual,"Best 100, low mass",0.09458,0.13078,0.47313,–,5.00243180376401
+Usualselective,Usual,Six limits of the designer,0.82054,1.99947,5.8763,6.28171,7.161503400199868
+Usualselective,Usual,Light fcc alloys,0.6104,0.38127,1.14495,4.40202,1.875737221494102
+Usualselective,Usual,Light bcc alloys,0.77261,0.69662,11.23697,6.81286,8.817980611175107
+Usualselective,Usual,Narrow refractory window,0.07096,0.13082,1.08387,3.62647,15.274379932356256
+Usualselective,Usual,"Best 100, melting",0.0715,0.22928,0.50271,–,7.030909090909091
+Usualselective,Usual,"Best 100, low mass",0.11063,0.13904,0.5042,–,4.557534122751513
 Usualbroad,Usual,"Omega, size",48.36973,41.18231,88.07705,–,1.8209125831382562
 Usualbroad,Usual,"Omega, size, fcc",16.47951,13.18744,18.04453,–,1.0949676294986928
 Usualbroad,Usual,"Omega, size, bcc",25.61105,27.90394,–,–,–

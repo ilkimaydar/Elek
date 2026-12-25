@@ -1,61 +1,5 @@
 [
  {
-  "name": "table main",
-  "source": "table_main.csv",
-  "columns": [
-   {
-    "field": "amounts",
-    "head": "Range",
-    "merge": true
-   },
-   {
-    "field": "question",
-    "head": "Query",
-    "rename": {
-     "Six limits of the designer": "Designer's six limits",
-     "Light fcc alloys": "Light fcc alloys",
-     "Narrow refractory window": "Narrow window",
-     "Omega, size": "$\\Omega$, size",
-     "Omega, size, fcc": "$\\Omega$, size, fcc",
-     "Omega, size, bcc": "$\\Omega$, size, bcc"
-    }
-   },
-   {
-    "field": "ours_s",
-    "head": "Ours",
-    "format": "sig2",
-    "align": "r"
-   },
-   {
-    "field": "corner_s",
-    "head": "Corner",
-    "format": "sig2",
-    "align": "r"
-   },
-   {
-    "field": "prefix_s",
-    "head": "Prefix",
-    "format": "sig2",
-    "align": "r"
-   },
-   {
-    "field": "trees_s",
-    "head": "Trees",
-    "format": "sig2",
-    "align": "r"
-   },
-   {
-    "field": "ratio",
-    "head": "Speedup",
-    "format": ".1f",
-    "align": "r"
-   }
-  ],
-  "rules_after": {
-   "field": "block"
-  }
- },
- {
   "name": "table exact",
   "source": "table_exact.csv",
   "columns": [
@@ -82,7 +26,8 @@
     "head": "Wrong",
     "format": "d"
    }
-  ]
+  ],
+  "title": "our counts against other programs"
  },
  {
   "name": "table questions",
@@ -92,9 +37,9 @@
     "field": "question",
     "head": "Query",
     "rename": {
-     "Omega, size": "$\\Omega$, size",
-     "Omega, size, fcc": "$\\Omega$, size, fcc",
-     "Omega, size, bcc": "$\\Omega$, size, bcc"
+     "Omega, size": "Ω, size",
+     "Omega, size, fcc": "Ω, size, fcc",
+     "Omega, size, bcc": "Ω, size, bcc"
     }
    },
    {
@@ -105,7 +50,8 @@
   ],
   "rules_after": {
    "field": "kind"
-  }
+  },
+  "title": "our queries and their limits"
  },
  {
   "name": "table times",
@@ -115,9 +61,10 @@
     "field": "question",
     "head": "Query",
     "rename": {
-     "Omega, size": "$\\Omega$, size",
-     "Omega, size, fcc": "$\\Omega$, size, fcc",
-     "Omega, size, bcc": "$\\Omega$, size, bcc"
+     "Narrow refractory window": "Narrow window",
+     "Omega, size": "Ω, size",
+     "Omega, size, fcc": "Ω, size, fcc",
+     "Omega, size, bcc": "Ω, size, bcc"
     }
    },
    {
@@ -154,12 +101,13 @@
    {
     "field": "ratio",
     "head": "Speedup",
-    "format": ".1f"
+    "format": "sig2"
    }
   ],
   "rules_after": {
    "field": "kind"
-  }
+  },
+  "title": "seconds per query on 14 metals in steps of one percent, every method"
  },
  {
   "name": "table all",
@@ -189,11 +137,51 @@
     "40/5/1"
    ]
   },
+  "groups": [
+   {
+    "head": "Step 5 %, metals in the pool",
+    "columns": [
+     "10/5/5|ours_s",
+     "15/5/5|ours_s",
+     "23/5/5|ours_s",
+     "33/5/5|ours_s",
+     "40/5/5|ours_s"
+    ]
+   },
+   {
+    "head": "14 metals, step in %",
+    "columns": [
+     "14/5/5|ours_s",
+     "14/5/2|ours_s",
+     "14/5/1|ours_s"
+    ]
+   },
+   {
+    "head": "Step 1 %, metals in the pool",
+    "columns": [
+     "40/4/1|ours_s",
+     "23/5/1|ours_s",
+     "40/5/1|ours_s"
+    ]
+   }
+  ],
   "rename": {
-   "Omega, size": "$\\Omega$, size",
-   "Omega, size, fcc": "$\\Omega$, size, fcc",
-   "Omega, size, bcc": "$\\Omega$, size, bcc"
-  }
+   "Omega, size": "Ω, size",
+   "Omega, size, fcc": "Ω, size, fcc",
+   "Omega, size, bcc": "Ω, size, bcc",
+   "10/5/5": "10",
+   "15/5/5": "15",
+   "23/5/5": "23",
+   "33/5/5": "33",
+   "40/5/5": "40",
+   "14/5/5": "5",
+   "14/5/2": "2",
+   "14/5/1": "1",
+   "40/4/1": "40, four",
+   "23/5/1": "23",
+   "40/5/1": "40"
+  },
+  "title": "our seconds per query, library by library (metals / metals per alloy / step in percent)"
  },
  {
   "name": "table all",
@@ -223,11 +211,51 @@
     "40/5/1"
    ]
   },
+  "groups": [
+   {
+    "head": "Step 5 %, metals in the pool",
+    "columns": [
+     "10/5/5|ratio",
+     "15/5/5|ratio",
+     "23/5/5|ratio",
+     "33/5/5|ratio",
+     "40/5/5|ratio"
+    ]
+   },
+   {
+    "head": "14 metals, step in %",
+    "columns": [
+     "14/5/5|ratio",
+     "14/5/2|ratio",
+     "14/5/1|ratio"
+    ]
+   },
+   {
+    "head": "Step 1 %, metals in the pool",
+    "columns": [
+     "40/4/1|ratio",
+     "23/5/1|ratio",
+     "40/5/1|ratio"
+    ]
+   }
+  ],
   "rename": {
-   "Omega, size": "$\\Omega$, size",
-   "Omega, size, fcc": "$\\Omega$, size, fcc",
-   "Omega, size, bcc": "$\\Omega$, size, bcc"
-  }
+   "Omega, size": "Ω, size",
+   "Omega, size, fcc": "Ω, size, fcc",
+   "Omega, size, bcc": "Ω, size, bcc",
+   "10/5/5": "10",
+   "15/5/5": "15",
+   "23/5/5": "23",
+   "33/5/5": "33",
+   "40/5/5": "40",
+   "14/5/5": "5",
+   "14/5/2": "2",
+   "14/5/1": "1",
+   "40/4/1": "40, four",
+   "23/5/1": "23",
+   "40/5/1": "40"
+  },
+  "title": "the best rival's time divided by ours, library by library"
  },
  {
   "name": "table range",
@@ -237,9 +265,9 @@
     "field": "question",
     "head": "Query",
     "rename": {
-     "Omega, size": "$\\Omega$, size",
-     "Omega, size, fcc": "$\\Omega$, size, fcc",
-     "Omega, size, bcc": "$\\Omega$, size, bcc"
+     "Omega, size": "Ω, size",
+     "Omega, size, fcc": "Ω, size, fcc",
+     "Omega, size, bcc": "Ω, size, bcc"
     }
    },
    {
@@ -265,12 +293,13 @@
    {
     "field": "ratio",
     "head": "Speedup",
-    "format": ".1f"
+    "format": "sig2"
    }
   ],
   "rules_after": {
    "field": "kind"
-  }
+  },
+  "title": "seconds per query on 14 metals with 5 to 35 percent of each"
  },
  {
   "name": "table drawn",
@@ -292,7 +321,7 @@
     "format": "sig2",
     "align": "r",
     "rename": {
-     "1.578937129961127e-09": "$1.6 \\times 10^{-9}$"
+     "1.578937129961127e-09": "1.6 × 10⁻⁹"
     }
    },
    {
@@ -308,14 +337,21 @@
    {
     "field": "prefix_s",
     "head": "Prefix (s)",
-    "format": ".1f"
+    "format": ".2f"
+   },
+   {
+    "field": "trees_s",
+    "head": "Trees (s)",
+    "format": ".2f",
+    "align": "r"
    },
    {
     "field": "ratio",
     "head": "Speedup",
-    "format": ".1f"
+    "format": "sig2"
    }
-  ]
+  ],
+  "title": "28 drawn queries on 23 metals: their limits and the seconds of every method"
  },
  {
   "name": "table drawn",
@@ -350,9 +386,10 @@
    {
     "field": "range_ratio",
     "head": "Speedup",
-    "format": ".1f"
+    "format": "sig2"
    }
-  ]
+  ],
+  "title": "the same queries with 5 to 35 percent of each metal"
  },
  {
   "name": "table others",
@@ -362,9 +399,9 @@
     "field": "question",
     "head": "Query",
     "rename": {
-     "Omega, size": "$\\Omega$, size",
-     "Omega, size, fcc": "$\\Omega$, size, fcc",
-     "Omega, size, bcc": "$\\Omega$, size, bcc"
+     "Omega, size": "Ω, size",
+     "Omega, size, fcc": "Ω, size, fcc",
+     "Omega, size, bcc": "Ω, size, bcc"
     }
    },
    {
@@ -418,7 +455,8 @@
      "prefix_cpu_s"
     ]
    }
-  ]
+  ],
+  "title": "the join of two halves (paired trees) beside our search: wall-clock and processor seconds"
  },
  {
   "name": "table made",
@@ -481,7 +519,7 @@
    },
    {
     "field": "omega",
-    "head": "$\\Omega$",
+    "head": "Ω",
     "format": ".1f"
    },
    {
@@ -509,7 +547,8 @@
     "head": "Supply",
     "format": ",.0f"
    }
-  ]
+  ],
+  "title": "known alloys of five metals that pass the designer's limits"
  },
  {
   "name": "table passes",
@@ -519,9 +558,9 @@
     "field": "question",
     "head": "Query",
     "rename": {
-     "Omega, size": "$\\Omega$, size",
-     "Omega, size, fcc": "$\\Omega$, size, fcc",
-     "Omega, size, bcc": "$\\Omega$, size, bcc"
+     "Omega, size": "Ω, size",
+     "Omega, size, fcc": "Ω, size, fcc",
+     "Omega, size, bcc": "Ω, size, bcc"
     }
    },
    {
@@ -563,6 +602,7 @@
      "usual_percent"
     ]
    }
-  ]
+  ],
+  "title": "how many alloys of the main library pass each query"
  }
 ]

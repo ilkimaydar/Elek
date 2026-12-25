@@ -1,0 +1,7 @@
+{
+ "source": "study/results/F2_entropy_in_prefix_search/tests_new_engine.log",
+ "what": "random queries with a limit on the entropy, all methods with and without the test of the entropy against a plain listing",
+ "queries": 450,
+ "comparisons": 6300,
+ "wrong": 0
+}
