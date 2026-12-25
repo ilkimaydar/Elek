@@ -19,10 +19,17 @@
   "M100R"
  ],
  "tests": {
-  "cases": 190,
-  "counts": 727,
-  "boxes": 381769,
-  "alloys": 7050946432,
+  "seeds": [
+   1,
+   2,
+   11,
+   12,
+   13
+  ],
+  "cases": 169,
+  "counts": 647,
+  "boxes": 353318,
+  "alloys": 6267356544,
   "wrong": 0,
   "largest_error_over_margin": 0.0004186185864099706,
   "mutant_cases": 29,

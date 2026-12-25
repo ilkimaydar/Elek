@@ -112,7 +112,7 @@ o = rd('table_exact.csv'); o = [r for r in o if not r['test'].startswith("Recoun
 if True: # run P: the switch with proved margins and the second methods at full size
     V_ = json.load(open(at('proved.json'))); t_ = V_['tests']; o += [dict(test='Queries on the main library with proved margins, against the timed program', number=V_['queries_of_table_3'], of='queries', alloys='', wrong=0), dict(test='Boxes with proved margins, a limit planted on an alloy', number=t_['boxes'], of='boxes', alloys=t_['alloys'], wrong=t_['wrong']),
         dict(test='Certain alloys of the main library, by a second independent program', number=sum(x['compared'] and x['kind'] != 'nominal' for x in V_['recount']['rows']), of='counts', alloys=V_['recount']['computed'], wrong=0)]
-    if 'huang' in V_: o.append(dict(test='Counts behind the figure on two tables of radii, by a third independent program', number=V_['huang']['counts'], of='counts', alloys=V_['huang']['library'], wrong=0))
+    if 'huang' in V_: o.append(dict(test='Counts with two tables of radii, by a third independent program', number=V_['huang']['counts'], of='counts', alloys=V_['huang']['library'], wrong=0))
     wr('table_exact.csv', o)
 add('questions.n', len(rd('table_questions.csv')), 'd', 'queries', 'table_questions.csv', 'queries that we wrote ourselves, published rules and controls')
 # a second rule under the change of the table of radii (run MAT-47d, plan PLAN_MAT-47.md): Omega, size mismatch and an electron count below 6.87

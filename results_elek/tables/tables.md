@@ -13,9 +13,9 @@ Written by `export_elek_tables.py` from the files in this folder.
 | Recount of the designer's query on the main library | 1 | query | 234,645,349,025 | 0 |
 | Closed form of Theorem 1 against random tables | 10,996,050 | tables | 219,921 | 0 |
 | Queries on the main library with proved margins, against the timed program | 21 | queries | – | 0 |
-| Boxes with proved margins, a limit planted on an alloy | 381,769 | boxes | 7,050,946,432 | 0 |
+| Boxes with proved margins, a limit planted on an alloy | 353,318 | boxes | 6,267,356,544 | 0 |
 | Certain alloys of the main library, by a second independent program | 9 | counts | 829,633,854,680 | 0 |
-| Counts behind the figure on two tables of radii, by a third independent program | 156 | counts | 53,867,048,235 | 0 |
+| Counts with two tables of radii, by a third independent program | 156 | counts | 53,867,048,235 | 0 |
 
 **our queries and their limits** (`table_questions.csv`)
 

@@ -600,7 +600,7 @@
   "status": "final"
  },
  "proved.boxes": {
-  "value": 381769,
+  "value": 353318,
   "round": ",d",
   "unit": "boxes",
   "source": "results_elek/tables/proved.json",
@@ -613,6 +613,22 @@
   "unit": "billion",
   "source": "results_elek/tables/proved.json",
   "note": "alloys that the second independent program computed one by one for the certain alloys",
+  "status": "final"
+ },
+ "certain.exact.min": {
+  "value": 0.0012725138207383413,
+  "round": "pct1",
+  "unit": "fraction",
+  "source": "results_elek/tables/proved.json",
+  "note": "certain alloys more with the shift of the radii not rounded up, main library, four selective counts, smallest",
+  "status": "final"
+ },
+ "certain.exact.max": {
+  "value": 0.012780190402458036,
+  "round": "pct1",
+  "unit": "fraction",
+  "source": "results_elek/tables/proved.json",
+  "note": "the same, largest",
   "status": "final"
  },
  "huang.counts": {

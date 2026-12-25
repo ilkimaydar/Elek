@@ -1,13 +1,13 @@
 file	sha256 of the file as it was used	difference
 DATA_SOURCES.md	ae07c4fc4e99b19b3fad69c26de39d0a5d9c444e9f41d954d77b15828f605fab	words replaced in comments and texts, the program is the same
-README.md	9e329ea692715e48e4b543f8793d8037a3b79da081c8d8724d12a1c53add34a0	front page of the experiments, written for the public repository
+README.md	f0702b02f80e1745236d5e97f9c8e1c74f97863ce6157ced1ed22aa1cfd8caaf	front page of the experiments, written for the public repository
 analysis/final_keys.py	3fff358c5de004ec5a37ee946b6c2c7c34e3fa162cbac97ff1fd8d8ee1705138	changed: name of a file
 analysis/final_questions.py	9c0cfa09fec5876e0bc4984351a59ec9a13050cb97eb184532dcf6d93bcf2107	words replaced in comments and texts, the program is the same
 analysis/final_tables.py	44e42bc5fe7aba7ca0619fc26df8af21eba852b1775cc2e1d6616f22b3039556	words replaced in comments and texts, the program is the same
 analysis/later_numbers.py	69baf3dfffd5b309dece97002c68c5982ea2c925826f6476b81a9857dd2889ab	paths of this repository
-analysis/make_tables_2.py	13db519d2450e953284c74f5640adc96dacd0fc5cccfde8ffdcba5c73926e1ae	paths of this repository
+analysis/make_tables_2.py	0026720ce0b2f15634a8bbdfaadd18b26c6f42463683a18a35d44a1ba983d9f0	paths of this repository
 analysis/merge_runs.py	f0c09b4035eb710986e7d03745bb39703987b6ee0d5e2bc5087827d1dcf3f77b	paths of this repository
-analysis/proved_results.py	caee75ad33a267d6c690801a2e3bfc20b66885876109632f65cac1be62853072	paths of this repository
+analysis/proved_results.py	0b9d9c2bd28c8fb4011c0da56aaa4f89b907332ccfd386563e03ab0875f4b5cd	paths of this repository
 code/PLAN_MAT_R4.md	49a5e5ee6cd5e6a5f0480fdb3454921cc74d6aecdd2cc3d3a82340b5c65f190c	words replaced in comments and texts, the program is the same
 code/PLAN_MAT_S.md	e802c893584eb65b6b9f3978d4a8632c9347bc620ccd045dcbc56a8e94b10c21	words replaced in comments and texts, the program is the same
 code/certain_recount.cpp	e9974d57dfc8c3be4c95de810fbb516a03900a697d29cf79d7954d4d7430bdaf	words replaced in comments and texts, the program is the same
