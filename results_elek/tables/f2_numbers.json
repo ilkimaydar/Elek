@@ -799,6 +799,14 @@
   "note": "share of the main library with 5 to 35 percent of each metal",
   "status": "final"
  },
+ "range.outside": {
+  "value": 0.8529899776217891,
+  "round": "pct0",
+  "unit": "fraction",
+  "source": "results_elek/tables/f2_times.csv",
+  "note": "share of the main library in which at least one metal is rarer than 5 or more abundant than 35 percent",
+  "status": "final"
+ },
  "range.b100.all": {
   "value": 364142285208,
   "round": ",d",
@@ -1589,6 +1597,22 @@
   "unit": "ratio",
   "source": "results_elek/tables/final_best.csv",
   "note": "median speedup of the seven selective queries with four metals per alloy, 40 metals, steps of one percent",
+  "status": "final"
+ },
+ "four.sel.min": {
+  "value": 1.9972590432538202,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results_elek/tables/final_best.csv",
+  "note": "smallest speedup of these seven queries",
+  "status": "final"
+ },
+ "four.sel.max": {
+  "value": 3.869370917841182,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results_elek/tables/final_best.csv",
+  "note": "largest speedup of these seven queries",
   "status": "final"
  },
  "coarse.short.worst": {

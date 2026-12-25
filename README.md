@@ -21,22 +21,30 @@ Maintained by Ilkim Aydar, University of the District of Columbia. A manuscript 
 ## Installation and quick start
 
 ```bash
-pip install git+https://github.com/ilkimaydar/Elek      # Python 3.10 or newer, numpy, and g++ on Linux
+# Python 3.10 or newer, numpy, and g++ on Linux
+pip install git+https://github.com/ilkimaydar/Elek
 python -m elek.selftest  # builds the search at the first use (half a minute), then seconds
 ```
 
 ```python
 from elek import Screen
 
-metals = ["Al", "Ti", "V", "Cr", "Mn", "Fe", "Co", "Ni", "Cu", "Zr", "Nb", "Mo", "Hf", "Ta", "W"]      # name your own
-library = Screen(metals, parts=5, grid=50, smallest=3, largest=17)       # five of them, 6 to 34 percent of each, steps of 2 percent
-light_bcc = library.where("omega rule",                                  # a published rule for solid solutions
-                          ("mean", "vec", None, "<6.87"),                # valence electrons per atom, a rule for bcc
-                          ("density", None, "<8"))                       # g/cm3
+# name your own
+metals = ["Al", "Ti", "V", "Cr", "Mn", "Fe", "Co", "Ni", "Cu", "Zr",
+          "Nb", "Mo", "Hf", "Ta", "W"]
+# five of them, 6 to 34 percent of each, steps of 2 percent
+library = Screen(metals, parts=5, grid=50, smallest=3, largest=17)
+# a published rule for solid solutions
+light_bcc = library.where("omega rule",
+                          # valence electrons per atom, a rule for bcc
+                          ("mean", "vec", None, "<6.87"),
+                          # g/cm3
+                          ("density", None, "<8"))
 
 a = light_bcc.count()
 print(f"{a.count:,} of {a.library:,} alloys meet all limits ({a.seconds:.2f} s)")
-print(f"{light_bcc.certain(radii=1, enthalpies=2).count:,} of them for every table within 1 pm and 2 kJ/mol")
+sure = light_bcc.certain(radii=1, enthalpies=2)
+print(f"{sure.count:,} of them for every table within 1 pm and 2 kJ/mol")
 for alloy in light_bcc.list(3).alloys:
     print(" ".join(f"{m}{p:g}" for m, p in alloy.items()))
 ```
@@ -60,8 +68,10 @@ An alloy may have three to eight metals. The search is exact for the rule and th
 ```python
 from elek import Screen, metals
 
-query = Screen(metals(14), parts=5, grid=100).where("light bcc")         # five of 14 metals in steps of 1 percent, eight limits
-for method in ("search", "corner test", "prefix search"):                # elek.METHODS has four more
+# five of 14 metals in steps of 1 percent, eight limits
+query = Screen(metals(14), parts=5, grid=100).where("light bcc")
+# elek.METHODS has four more
+for method in ("search", "corner test", "prefix search"):
     a = query.count(method)
     print(f"{method:14s} {a.count:,} of {a.library:,} alloys in {a.seconds:.2f} s")
 ```
@@ -95,16 +105,18 @@ The main library holds every alloy of five out of 40 metals in steps of one perc
 | Best 100, melting | 5 to 35 percent | **0.071** | 0.23 | 0.50 | – |
 | Best 100, low mass | 5 to 35 percent | **0.11** | 0.14 | 0.50 | – |
 
-* **Selective queries take seconds.** With all amounts Elek is 11 to 111 times as fast as the faster of the prefix search and the paired trees. The boxes alone give a factor of 7.4 to 65 over a prefix search that already uses one of our bounds. On 28 queries that we had drawn at random, on 127 billion alloys, it is 1.5 to 23 times as fast. A published rule on its own takes one to three minutes. The search needs 37 MB of memory.
-* **Without small amounts the gain is small.** Many high-entropy alloys hold 5 to 35 percent of each metal. With such amounts the same queries run 1.9 to 15 times as fast as the faster of these two. Most of this comes from the one bound, and the prefix search with this bound beat our search in 22 of the 28 drawn queries.
+* **Selective queries take seconds.** With all amounts Elek is 11 to 110 times as fast as the faster of the prefix search and the paired trees. The boxes alone give a factor of 7.4 to 65 over a prefix search that already uses one of our bounds. On 28 queries that we had drawn at random, on 127 billion alloys, it is 1.5 to 23 times as fast. A published rule on its own takes one to three minutes. The search needs 37 MB of memory.
+* **Without small amounts the gain is small.** Many high-entropy alloys hold 5 to 35 percent of each metal. With such amounts the same queries run 1.9 to 15 times as fast as the faster of these two. Most of this comes from the one bound, and the prefix search with this bound beat our search in 22 of the 28 drawn queries. With seven metals per alloy the first query takes 22 seconds, the prefix search with this bound 34 and without it 43.
 
 Every method gave the same counts. A second program that shares no code with the search confirmed the 2,740,276,679 answers of the first query on the whole main library, and one complete scan, which tests every alloy, took 5 minutes. All tables: [`results_elek/tables/tables.md`](results_elek/tables/tables.md).
 
 ## Where it does not help
 
-* **Libraries in which every metal holds at least five percent.** There the boxes often cost more than they save. Try `count("corner test")` first, the prefix search with one of our bounds; even the plain prefix search was faster than our boxes in 12 of the 28 drawn queries.
+* **Libraries with 5 to 35 percent of every metal.** There the boxes often cost more than they save. Try `count("corner test")` first, the prefix search with one of our bounds; even the plain prefix search was faster than our boxes in 12 of the 28 drawn queries.
 * **Coarse grids and queries that many alloys meet.** In steps of five percent there is little to gain: every set of metals is then tested whole, and the search differs from a plain prefix search by one added bound only.
-* **Limits on sums alone**, such as the entropy or the number of valence electrons. A join of two halves needs less processor time there in three of our four queries of this kind, and at full size the gap is wide: for the rule of high entropy on the main library it takes 21 seconds, the prefix search 88 and our search 114.
+* **Limits on sums alone**, such as the entropy or the number of valence electrons. A join of two halves can be faster there: for the rule of high entropy on the main library it takes 21 seconds, the prefix search 88 and our search 114. On the three drawn queries of this kind our search still led, by a factor of 1.8 to 3.3.
+* **Four metals per alloy.** Selective queries gain only a factor of 2.0 to 3.9 over the best rival there.
+* **Broad rules.** A published rule on its own takes minutes. A graphics processor that simply tests every alloy may be the better tool for it; we have not run one.
 * A query whose numbers would leave the exact range of the program is refused, never answered wrongly. Another table of the atomic radii gives other answers.
 
 ## Notebooks for Google Colab
@@ -127,8 +139,10 @@ No graphics processor was used. The times that we measured depend on the vector 
 ```bash
 git clone https://github.com/ilkimaydar/Elek && cd Elek
 pip install ".[dev]"
-python verify_elek_theory.py       # every method against complete listings, uncertain tables, limits next to an alloy
-python verify_elek_harness.py      # sources, counts that other programs confirmed, tables, figures
+# every method against complete listings, uncertain tables, limits next to an alloy
+python verify_elek_theory.py
+# sources, counts that other programs confirmed, tables, figures
+python verify_elek_harness.py
 ```
 
 ### 2. The runs
