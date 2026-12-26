@@ -235,6 +235,100 @@
   "library": 364142285208,
   "equal": true
  },
+ "times": {
+  "note": "one run of each version, first the proved one, within half a minute, beside other jobs; noted, not measured under the conditions of Table 3",
+  "load_at_start": [
+   13.0751953125,
+   13.166015625,
+   10.3203125
+  ],
+  "rows": [
+   {
+    "library": "B100",
+    "question": "running question",
+    "proved_s": 5.01147,
+    "timed_s": 4.42725,
+    "ratio": 1.1319600203286464
+   },
+   {
+    "library": "B100",
+    "question": "light fcc",
+    "proved_s": 2.22203,
+    "timed_s": 1.8902,
+    "ratio": 1.1755528515501006
+   },
+   {
+    "library": "B100",
+    "question": "light bcc",
+    "proved_s": 2.70242,
+    "timed_s": 2.46167,
+    "ratio": 1.0977994613412847
+   },
+   {
+    "library": "B100",
+    "question": "narrow refractory",
+    "proved_s": 0.27549,
+    "timed_s": 0.25519,
+    "ratio": 1.0795485716524944
+   },
+   {
+    "library": "B100",
+    "question": "hottest 100",
+    "proved_s": 0.23713,
+    "timed_s": 0.20555,
+    "ratio": 1.1536365847725614
+   },
+   {
+    "library": "B100",
+    "question": "lightest 100",
+    "proved_s": 0.40725,
+    "timed_s": 0.37407,
+    "ratio": 1.088699975940332
+   },
+   {
+    "library": "B100R",
+    "question": "running question",
+    "proved_s": 0.92016,
+    "timed_s": 0.79914,
+    "ratio": 1.1514377956303026
+   },
+   {
+    "library": "B100R",
+    "question": "light fcc",
+    "proved_s": 0.72108,
+    "timed_s": 0.6223,
+    "ratio": 1.1587337297123574
+   },
+   {
+    "library": "B100R",
+    "question": "light bcc",
+    "proved_s": 0.84526,
+    "timed_s": 0.88347,
+    "ratio": 0.956750087722277
+   },
+   {
+    "library": "B100R",
+    "question": "narrow refractory",
+    "proved_s": 0.07104,
+    "timed_s": 0.0894,
+    "ratio": 0.7946308724832216
+   },
+   {
+    "library": "B100R",
+    "question": "hottest 100",
+    "proved_s": 0.07204,
+    "timed_s": 0.09345,
+    "ratio": 0.7708935259497057
+   },
+   {
+    "library": "B100R",
+    "question": "lightest 100",
+    "proved_s": 0.10338,
+    "timed_s": 0.12573,
+    "ratio": 0.8222381293247435
+   }
+  ]
+ },
  "huang": {
   "library": 53867048235,
   "counts": 156,

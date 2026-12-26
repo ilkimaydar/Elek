@@ -575,6 +575,22 @@
   "note": "of these, rejected",
   "status": "final"
  },
+ "known.out.n": {
+  "value": 65,
+  "round": "d",
+  "unit": "alloys",
+  "source": "results_elek/tables/known_range.csv",
+  "note": "known alloys of five elements with a reported phase that hold less than 5 or more than 35 percent of some element",
+  "status": "final"
+ },
+ "fourrules.small": {
+  "value": 4.682060012768675,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results_elek/tables/final_best.csv",
+  "note": "speedup of the seventh selective query, four rules at once, on the small library",
+  "status": "final"
+ },
  "possible.ratio.far": {
   "value": 1.801449890558637,
   "round": ".1f",
@@ -629,6 +645,54 @@
   "unit": "fraction",
   "source": "results_elek/tables/proved.json",
   "note": "the same, largest",
+  "status": "final"
+ },
+ "proved.slower.min": {
+  "value": 0.0795485716524944,
+  "round": "pct0",
+  "unit": "fraction",
+  "source": "results_elek/tables/proved.json",
+  "note": "search with proved margins over the timed program, six selective queries on the main library, one run each beside other jobs, smallest delay",
+  "status": "final"
+ },
+ "proved.slower.max": {
+  "value": 0.17555285155010059,
+  "round": "pct0",
+  "unit": "fraction",
+  "source": "results_elek/tables/proved.json",
+  "note": "the same, largest delay",
+  "status": "final"
+ },
+ "proved.main.min": {
+  "value": 1.0795485716524944,
+  "round": ".2f",
+  "unit": "ratio",
+  "source": "results_elek/tables/proved.json",
+  "note": "the same as a ratio, all amounts",
+  "status": "final"
+ },
+ "proved.main.max": {
+  "value": 1.1755528515501006,
+  "round": ".2f",
+  "unit": "ratio",
+  "source": "results_elek/tables/proved.json",
+  "note": "",
+  "status": "final"
+ },
+ "proved.range.min": {
+  "value": 0.7708935259497057,
+  "round": ".2f",
+  "unit": "ratio",
+  "source": "results_elek/tables/proved.json",
+  "note": "the same as a ratio, usual range",
+  "status": "final"
+ },
+ "proved.range.max": {
+  "value": 1.1587337297123574,
+  "round": ".2f",
+  "unit": "ratio",
+  "source": "results_elek/tables/proved.json",
+  "note": "",
   "status": "final"
  },
  "huang.counts": {
