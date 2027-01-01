@@ -44,7 +44,7 @@ The files of `analysis/` run without a new measurement: `python3 analysis/merge_
 Tested with g++ 13.3, Python 3.13, numpy 2.4 on Ubuntu 24.04. A query whose numbers would leave the exact range of the program is refused, never answered wrongly.
 
 ## Which method to use
-`ours` divides boxes. That pays where few alloys pass, the steps are fine and small amounts are allowed. With five percent or more of every metal (`build(..., nmin=5, nmax=35)`), or on coarse grids, the prefix search with the corner test is usually faster: `CJ_SETPTS=1e12 ./cj sets q.txt 8`. On 28 drawn queries in that range it was the faster one of the two in 22, and `ours` was slower than the plain prefix search (`kprefix`) in 12. All of them return the same alloys.
+`ours` divides boxes. That pays where few alloys pass, the steps are fine and small amounts are allowed. With 5 to 35 percent of every metal (`build(..., nmin=5, nmax=35)`), or on coarse grids, the prefix search with the corner test is usually faster, except for most selective queries on 40 metals: `CJ_SETPTS=1e12 ./cj sets q.txt 8`. On 28 drawn queries in that range it was the faster one of the two in 22, and `ours` was slower than the plain prefix search (`kprefix`) in 12. All of them return the same alloys.
 
 ## What "exact" means here
 Every count is exact for the element tables that it names, used with all digits in which they are published. Sums are whole numbers; limits with a logarithm are decided with 19 digits where the rounded table of entropies could decide wrongly. Another table of the elements gives another count.
