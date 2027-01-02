@@ -628,7 +628,7 @@
   "round": ".0f",
   "unit": "billion",
   "source": "results_elek/tables/proved.json",
-  "note": "alloys that the second independent program computed one by one for the certain alloys",
+  "note": "alloys that the second separate program computed one by one for the certain alloys",
   "status": "final"
  },
  "certain.exact.min": {

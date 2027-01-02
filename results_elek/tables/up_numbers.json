@@ -1,0 +1,320 @@
+{
+ "up.second.n": {
+  "value": 28,
+  "round": "d",
+  "unit": "queries",
+  "source": "results_elek/tables/up_second.csv"
+ },
+ "up.second.wins": {
+  "value": 28,
+  "round": "d",
+  "unit": "queries",
+  "source": "results_elek/tables/up_second.csv"
+ },
+ "up.second.gm": {
+  "value": 7.4708064614068155,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results_elek/tables/up_second.csv"
+ },
+ "up.second.lo": {
+  "value": 5.272891612080668,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results_elek/tables/up_second.csv"
+ },
+ "up.second.hi": {
+  "value": 10.7082362014963,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results_elek/tables/up_second.csv"
+ },
+ "up.second.min": {
+  "value": 1.9868635836518815,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results_elek/tables/up_second.csv"
+ },
+ "up.second.max": {
+  "value": 42.779761904761905,
+  "round": ".0f",
+  "unit": "ratio",
+  "source": "results_elek/tables/up_second.csv"
+ },
+ "up.second.wall.gm": {
+  "value": 7.386043107762244,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results_elek/tables/up_second.csv"
+ },
+ "up.second.corner.wins": {
+  "value": 28,
+  "round": "d",
+  "unit": "queries",
+  "source": "results_elek/tables/up_second.csv"
+ },
+ "up.second.corner.gm": {
+  "value": 5.526529015922072,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results_elek/tables/up_second.csv"
+ },
+ "up.second.corner.min": {
+  "value": 2.0131188923872716,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results_elek/tables/up_second.csv"
+ },
+ "up.second.own.n": {
+  "value": 7,
+  "round": "d",
+  "unit": "queries",
+  "source": "results_elek/tables/up_second.csv"
+ },
+ "up.second.own.min": {
+  "value": 4.415603189302735,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results_elek/tables/up_second.csv"
+ },
+ "up.second.own.max": {
+  "value": 67.14386584289497,
+  "round": ".0f",
+  "unit": "ratio",
+  "source": "results_elek/tables/up_second.csv"
+ },
+ "up.second.stored.cpu": {
+  "value": 7.0017714562659075,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "study/results/final_drawn.csv"
+ },
+ "up.second.stored.wall": {
+  "value": 5.664741749578098,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "study/results/final_drawn.csv"
+ },
+ "up.lim.size.down": {
+  "value": 0.15201067804292323,
+  "round": "pct0",
+  "unit": "fraction",
+  "source": "results_elek/tables/up_limits.csv"
+ },
+ "up.lim.size.up": {
+  "value": 0.16591338658763233,
+  "round": "pct0",
+  "unit": "fraction",
+  "source": "results_elek/tables/up_limits.csv"
+ },
+ "up.lim.melt.more": {
+  "value": 0.9860042267651616,
+  "round": "pct0",
+  "unit": "fraction",
+  "source": "results_elek/tables/up_limits.csv"
+ },
+ "up.lim.melt.less": {
+  "value": 0.5687704551676038,
+  "round": "pct0",
+  "unit": "fraction",
+  "source": "results_elek/tables/up_limits.csv"
+ },
+ "up.lim.dens.less": {
+  "value": 0.475543599661456,
+  "round": "pct0",
+  "unit": "fraction",
+  "source": "results_elek/tables/up_limits.csv"
+ },
+ "up.lim.dens.more": {
+  "value": 0.6708778938595639,
+  "round": "pct0",
+  "unit": "fraction",
+  "source": "results_elek/tables/up_limits.csv"
+ },
+ "up.lim.small": {
+  "value": 0.030603089331330935,
+  "round": "pct1",
+  "unit": "fraction",
+  "source": "results_elek/tables/up_limits.csv"
+ },
+ "up.lim.step": {
+  "value": 0.3999999999999999,
+  "round": ".1f",
+  "unit": "percent",
+  "source": "results_elek/tables/up_limits.csv"
+ },
+ "up.sel.timed": {
+  "value": 6,
+  "round": "word",
+  "unit": "queries",
+  "source": "results_elek/tables/table_main.csv"
+ },
+ "up.sel.n": {
+  "value": 7,
+  "round": "word",
+  "unit": "queries",
+  "source": "study/results/final_times.csv"
+ },
+ "up.lim.dens.step": {
+  "value": 0.5,
+  "round": ".1f",
+  "unit": "g/cm3",
+  "source": "results_elek/tables/up_limits.csv"
+ },
+ "up.lim.melt.step": {
+  "value": 100,
+  "round": "d",
+  "unit": "K",
+  "source": "results_elek/tables/up_limits.csv"
+ },
+ "up.lim.dens.lo": {
+  "value": 0.524456400338544,
+  "round": "pct0",
+  "unit": "fraction",
+  "source": "results_elek/tables/up_limits.csv"
+ },
+ "up.lim.dens.hi": {
+  "value": 1.6708778938595639,
+  "round": "pct0",
+  "unit": "fraction",
+  "source": "results_elek/tables/up_limits.csv"
+ },
+ "up.lim.melt.lo": {
+  "value": 0.4312295448323961,
+  "round": "pct0",
+  "unit": "fraction",
+  "source": "results_elek/tables/up_limits.csv"
+ },
+ "up.lim.melt.hi": {
+  "value": 1.9860042267651616,
+  "round": "pct0",
+  "unit": "fraction",
+  "source": "results_elek/tables/up_limits.csv"
+ },
+ "up.lim.omega.step": {
+  "value": 0.09999999999999998,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results_elek/tables/up_limits.csv"
+ },
+ "up.lim.vec.lo": {
+  "value": 6.8,
+  "round": ".1f",
+  "unit": "electrons",
+  "source": "results_elek/tables/up_limits.csv"
+ },
+ "up.lim.vec.hi": {
+  "value": 7.0,
+  "round": ".1f",
+  "unit": "electrons",
+  "source": "results_elek/tables/up_limits.csv"
+ },
+ "up.melt.eps": {
+  "value": 100,
+  "round": "d",
+  "unit": "K",
+  "source": "results_elek/tables/up_limits.csv"
+ },
+ "up.lim.huang.size": {
+  "value": 0.12620299800383739,
+  "round": "pct0",
+  "unit": "fraction",
+  "source": "results_elek/tables/up_limits.csv"
+ },
+ "up.lim.huang.omega": {
+  "value": 0.018586355816596956,
+  "round": "pct0",
+  "unit": "fraction",
+  "source": "results_elek/tables/up_limits.csv"
+ },
+ "up.melt.certain": {
+  "value": 0.4274847514403125,
+  "round": "pct0",
+  "unit": "fraction",
+  "source": "results_elek/tables/up_limits.csv"
+ },
+ "up.melt.possible": {
+  "value": 2.02478759408513,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results_elek/tables/up_limits.csv"
+ },
+ "up.three.certain": {
+  "value": 0.2076509895371773,
+  "round": "pct0",
+  "unit": "fraction",
+  "source": "results_elek/tables/up_limits.csv"
+ },
+ "up.three.possible": {
+  "value": 3.5204556809644694,
+  "round": ".1f",
+  "unit": "ratio",
+  "source": "results_elek/tables/up_limits.csv"
+ },
+ "up.engine.ratio.min": {
+  "value": 48.97631473303893,
+  "round": "sig2",
+  "unit": "ratio",
+  "source": "results_elek/tables/up_engine.csv"
+ },
+ "up.engine.ratio.max": {
+  "value": 253.15766229942585,
+  "round": "sig2",
+  "unit": "ratio",
+  "source": "results_elek/tables/up_engine.csv"
+ },
+ "up.engine.big.ratio": {
+  "value": 3509.9092812281924,
+  "round": "sig2",
+  "unit": "ratio",
+  "source": "results_elek/tables/up_engine.csv"
+ },
+ "up.engine.big.duck": {
+  "value": 50.297,
+  "round": ".0f",
+  "unit": "s",
+  "source": "results_elek/tables/up_engine.csv"
+ },
+ "up.engine.big.ours": {
+  "value": 0.01433,
+  "round": ".3f",
+  "unit": "s",
+  "source": "results_elek/tables/up_engine.csv"
+ },
+ "up.engine.corner.faster": {
+  "value": 5,
+  "round": "word",
+  "unit": "queries",
+  "source": "results_elek/tables/up_engine.csv"
+ },
+ "up.engine.prefix.faster": {
+  "value": 1,
+  "round": "word",
+  "unit": "queries",
+  "source": "results_elek/tables/up_engine.csv"
+ },
+ "up.engine.memory": {
+  "value": 0.897616,
+  "round": ".1f",
+  "unit": "GB",
+  "source": "results_elek/tables/up_engine.csv"
+ },
+ "up.engine.ours.memory": {
+  "value": 35.656,
+  "round": ".0f",
+  "unit": "MB",
+  "source": "results_elek/tables/up_engine.csv"
+ },
+ "up.engine.slowest": {
+  "value": 0.06793,
+  "round": ".2f",
+  "unit": "s",
+  "source": "results_elek/tables/up_engine.csv"
+ },
+ "up.lim.size.max": {
+  "value": 0.16591338658763233,
+  "round": "pct0",
+  "unit": "fraction",
+  "source": "results_elek/tables/up_limits.csv"
+ }
+}

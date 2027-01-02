@@ -1,0 +1,15 @@
+# study/analysis/known_outside_range.py on MPEA_dataset.csv (sha256 in study/data/data_files.csv). The lines that name single alloys of the data set are not stored.
+five-metal alloys with a reported phase: 239 | one phase: 91 | others: 148
+
+
+tolerance 0 percentage points: 65 of 239 outside; single inside: 65 of 66 accepted; single outside: 24 of 25 accepted; other inside: 98 of 108 accepted; other outside: 39 of 40 accepted
+
+tolerance 1e-06 percentage points: 65 of 239 outside; single inside: 65 of 66 accepted; single outside: 24 of 25 accepted; other inside: 98 of 108 accepted; other outside: 39 of 40 accepted
+
+tolerance 0.01 percentage points: 62 of 239 outside; single inside: 67 of 68 accepted; single outside: 22 of 23 accepted; other inside: 99 of 109 accepted; other outside: 38 of 39 accepted
+
+tolerance 0.05 percentage points: 61 of 239 outside; single inside: 68 of 69 accepted; single outside: 21 of 22 accepted; other inside: 99 of 109 accepted; other outside: 38 of 39 accepted
+
+tolerance 0.1 percentage points: 60 of 239 outside; single inside: 68 of 69 accepted; single outside: 21 of 22 accepted; other inside: 100 of 110 accepted; other outside: 37 of 38 accepted
+
+share outside: 25.52 percent

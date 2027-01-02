@@ -92,6 +92,12 @@ def main():
         made = sorted(f for f in os.listdir(d) if f.endswith((".csv", ".json")))
         same = [f for f in made if (_near(json.loads(text(d, f)), json.loads(text("results_elek", "tables", f))) if f.endswith(".json") else text(d, f) == text("results_elek", "tables", f))]
         check("tables and numbers made again from the results of the runs", r.returncode == 0 and len(made) == len(same) >= 16, f"{len(same)} of {len(made)} files equal the stored ones" + (r.stdout[-400:] + r.stderr[-400:] if r.returncode else ""))
+    with tempfile.TemporaryDirectory() as d:                              # the later runs U1 to U3: tables and numbers from their stored raw results
+        r = run("study/analysis/upgrade_tables.py", f"OUT={d}")
+        r = run("study/analysis/upgrade_numbers.py", f"OUT={d}") if r.returncode == 0 else r
+        made = sorted(f for f in os.listdir(d) if f.endswith((".csv", ".json")))
+        same = [f for f in made if (_near(json.loads(text(d, f)), json.loads(text("results_elek", "tables", f))) if f.endswith(".json") else _near(_cells(os.path.join(d, f)), _cells(os.path.join(ROOT, "results_elek", "tables", f))))]
+        check("tables and numbers of the later runs made again", r.returncode == 0 and len(made) == len(same) >= 7, f"{len(same)} of {len(made)} files equal the stored ones" + (r.stdout[-400:] + r.stderr[-400:] if r.returncode else ""))
     with tempfile.TemporaryDirectory() as d:
         r = run("export_elek_tables.py", "--out", d)
         check("tables", r.returncode == 0 and os.path.getsize(os.path.join(d, "tables.md")) > 300, r.stdout.strip())
@@ -100,6 +106,17 @@ def main():
         check("figures", r.returncode == 0, f"{sum(f.endswith('.pdf') for f in os.listdir(d))} drawn" + (r.stdout[-600:] if r.returncode else ""))
     print(f"{sum(DONE)} of {len(DONE)} checks passed")
     return 0 if all(DONE) else 1
+
+
+def _cells(path):
+    """a CSV file as rows of cells, with numbers as numbers"""
+    def value(s):
+        try:
+            return float(s)
+        except ValueError:
+            return s
+    with open(path, encoding="utf-8", newline="") as f:
+        return [[value(s) for s in row] for row in csv.reader(f)]
 
 
 def _same_file(a, b):

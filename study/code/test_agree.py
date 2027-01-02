@@ -1,4 +1,4 @@
-# random agreement test: every method against the independent oracle (counts, set hashes, top-k values)
+# random agreement test: every method against the separate oracle (counts, set hashes, top-k values)
 import sys,subprocess,json,random,os
 sys.path.insert(0,os.environ['MAT_SRC'])
 from mkquery import *

@@ -1389,35 +1389,35 @@
   "value": 102.070584,
   "round": ".0f",
   "unit": "million",
-  "source": "report on the independent baselines",
+  "source": "report on the separate baselines",
   "status": "final"
  },
  "kd.ms": {
   "value": 3.7,
   "round": ".1f",
   "unit": "ms",
-  "source": "report on the independent baselines",
+  "source": "report on the separate baselines",
   "status": "final"
  },
  "kd.rival_ms": {
   "value": 37,
   "round": "d",
   "unit": "ms",
-  "source": "report on the independent baselines",
+  "source": "report on the separate baselines",
   "status": "final"
  },
  "kd.bytes": {
   "value": 16,
   "round": "d",
   "unit": "bytes",
-  "source": "report on the independent baselines",
+  "source": "report on the separate baselines",
   "status": "final"
  },
  "kd.main_tb": {
   "value": 39.631832368128,
   "round": ".0f",
   "unit": "TB",
-  "source": "report on the independent baselines",
+  "source": "report on the separate baselines",
   "status": "final"
  },
  "full.recount": {
@@ -1426,7 +1426,7 @@
   "unit": "alloys",
   "source": "results/../S4_recount_full/result.json",
   "status": "final",
-  "note": "independent program, whole main library, the same number as the search"
+  "note": "separate program, whole main library, the same number as the search"
  },
  "full.scan.minutes": {
   "value": 4.9607165,

@@ -9,13 +9,13 @@ Written by `export_elek_tables.py` from the files in this folder.
 | A limit close to an alloy, against 50 digits | 275 | queries | – | 0 |
 | A limit that needs more than 32 bits, against whole numbers | 332 | queries | – | 0 |
 | Boxes dropped or counted, every alloy listed | 248,201 | boxes | 869,567,960 | 0 |
-| Recount by an independent program | 5 | queries | 12,324,670,512 | 0 |
+| Recount by a separate program | 5 | queries | 12,324,670,512 | 0 |
 | Recount of the designer's query on the main library | 1 | query | 234,645,349,025 | 0 |
 | Closed form of Theorem 1 against random tables | 10,996,050 | tables | 219,921 | 0 |
 | Queries on the main library with proved margins, against the timed program | 21 | queries | – | 0 |
 | Boxes with proved margins, a limit planted on an alloy | 353,318 | boxes | 6,267,356,544 | 0 |
-| Certain alloys of the main library, by a second independent program | 9 | counts | 829,633,854,680 | 0 |
-| Counts with two tables of radii, by a third independent program | 156 | counts | 53,867,048,235 | 0 |
+| Certain alloys of the main library, by a second separate program | 9 | counts | 829,633,854,680 | 0 |
+| Counts with two tables of radii, by a third separate program | 156 | counts | 53,867,048,235 | 0 |
 
 **our queries and their limits** (`table_questions.csv`)
 

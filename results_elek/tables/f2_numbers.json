@@ -1460,7 +1460,7 @@
   "round": ".0f",
   "unit": "billion",
   "source": "results_elek/tables/recount_full.json",
-  "note": "alloys of the main library that no weighted sum alone rules out, computed one by one by the independent program",
+  "note": "alloys of the main library that no weighted sum alone rules out, computed one by one by the separate program",
   "status": "final"
  },
  "full.scan.minutes": {

@@ -1,6 +1,6 @@
 // The designer's query counted on the whole main library by a program that shares no code, no table format and no idea with the search: every set of five metals, every amount, physical formulas in doubles.
 // Omega >= 1.1, mismatch <= 6.6 %, electron count < 6.87, density < 9 g/cm3, melting temperature >= 2273 K, supply index <= 4500 averaged over the mass.
-// From the recount of the independent reader (recounts/mat5_masses.cpp): same formulas; new are the threads, the share of the work, and the count of alloys that lie too close to a limit with a logarithm.
+// From the recount of the separate reader (recounts/mat5_masses.cpp): same formulas; new are the threads, the share of the work, and the count of alloys that lie too close to a limit with a logarithm.
 // Sums are whole numbers below 2^53, so doubles hold them exactly. Alloys are left out only where one weighted sum alone rules them out: with the first amounts fixed, the rest of the atoms cannot bring the sum to the right side of its limit even if all of them were the most favourable metal. SKIP=0 switches this off, so that every alloy is computed.
 // argv: file (E, per metal: name r T*100 col mass*1e8 vol*1e8 hhi; then H*10), N, threads, parts, part, seconds
 #include <bits/stdc++.h>

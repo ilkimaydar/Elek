@@ -1,4 +1,4 @@
-# the published-ideas baseline (mode moore) against the independent oracle: counts must be equal for every bound type, leaf size and thread number
+# the published-ideas baseline (mode moore) against the separate oracle: counts must be equal for every bound type, leaf size and thread number
 import sys,subprocess,json,random,os
 sys.path.insert(0,os.environ['MAT_SRC'])
 from mkquery import *

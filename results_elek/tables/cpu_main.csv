@@ -1,0 +1,7 @@
+question,ours_cpu_s,best_baseline,best_cpu_s,ratio
+Six limits of the designer,32.54084,paired trees,251.83859,7.739154551634193
+Light fcc alloys,14.85043,paired trees,138.34953,9.316196904736092
+Light bcc alloys,19.20467,paired trees,300.67423,15.656308075067159
+Narrow refractory window,2.01422,paired trees,60.47557,30.02431214067977
+"Best 100, melting",1.63117,prefix search,181.6034,111.33321480900213
+"Best 100, low mass",2.9436,prefix search,142.75549,48.49690515015627

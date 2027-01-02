@@ -88,7 +88,7 @@ corner test    207,093 of 7,536,280,752 alloys in 0.28 s
 prefix search  207,093 of 7,536,280,752 alloys in 0.50 s
 ```
 
-"Prefix search" is a depth-first listing that gives up partial alloys by bounds, and "corner test" the same with one of our bounds. On coarse grids and with broad rules all methods are level, see [Where it does not help](#where-it-does-not-help).
+"Prefix search" is a depth-first listing that gives up partial alloys by bounds, and "corner test" the same with one of our bounds. On coarse grids and with broad rules other methods are often level or faster, see [Where it does not help](#where-it-does-not-help).
 
 ## What we measured
 
@@ -112,12 +112,12 @@ The main library holds every alloy of five out of 40 metals in steps of one perc
 * **Selective queries take seconds.** On the six queries of the table with all amounts, Elek needs less than a seventh of the time of the best method without our bounds: it is 11 to 110 times as fast as the faster of the prefix search and the paired trees in elapsed time, and at least 7 times in processor time. This is said of these six only. Four rules at once, a seventh query that few alloys pass, was not timed on this library and gained least on a small one, 4.7 times. The paired trees are the only join that ran on trillions of alloys; a join over ranges ran on coarse grids. The boxes alone give a factor of 7.4 to 65 over a prefix search that already uses one of our bounds. On 28 queries that we had drawn at random, on 127 billion alloys, it is 1.5 to 23 times as fast. Each of the three broad rules that we ran takes one to three minutes. Counting the query with the six limits of the designer takes less than 37 MB of memory; a list of alloys takes more, as much as it is long.
 * **Without small amounts the gain is small.** Many high-entropy alloys hold 5 to 35 percent of each metal. With such amounts the same queries run 1.9 to 15 times as fast as the faster of these two. Most of this comes from the one bound, and the prefix search with this bound beat our search in 22 of the 28 drawn queries. With seven of 15 metals per alloy, each 5 to 35 percent, the first query takes 22 seconds, the prefix search with this bound 34 and without it 43.
 
-Every method gave the same counts. With all amounts and the element tables as published, each of our numbers of answers for the main library was also found without our bounds: a second program that shares no code with the search counted the four selective queries again, 2,740,276,679 answers for the first of them, and for each of the others a complete scan, a rival or an exact summation gave the same number. For tables with errors, the second program confirmed nine counts of alloys that pass for every table; five other counts for this library in [`final_certain.csv`](results_elek/tables/final_certain.csv) rest on our search alone. One complete scan, which tests every alloy, took 5 minutes. All tables: [`results_elek/tables/tables.md`](results_elek/tables/tables.md).
+Every method gave the same counts. With all amounts and the element tables as published, each of our numbers of answers for the main library was also found without our bounds: a second program of the same AI system, which shares no code with the search, counted the four selective queries again, 2,740,276,679 answers for the first of them, and for each of the others a complete scan, a rival or an exact summation gave the same number. For tables with errors, the second program confirmed nine counts of alloys that pass for every table; five other counts for this library in [`final_certain.csv`](results_elek/tables/final_certain.csv) rest on our search alone. One complete scan, which tests every alloy, took 5 minutes. All tables: [`results_elek/tables/tables.md`](results_elek/tables/tables.md).
 
 ## Where it does not help
 
 * **Libraries with 5 to 35 percent of every metal.** There the boxes often cost more than they save. Try `count("corner test")` first, the prefix search with one of our bounds; even the plain prefix search was faster than our boxes in 12 of the 28 drawn queries.
-* **Coarse grids and queries that many alloys meet.** In steps of five percent there is little to gain: every set of metals is then tested whole, and the search differs from a plain prefix search by one added bound only.
+* **Coarse grids and queries that many alloys meet.** In steps of five percent there is little to gain: every set of metals is then tested whole, and the search differs from a plain prefix search by one added bound only. In one comparison at steps of two percent the prefix search with one bound was faster on all five queries ([later runs](#4-later-runs)).
 * **Limits on sums alone**, such as the entropy or the number of valence electrons. A join of two halves can be faster there: for the rule of high entropy on the main library it takes 21 seconds, the prefix search 88 and our search 114. On the three drawn queries of this kind our search still led, by a factor of 1.8 to 3.3.
 * **Four metals per alloy.** Selective queries gain only a factor of 2.0 to 3.9 over the best rival there.
 * **Broad rules.** Each of the three broad rules that we ran takes minutes. A graphics processor that simply tests every alloy may be the better tool for it: from a count of operations we estimate 8 to 25 seconds for the whole main library, but we have not run one.
@@ -134,7 +134,8 @@ Every method gave the same counts. With all amounts and the element tables as pu
 | part | machine | time |
 |---|---|---|
 | package, verification, tables, figures | any Linux computer with two processors, AVX2 and g++ | minutes |
-| all runs | Google Colab, high-memory runtime without a graphics processor: 8 virtual processors (AMD EPYC 7B12), 51 GB of memory, Python 3.13, g++ 13.3 | 247 minutes together |
+| main runs | Google Colab, high-memory runtime without a graphics processor: 8 virtual processors (AMD EPYC 7B12), 51 GB of memory, Python 3.13, g++ 13.3 | 247 minutes together |
+| later runs (section 4) | 2 virtual processors (Intel Xeon 2.3 GHz with AVX-512), 7 GB of memory, shared with other jobs, Python 3.13, g++ 13.3 | about 50 minutes together |
 
 No graphics processor was used. The times that we measured depend on the vector unit of the processor (AVX2 or AVX-512); the counts do not.
 
@@ -160,12 +161,46 @@ python export_elek_tables.py       # results_elek/tables/tables.md
 python plot_elek_figures.py        # results_elek/figures/*.pdf and *.png
 ```
 
+### 4. Later runs
+
+Four more runs, on a second machine, under a plan written before them ([`study/plans/PLAN_U.md`](study/plans/PLAN_U.md), a cleaned copy). Their programs are in [`study/code/upgrade/`](study/code/upgrade), their results in `study/results/U*`.
+
+| program | what it computes | needs |
+|---|---|---|
+| `u1.py` | the selective queries without a ranking as SQL in DuckDB, which computes every alloy, beside our search and three other methods; 14 metals | `pip install duckdb==2.0.1 pandas` |
+| `u2.py` | the 28 drawn queries and seven selective queries on 23 metals, 127 billion alloys, on another processor: our search, the prefix search, the corner test | - |
+| `u3.py` | how the counts move when one limit of a rule, or the element values, move | - |
+| `u3b.py` | four counts of `u3.py` once more by the prefix search, which uses no bound over boxes | run `u3.py` first |
+
+```bash
+cd study/code/upgrade
+python3 -B u1.py
+OMP_WAIT_POLICY=passive python3 -B u2.py
+python3 -B u3.py
+OMP_WAIT_POLICY=passive python3 -B u3b.py
+```
+
+All need numpy, g++ and Linux. They build the engine at the first use, write into `study/out/upgrade/` (set `OUT=` for another folder) and skip what is already there. Counts should equal the stored ones; times depend on the machine.
+
+**Read the times of `u2.py` with care.** These runs use the engine of the first session, whose prefix search does not test the entropy of parts of alloys. The main tables above use a prefix search that does. The limit on the entropy is part of 11 of the 28 drawn queries and of three of the seven selective ones, and on those the lead over the prefix search in these runs cannot be set beside the lead in the main tables.
+
+From the stored results, without a new run:
+
+```bash
+python3 -B study/analysis/upgrade_tables.py      # results_elek/tables/up_*.csv, and cpu_main.csv: our lead in processor time on the main library
+python3 -B study/analysis/upgrade_numbers.py     # results_elek/tables/up_numbers.json
+```
+
+[`study/analysis/known_outside_range.py`](study/analysis/known_outside_range.py) counts how many known five-metal alloys lie outside 5 to 35 percent of some metal, and how the rule on Omega and size treats them (stored counts: `study/results/K_known_outside_range/`). It needs the data set of Borg and others, which is not part of this repository: download `MPEA_dataset.csv` from the address in [`study/data/data_files.csv`](study/data/data_files.csv) and give its path as the argument.
+
+A general interval solver (RealPaver) was named in the plan and was not run. The Colab notebooks do not repeat the later runs.
+
 ## Results in this repository
 
 * [`results_elek/tables/`](results_elek/tables): the numbers behind our tables and figures as CSV and JSON, `tables.json` (how each table is printed), `tables.md`.
 * [`results_elek/figures/`](results_elek/figures): our figures.
 * [`study/results/`](study/results): what every run wrote, with one row per query, method and repetition (not only means).
-* [`study/recounts/`](study/recounts): programs that count by other means and share no code with the search.
+* [`study/recounts/`](study/recounts): programs that count by other means, share no code with the search and were written with the same AI system.
 
 ## Structure
 

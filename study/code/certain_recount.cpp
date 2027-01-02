@@ -1,5 +1,5 @@
 // certain_recount.cpp: the answers and the certain and possible answers of the four selective counts on the whole main library, by a program that shares no code, no table format and no bound with the search (the writing step, 2026-12-25).
-// Frame: the recount of the independent reader (full_recount.cpp): every set of five metals, every amount, physical formulas in doubles. An amount is left out only where one weighted sum alone (electron count, melting temperature, density, supply index)
+// Frame: the recount of the separate reader (full_recount.cpp): every set of five metals, every amount, physical formulas in doubles. An amount is left out only where one weighted sum alone (electron count, melting temperature, density, supply index)
 // rules it out, which errors of radii and enthalpies do not touch. SKIP=0 switches this off, so that every alloy is computed.
 // New: four queries, and for each up to seven tables: the nominal one, and all or some tables whose radii are off by eps (root mean square over the atoms) and whose pair enthalpies are off by eta each, in the closed form of Theorem 1 for the single alloy:
 // spread <= t * mean holds for all tables exactly when it holds with all radii less D, for some exactly when it holds with all radii plus D, D = eps sqrt(1 + t^2) / t; the enthalpy changes by at most eta * P.

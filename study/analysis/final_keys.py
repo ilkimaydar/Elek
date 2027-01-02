@@ -68,8 +68,8 @@ z=[x for n,x in s0.items() if n.startswith('tables') and isinstance(x,dict)];[ad
 rc=json.load(open(os.path.join(RES,'recounts_engine10.json')))['rows'];assert all(r['equal'] for r in rc);add('recount.n',len({(tuple(r['metals']),r['step_percent'],r['question']) for r in rc}),'word','queries','recounts_engine10.json');add('recount.largest',max(r['library'] for r in rc)/1e9,'.1f','billion','recounts_engine10.json')
 add('final.fcc',lambda:next(int(r['engine']) for r in N['truth'] if r['lib']=='B100' and r['question']=='fcc rule' and r['equal']),',d','alloys',S);add('final.bcc',lambda:next(int(r['engine']) for r in N['truth'] if r['lib']=='B100' and r['question']=='bcc rule' and r['equal']),',d','alloys',S)
 # a stored table with an index, measured by the separate baseline session (cloud/the baseline step/BENCH_REPORT.md, 'Stored methods' and 'Stored form'); solver: results/solver_check.json
-for k,v_,r,u in (('kd.alloys',102070584/1e6,'.0f','million'),('kd.ms',3.7,'.1f','ms'),('kd.rival_ms',37,'d','ms'),('kd.bytes',16,'d','bytes'),('kd.main_tb',16*big/1e12,'.0f','TB')): K[k]=dict(value=v_,round=r,unit=u,source='report on the independent baselines',status='final')
-# two optional runs on the whole main library (PLAN_MAT_S4.md): the independent recount and one complete scan
+for k,v_,r,u in (('kd.alloys',102070584/1e6,'.0f','million'),('kd.ms',3.7,'.1f','ms'),('kd.rival_ms',37,'d','ms'),('kd.bytes',16,'d','bytes'),('kd.main_tb',16*big/1e12,'.0f','TB')): K[k]=dict(value=v_,round=r,unit=u,source='report on the separate baselines',status='final')
+# two optional runs on the whole main library (PLAN_MAT_S4.md): the separate recount and one complete scan
 FULL=os.path.join(RES,'')
 def full(*n):
     for x in n:
@@ -77,7 +77,7 @@ def full(*n):
         if os.path.exists(p): j=json.load(open(p));return j.get('result',j)
     return {}
 f4,f5=full('MAT-S4_recount_full','S4_recount_full'),full('MAT-S5_scan_full','S5_scan_full')
-if f4.get('total',{}).get('equal'): add('full.recount',lambda:f4['total']['answers'],',d','alloys','../S4_recount_full/result.json','independent program, whole main library, the same number as the search')
+if f4.get('total',{}).get('equal'): add('full.recount',lambda:f4['total']['answers'],',d','alloys','../S4_recount_full/result.json','separate program, whole main library, the same number as the search')
 if f5.get('total',{}).get('equal') and any(r['method']=='kscan' and 'count' in r for r in f5['runs']): add('full.scan.minutes',lambda:next(r['wall'] for r in f5['runs'] if r['method']=='kscan' and 'count' in r)/60,'.0f','minutes','../S5_scan_full/result.json','one run, eight threads, alone')
 sec=[x.get('seconds') or 0 for x in N['runs'].values() if x]+[1370.8];add('run.hours',lambda:sum(sec)/3600,'.1f','hours',S,'MAT-S0 to MAT-S3 and MAT-33')
 json.dump(K,open(os.path.join(RES,'final_keys.json'),'w'),indent=1)
